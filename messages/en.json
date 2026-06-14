@@ -1,0 +1,18 @@
+{
+  "Metadata": {
+    "title": "Al Fogher",
+    "description": "Al Fogher restaurant in Piazza Armerina: Angelo Treno's research-driven Sicilian cuisine, set in a former railway house since 1992."
+  },
+  "HomePage": {
+    "eyebrow": "Piazza Armerina · since 1992",
+    "title": "Feeling at home, at the table",
+    "subtitle": "Angelo Treno's cuisine, between Sicilian tradition, research and respect for the raw ingredient.",
+    "ctaReservations": "Book a table",
+    "ctaStory": "Our story"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to home"
+  }
+}

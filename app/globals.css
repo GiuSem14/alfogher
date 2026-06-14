@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@repo/config-tailwind/shared.css';
+
+/*
+ * Tailwind v4 ignora i node_modules nella scansione automatica delle classi:
+ * indichiamo esplicitamente i sorgenti del pacchetto UI condiviso così che le
+ * sue utility vengano incluse nel CSS generato.
+ */
+@source '../../../packages/ui/src';
+
+/*
+ * Mapping dei design token sui valori esposti dal ThemeProvider.
+ * `@theme inline` fa sì che le utility (es. bg-background, text-primary,
+ * font-display) puntino DIRETTAMENTE alle CSS variables `--af-*`: quando il
+ * ThemeProvider le aggiorna, l'intera UI cambia tema senza ricompilazione.
+ */
+@theme inline {
+  --color-background: var(--af-background);
+  --color-foreground: var(--af-foreground);
+  --color-primary: var(--af-primary);
+  --color-secondary: var(--af-secondary);
+  --color-accent: var(--af-accent);
+  --color-muted: var(--af-muted);
+
+  --font-display: var(--af-font-display);
+  --font-body: var(--af-font-body);
+  --font-ui: var(--af-font-ui);
+}
+
+/*
+ * Valori di fallback del tema di default ("casello").
+ * Sono presenti già in fase di SSR/prima pittura per evitare il flash di colori
+ * non stilizzati prima che il ThemeProvider venga idratato lato client.
+ * Devono restare allineati ai token di `casello` in lib/theme-tokens.ts.
+ */
+:root {
+  --af-background: #faf7f0;
+  --af-foreground: #232017;
+  --af-primary: #5b6236;
+  --af-secondary: #c06b4a;
+  --af-accent: #8a9a5b;
+  --af-muted: #7c766a;
+
+  --af-font-display: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --af-font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --af-font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+}

@@ -18,9 +18,13 @@
   --color-background: var(--af-background);
   --color-foreground: var(--af-foreground);
   --color-primary: var(--af-primary);
+  --color-primary-foreground: var(--af-primary-foreground);
   --color-secondary: var(--af-secondary);
+  --color-secondary-foreground: var(--af-secondary-foreground);
   --color-accent: var(--af-accent);
   --color-muted: var(--af-muted);
+  --color-border: var(--af-border);
+  --color-surface-dark: var(--af-surface-dark);
 
   --font-display: var(--af-font-display);
   --font-body: var(--af-font-body);
@@ -28,26 +32,161 @@
 }
 
 /*
- * Valori di fallback del tema di default ("casello").
+ * Valori di fallback del tema di default ("focolare").
  * Sono presenti già in fase di SSR/prima pittura per evitare il flash di colori
  * non stilizzati prima che il ThemeProvider venga idratato lato client.
- * Devono restare allineati ai token di `casello` in lib/theme-tokens.ts.
+ * Devono restare allineati ai token di `focolare` in lib/theme-tokens.ts.
+ * I font usano un fallback nel caso le variabili di next/font non siano ancora
+ * disponibili (es. primissima pittura o offline).
  */
 :root {
-  --af-background: #faf7f0;
-  --af-foreground: #232017;
-  --af-primary: #5b6236;
-  --af-secondary: #c06b4a;
-  --af-accent: #8a9a5b;
-  --af-muted: #7c766a;
+  --af-background: #f5f0e8;
+  --af-foreground: #2c1f18;
+  --af-primary: #6b1f2a;
+  --af-primary-foreground: #f5f0e8;
+  --af-secondary: #a68a4f;
+  --af-secondary-foreground: #2c1f18;
+  --af-accent: #b8593a;
+  --af-muted: #8a7866;
+  --af-border: #d4c5b0;
+  --af-surface-dark: #1a1410;
 
-  --af-font-display: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
-  --af-font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --af-font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --af-font-display: var(--font-cormorant, 'Cormorant Garamond'), Georgia, serif;
+  --af-font-body: var(--font-lora, 'Lora'), Georgia, serif;
+  --af-font-ui: var(--font-inter, 'Inter'), system-ui, sans-serif;
 }
 
 body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-body);
+  background-color: var(--af-background);
+  color: var(--af-foreground);
+  font-family: var(--af-font-body);
+}
+
+/* ------------------------------------------------------------------ *
+ * Animazioni (solo CSS) per Header e Hero.
+ * Usiamo `both` come fill-mode così lo stato iniziale (opacity 0) è già
+ * applicato prima del delay, evitando flash. Niente bouncing: easing morbidi.
+ * ------------------------------------------------------------------ */
+@keyframes af-fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes af-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes af-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes af-scale-x {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Header: comparsa iniziale dall'alto. */
+.af-header-enter {
+  animation: af-fade-in-down 600ms ease-out 100ms both;
+}
+
+/* Hero: sequenza orchestrata di entrate. */
+.af-hero-lockup {
+  animation: af-fade-up 1200ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+.af-hero-rule {
+  transform-origin: center;
+  animation: af-scale-x 800ms ease-out 1200ms both;
+}
+.af-hero-location {
+  animation: af-fade-in 600ms ease-out 1600ms both;
+}
+.af-hero-tagline {
+  animation: af-fade-up 800ms cubic-bezier(0.22, 1, 0.36, 1) 1900ms both;
+}
+.af-hero-ctas {
+  animation: af-fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) 2300ms both;
+}
+
+/*
+ * Overlay scuro dell'Hero: tinta del primario (bordeaux) al centro/basso +
+ * scurimento lineare verso il basso per la leggibilità del testo.
+ */
+.af-hero-overlay {
+  background:
+    radial-gradient(
+      ellipse at 50% 68%,
+      color-mix(in srgb, var(--af-primary) 38%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--af-surface-dark) 25%, transparent) 0%,
+      color-mix(in srgb, var(--af-surface-dark) 15%, transparent) 45%,
+      color-mix(in srgb, var(--af-surface-dark) 72%, transparent) 100%
+    );
+}
+
+/*
+ * Link di navigazione con underline animato dal centro verso i bordi.
+ * Usa il colore d'accento del tema.
+ */
+.af-nav-link {
+  position: relative;
+}
+.af-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  bottom: -6px;
+  height: 1px;
+  background-color: var(--af-accent);
+  transition:
+    left 300ms ease,
+    right 300ms ease;
+}
+.af-nav-link:hover::after,
+.af-nav-link:focus-visible::after {
+  left: 0;
+  right: 0;
+}
+
+/* Rispetto delle preferenze di movimento ridotto: disattiva le animazioni. */
+@media (prefers-reduced-motion: reduce) {
+  .af-header-enter,
+  .af-hero-lockup,
+  .af-hero-rule,
+  .af-hero-location,
+  .af-hero-tagline,
+  .af-hero-ctas {
+    animation: none;
+  }
+  .af-nav-link::after {
+    transition: none;
+  }
 }

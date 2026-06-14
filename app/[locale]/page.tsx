@@ -1,41 +1,39 @@
 import {use} from 'react';
-import {useTranslations} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
-import {Button, cn, Container, Heading, Section} from '@repo/ui';
-import {Link} from '@/i18n/navigation';
+import {Container, Heading, Section} from '@repo/ui';
+import {Hero} from '@/components/hero/Hero';
 
-// Pagina home di scaffolding: serve a validare temi, i18n e componenti condivisi.
-// I contenuti reali (hero, storia, chef, ecc.) verranno costruiti in seguito.
+// Ancore delle future sezioni: placeholder per far funzionare i link dell'Header
+// e dell'Hero e per dare scroll alla pagina. Verranno sostituite dalle sezioni reali.
+const PLACEHOLDER_SECTIONS = [
+  {id: 'storia', label: 'Storia'},
+  {id: 'menu', label: 'Menù'},
+  {id: 'cantina', label: 'Cantina'},
+  {id: 'eventi', label: 'Eventi'},
+  {id: 'contatti', label: 'Contatti'},
+  {id: 'prenota', label: 'Prenota'}
+] as const;
+
 export default function HomePage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = use(params);
   setRequestLocale(locale);
 
-  const t = useTranslations('HomePage');
-
   return (
     <main>
-      <Section spacing="lg">
-        <Container width="md" className="flex flex-col items-start gap-6">
-          <p className="font-ui text-muted text-sm uppercase tracking-widest">{t('eyebrow')}</p>
-          <Heading level={1}>{t('title')}</Heading>
-          <p className="font-body text-foreground/80 max-w-2xl text-lg">{t('subtitle')}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-3">
-            <Button variant="primary">{t('ctaReservations')}</Button>
-            {/* Link stilizzato come bottone "ghost": evitiamo di annidare un
-                anchor dentro un <button> (HTML non valido). */}
-            <Link
-              href="/"
-              className={cn(
-                'font-ui inline-flex h-11 items-center justify-center rounded-md px-5 font-medium',
-                'text-foreground hover:bg-muted/10 outline-none transition-colors',
-                'focus-visible:ring-accent focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2'
-              )}
-            >
-              {t('ctaStory')}
-            </Link>
-          </div>
-        </Container>
-      </Section>
+      <Hero />
+
+      {/* Sezioni segnaposto (in costruzione): servono solo come bersaglio delle
+          ancore di navigazione finché non saranno realizzate quelle reali. */}
+      {PLACEHOLDER_SECTIONS.map((section) => (
+        <Section key={section.id} id={section.id} spacing="lg" className="scroll-mt-20">
+          <Container width="md">
+            <Heading level={2} className="text-muted">
+              {section.label}
+            </Heading>
+            <p className="font-body text-muted mt-3">Sezione in costruzione.</p>
+          </Container>
+        </Section>
+      ))}
     </main>
   );
 }

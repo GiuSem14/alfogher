@@ -1,11 +1,41 @@
 import type {Metadata} from 'next';
+import {Cormorant_Garamond, Inter, Lora} from 'next/font/google';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import {ThemeProvider} from '@/components/ThemeProvider';
 import {ThemeSwitcher} from '@/components/ThemeSwitcher';
+import {Header} from '@/components/header/Header';
 import '../globals.css';
+
+// Font caricati e self-hosted da Next: esposti come CSS variables e agganciati
+// ai token tipografici dei temi (vedi lib/theme-tokens.ts).
+// - Cormorant Garamond → display (titoli serif italico del tema Focolare)
+// - Lora → body (testo corrente)
+// - Inter → ui (navigazione, bottoni, etichette)
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap'
+});
+
+const lora = Lora({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  style: ['normal', 'italic'],
+  variable: '--font-lora',
+  display: 'swap'
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-inter',
+  display: 'swap'
+});
 
 // Pre-genera le pagine statiche per ogni locale supportato.
 export function generateStaticParams() {
@@ -49,10 +79,15 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${cormorant.variable} ${lora.variable} ${inter.variable}`}
+    >
       <body className="bg-background text-foreground font-body antialiased">
         <NextIntlClientProvider>
           <ThemeProvider>
+            <Header />
             {children}
             <ThemeSwitcher />
           </ThemeProvider>

@@ -3,12 +3,28 @@
     "title": "Al Fogher",
     "description": "Ristorante Al Fogher a Piazza Armerina: cucina siciliana di ricerca dello chef Angelo Treno, in un ex casello ferroviario dal 1992."
   },
-  "HomePage": {
-    "eyebrow": "Piazza Armerina · dal 1992",
-    "title": "Sentirsi a casa, a tavola",
-    "subtitle": "La cucina di Angelo Treno tra tradizione siciliana, ricerca ed etica della materia prima.",
-    "ctaReservations": "Prenota un tavolo",
-    "ctaStory": "La nostra storia"
+  "Nav": {
+    "menu": "Menù",
+    "story": "Storia",
+    "wines": "Cantina",
+    "events": "Eventi",
+    "contact": "Contatti"
+  },
+  "Cta": {
+    "reserve": "Prenota"
+  },
+  "Header": {
+    "home": "Al Fogher — torna alla home",
+    "openMenu": "Apri il menu",
+    "closeMenu": "Chiudi il menu",
+    "instagram": "Seguici su Instagram",
+    "switchLanguage": "Cambia lingua"
+  },
+  "Hero": {
+    "tagline": "Da oltre trent'anni, casa nostra è anche la vostra.",
+    "location": "Piazza Armerina · 1992",
+    "ctaPrimary": "Prenota un tavolo",
+    "ctaSecondary": "Scopri la nostra storia"
   },
   "NotFound": {
     "title": "Pagina non trovata",

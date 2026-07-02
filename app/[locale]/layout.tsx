@@ -3,10 +3,12 @@ import {Cormorant_Garamond, Inter, Lora} from 'next/font/google';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {WhatsAppFloatingButton} from '@repo/ui';
 import {routing} from '@/i18n/routing';
 import {ThemeProvider} from '@/components/ThemeProvider';
 import {ThemeSwitcher} from '@/components/ThemeSwitcher';
 import {Header} from '@/components/header/Header';
+import {reservationConfig} from '@/lib/reservation-config';
 import '../globals.css';
 
 // Font caricati e self-hosted da Next: esposti come CSS variables e agganciati
@@ -78,6 +80,9 @@ export default async function LocaleLayout({
   // Abilita il rendering statico delle pagine localizzate.
   setRequestLocale(locale);
 
+  // Testi del bottone flottante WhatsApp, presente su tutte le pagine.
+  const tReservation = await getTranslations({locale, namespace: 'Reservation'});
+
   return (
     <html
       lang={locale}
@@ -89,6 +94,11 @@ export default async function LocaleLayout({
           <ThemeProvider>
             <Header />
             {children}
+            <WhatsAppFloatingButton
+              location={reservationConfig.location}
+              message={tReservation('whatsappMessage')}
+              label={tReservation('floatingLabel')}
+            />
             <ThemeSwitcher />
           </ThemeProvider>
         </NextIntlClientProvider>

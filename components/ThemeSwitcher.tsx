@@ -8,7 +8,7 @@ import {useTheme} from './ThemeProvider';
  * Permette a Nicolò (e a noi) di confrontare al volo i tre temi durante la
  * fase di scelta. In produzione non viene renderizzato.
  *
- * Posizionato in basso a destra, sopra ogni altro contenuto.
+ * Posizionato in basso a sinistra (la destra è del bottone flottante WhatsApp).
  */
 export function ThemeSwitcher() {
   // Guardia esplicita: in build di produzione il componente non rende nulla.
@@ -24,7 +24,7 @@ function ThemeSwitcherControl() {
 
   return (
     <div
-      className="border-muted/30 bg-background/95 fixed bottom-4 right-4 z-50 flex flex-col gap-2 rounded-lg border p-3 shadow-lg backdrop-blur"
+      className="border-muted/30 bg-background/95 fixed bottom-4 left-4 z-50 flex flex-col gap-2 rounded-lg border p-3 shadow-lg backdrop-blur"
       role="group"
       aria-label="Selettore tema (solo sviluppo)"
     >

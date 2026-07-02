@@ -1,0 +1,80 @@
+import type {RestaurantConfig} from '@repo/ui';
+
+/*
+ * Contratto dati per-ristorante di Al Fogher (dati, non testi: le stringhe
+ * localizzate vivono in messages/*.json e arrivano ai componenti come props).
+ *
+ * Fonte di verità unica della config: il blocco `reservation` qui sotto è
+ * ri-esportato da lib/reservation-config.ts (composizione RestaurantConfig ⊃
+ * ReservationConfig). Ancore e chiavi sezione coincidono col namespace "Nav".
+ *
+ * ⚠️ Diversi campi sono ANCORA PLACEHOLDER (vedi i TODO): indirizzo esatto,
+ * CAP, orari, coordinate, mappa, email, numeri di telefono/WhatsApp. NON
+ * andare online finché Nicolò non li conferma.
+ */
+export const restaurantConfig: RestaurantConfig = {
+  identity: {
+    name: 'Al Fogher',
+    locality: 'Piazza Armerina',
+    foundedYear: 1992
+  },
+  // Ordine di rendering/navigazione. reserve fuori dalla nav (CTA dedicata).
+  sections: [
+    {id: 'menu', anchor: '#menu'},
+    {id: 'story', anchor: '#storia'},
+    {id: 'wines', anchor: '#cantina'},
+    {id: 'events', anchor: '#eventi'},
+    {id: 'contact', anchor: '#contatti'},
+    {id: 'reserve', anchor: '#prenota', inNav: false}
+  ],
+  social: {
+    // TODO: confermare con Nicolò l'handle Instagram ufficiale (URL provvisorio).
+    instagram: 'https://www.instagram.com/ristorantealfogher/'
+  },
+  hours: {
+    // TODO: ORARI REALI — placeholder. Giorno assente = chiuso. Al Fogher è
+    // storicamente chiuso il lunedì, ma confermare fasce pranzo/cena reali.
+    tuesday: [{service: 'dinner', opens: '19:30', closes: '22:30'}],
+    wednesday: [{service: 'dinner', opens: '19:30', closes: '22:30'}],
+    thursday: [{service: 'dinner', opens: '19:30', closes: '22:30'}],
+    friday: [{service: 'dinner', opens: '19:30', closes: '22:30'}],
+    saturday: [
+      {service: 'lunch', opens: '12:30', closes: '14:30'},
+      {service: 'dinner', opens: '19:30', closes: '22:30'}
+    ],
+    sunday: [{service: 'lunch', opens: '12:30', closes: '14:30'}]
+  },
+  address: {
+    // TODO: INDIRIZZO REALE — ex casello ferroviario, via/contrada e CAP esatti da confermare.
+    street: 'Contrada Bellia (ex casello ferroviario)',
+    postalCode: '94015',
+    locality: 'Piazza Armerina',
+    region: 'EN',
+    country: 'IT'
+  },
+  // TODO: coordinate reali del ristorante (geo è opzionale: omesso finché ignote).
+  map: {
+    // TODO: link "come arrivare" reale (Google Maps) e, se serve, embedUrl per l'iframe.
+    directionsUrl: 'https://maps.google.com/?q=Al+Fogher+Piazza+Armerina'
+  },
+  assets: {
+    // Placeholder temporaneo condiviso col resto degli asset (vedi CLAUDE.md).
+    heroImage: '/images/hero/hero-home.webp'
+  },
+  // TODO: email di contatto reale (opzionale: omessa finché ignota).
+  reservation: {
+    location: {
+      id: 'piazza-armerina',
+      name: 'Al Fogher',
+      // TODO: numero WhatsApp reale (solo cifre con prefisso, senza '+').
+      // Da chiedere a Nicolò: è un account WhatsApp Business?
+      whatsappPhone: '390000000000',
+      phone: {
+        // TODO: numero di telefono reale.
+        e164: '+390000000000',
+        display: '+39 000 000 0000'
+      }
+    },
+    channels: ['whatsapp', 'phone']
+  }
+};

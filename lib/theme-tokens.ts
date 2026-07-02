@@ -1,3 +1,5 @@
+import {themeToCssVariables as toCssVariables, type Theme} from '@repo/ui';
+
 /**
  * Design token dei tre temi di Al Fogher.
  *
@@ -6,50 +8,13 @@
  * come riferimento. I valori qui sono PLACEHOLDER coerenti con le direzioni
  * cromatiche descritte, da affinare con loghi e foto definitivi.
  *
- * Questi token vengono trasformati in CSS variables dal ThemeProvider e lette
- * da Tailwind tramite il mapping `@theme inline` in globals.css.
+ * Il tipo Theme è il contratto condiviso di @repo/ui: ogni tema DEVE definire
+ * tutti i token che i componenti condivisi si aspettano. Questi token vengono
+ * trasformati in CSS variables dal ThemeProvider e letti da Tailwind tramite
+ * il mapping `@theme inline` in globals.css.
  */
 
-export interface ThemeColors {
-  /** Sfondo principale della pagina. */
-  background: string;
-  /** Colore del testo principale. */
-  foreground: string;
-  /** Colore identitario primario (titoli, CTA principali). */
-  primary: string;
-  /** Testo/contenuto leggibile sopra il colore primario. */
-  primaryForeground: string;
-  /** Colore di supporto secondario. */
-  secondary: string;
-  /** Testo/contenuto leggibile sopra il colore secondario. */
-  secondaryForeground: string;
-  /** Colore d'accento per dettagli e stati di focus. */
-  accent: string;
-  /** Colore desaturato per testi secondari, bordi, sfondi tenui. */
-  muted: string;
-  /** Colore dei bordi e dei separatori sottili. */
-  border: string;
-  /** Superficie scura (sezioni "notturne", overlay, footer). */
-  surfaceDark: string;
-}
-
-export interface ThemeFonts {
-  /** Font dei titoli / display. */
-  display: string;
-  /** Font del corpo del testo. */
-  body: string;
-  /** Font di interfaccia (bottoni, etichette, micro-testo). */
-  ui: string;
-}
-
-export interface Theme {
-  /** Identificatore tecnico del tema. */
-  name: string;
-  /** Etichetta leggibile (usata dallo switcher in sviluppo). */
-  label: string;
-  colors: ThemeColors;
-  fonts: ThemeFonts;
-}
+export type {Theme, ThemeColors, ThemeFonts} from '@repo/ui';
 
 // "Il Focolare" — lusso caldo, materico, tradizionale (panna, bordeaux, ottone).
 // Primo tema popolato con valori reali; gli altri due restano placeholder.
@@ -148,19 +113,5 @@ export const DEFAULT_THEME: ThemeName = 'focolare';
  * `--af-` (Al Fogher) per non collidere con altre variabili.
  */
 export function themeToCssVariables(theme: Theme): Record<string, string> {
-  return {
-    '--af-background': theme.colors.background,
-    '--af-foreground': theme.colors.foreground,
-    '--af-primary': theme.colors.primary,
-    '--af-primary-foreground': theme.colors.primaryForeground,
-    '--af-secondary': theme.colors.secondary,
-    '--af-secondary-foreground': theme.colors.secondaryForeground,
-    '--af-accent': theme.colors.accent,
-    '--af-muted': theme.colors.muted,
-    '--af-border': theme.colors.border,
-    '--af-surface-dark': theme.colors.surfaceDark,
-    '--af-font-display': theme.fonts.display,
-    '--af-font-body': theme.fonts.body,
-    '--af-font-ui': theme.fonts.ui
-  };
+  return toCssVariables(theme, '--af');
 }

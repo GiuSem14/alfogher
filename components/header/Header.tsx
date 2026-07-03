@@ -57,7 +57,7 @@ export function Header() {
     <>
       <header
         className={cn(
-          'af-header-enter fixed inset-x-0 top-0 z-50',
+          'motion-safe:rt-header-enter fixed inset-x-0 top-0 z-50',
           'transition-[background-color,backdrop-filter,border-color,color,box-shadow] duration-300',
           scrolled
             ? 'border-border bg-background/80 text-foreground supports-[backdrop-filter]:bg-background/70 border-b shadow-sm backdrop-blur-md'

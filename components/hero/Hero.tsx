@@ -5,7 +5,8 @@ import {useTranslations} from 'next-intl';
  * Hero della Home (tema Focolare).
  * Immagine full-bleed con overlay scuro/bordeaux per la leggibilità, lockup
  * tipografico centrale e due CTA. Le animazioni d'ingresso sono solo CSS
- * (classi `af-hero-*` definite in globals.css), orchestrate in sequenza.
+ * (utility `rt-hero-*` da @repo/config-tailwind/animations.css, applicate col
+ * variant `motion-safe:`), orchestrate in sequenza.
  */
 export function Hero() {
   const t = useTranslations('Hero');
@@ -27,22 +28,22 @@ export function Hero() {
 
       {/* Contenuto: centrato orizzontalmente, ancorato nella fascia bassa. */}
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-6 pb-[18vh] text-center sm:pb-[14vh]">
-        <h1 className="af-hero-lockup text-background font-display text-[clamp(60px,12vw,180px)] italic leading-[0.95]">
+        <h1 className="motion-safe:rt-hero-lockup text-background font-display text-[clamp(60px,12vw,180px)] italic leading-[0.95]">
           Al Fogher
         </h1>
 
         {/* Linea sottile in ottone/terracotta. */}
-        <span className="af-hero-rule bg-accent mt-6 block h-px w-20" aria-hidden="true" />
+        <span className="motion-safe:rt-hero-rule bg-accent mt-6 block h-px w-20" aria-hidden="true" />
 
-        <p className="af-hero-location text-background/85 font-ui mt-6 text-[12px] font-medium uppercase tracking-[0.28em] sm:text-[14px]">
+        <p className="motion-safe:rt-hero-location text-background/85 font-ui mt-6 text-[12px] font-medium uppercase tracking-[0.28em] sm:text-[14px]">
           {t('location')}
         </p>
 
-        <p className="af-hero-tagline text-background/90 font-display mt-7 max-w-[600px] text-[clamp(20px,3vw,28px)] leading-snug">
+        <p className="motion-safe:rt-hero-tagline text-background/90 font-display mt-7 max-w-[600px] text-[clamp(20px,3vw,28px)] leading-snug">
           {t('tagline')}
         </p>
 
-        <div className="af-hero-ctas mt-10 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
+        <div className="motion-safe:rt-hero-ctas mt-10 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
           {/* CTA primario: bottone pieno bordeaux. */}
           <a
             href="#prenota"

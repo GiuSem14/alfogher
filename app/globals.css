@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@repo/config-tailwind/shared.css';
+@import '@repo/config-tailwind/animations.css';
 
 /*
  * Tailwind v4 ignora i node_modules nella scansione automatica delle classi:
@@ -63,74 +64,12 @@ body {
 }
 
 /* ------------------------------------------------------------------ *
- * Animazioni (solo CSS) per Header e Hero.
- * Usiamo `both` come fill-mode così lo stato iniziale (opacity 0) è già
- * applicato prima del delay, evitando flash. Niente bouncing: easing morbidi.
+ * Animazioni orchestrate (solo CSS) per Header e Hero.
+ * I keyframes e le classi PRIVE DI COLORE sono ora condivisi in
+ * @repo/config-tailwind/animations.css come utility `rt-*`, applicate nei
+ * componenti col variant `motion-safe:` (reduced-motion gestito lì).
+ * Qui restano solo le regole che dipendono dai colori del tema.
  * ------------------------------------------------------------------ */
-@keyframes af-fade-in-down {
-  from {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes af-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes af-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes af-scale-x {
-  from {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
-/* Header: comparsa iniziale dall'alto. */
-.af-header-enter {
-  animation: af-fade-in-down 600ms ease-out 100ms both;
-}
-
-/* Hero: sequenza orchestrata di entrate. */
-.af-hero-lockup {
-  animation: af-fade-up 1200ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
-}
-.af-hero-rule {
-  transform-origin: center;
-  animation: af-scale-x 800ms ease-out 1200ms both;
-}
-.af-hero-location {
-  animation: af-fade-in 600ms ease-out 1600ms both;
-}
-.af-hero-tagline {
-  animation: af-fade-up 800ms cubic-bezier(0.22, 1, 0.36, 1) 1900ms both;
-}
-.af-hero-ctas {
-  animation: af-fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) 2300ms both;
-}
 
 /*
  * Overlay scuro dell'Hero: tinta del primario (bordeaux) al centro/basso +
@@ -176,16 +115,10 @@ body {
   right: 0;
 }
 
-/* Rispetto delle preferenze di movimento ridotto: disattiva le animazioni. */
+/* Rispetto delle preferenze di movimento ridotto: disattiva la transizione
+   dell'underline nav. Le animazioni orchestrate sono gestite via `motion-safe:`
+   sulle utility `rt-*` direttamente nei componenti. */
 @media (prefers-reduced-motion: reduce) {
-  .af-header-enter,
-  .af-hero-lockup,
-  .af-hero-rule,
-  .af-hero-location,
-  .af-hero-tagline,
-  .af-hero-ctas {
-    animation: none;
-  }
   .af-nav-link::after {
     transition: none;
   }

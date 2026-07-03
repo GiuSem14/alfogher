@@ -2,11 +2,11 @@
 
 import {useEffect, useState} from 'react';
 import {useTranslations} from 'next-intl';
-import {cn} from '@repo/ui';
+import {cn, NavLinks} from '@repo/ui';
 import {LanguageSwitcher} from './LanguageSwitcher';
 import {Logo} from './Logo';
 import {MobileMenu} from './MobileMenu';
-import {NavLinks} from './NavLinks';
+import {useNavItems} from './use-nav-items';
 import {useScrolled} from './use-scrolled';
 
 /**
@@ -42,6 +42,7 @@ export function Header() {
   const t = useTranslations('Header');
   const scrolled = useScrolled(50);
   const [menuOpen, setMenuOpen] = useState(false);
+  const navItems = useNavItems();
 
   // Blocca lo scroll del body quando il menu mobile è aperto.
   useEffect(() => {
@@ -70,7 +71,7 @@ export function Header() {
             <Logo />
           </div>
           <nav aria-label="Navigazione principale" className="justify-self-center">
-            <NavLinks variant="desktop" />
+            <NavLinks variant="desktop" items={navItems} />
           </nav>
           <div className="flex items-center gap-6 justify-self-end">
             <LanguageSwitcher />

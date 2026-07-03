@@ -2,9 +2,9 @@
 
 import {useEffect, useRef} from 'react';
 import {useTranslations} from 'next-intl';
-import {cn} from '@repo/ui';
+import {cn, NavLinks} from '@repo/ui';
 import {LanguageSwitcher} from './LanguageSwitcher';
-import {NavLinks} from './NavLinks';
+import {useNavItems} from './use-nav-items';
 
 interface MobileMenuProps {
   open: boolean;
@@ -21,6 +21,7 @@ const INSTAGRAM_URL = 'https://www.instagram.com/ristorantealfogher/';
  */
 export function MobileMenu({open, onClose}: MobileMenuProps) {
   const t = useTranslations('Header');
+  const navItems = useNavItems();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   // Alla apertura: sposta il focus sulla X e chiudi con Esc.
@@ -81,7 +82,7 @@ export function MobileMenu({open, onClose}: MobileMenuProps) {
         aria-label="Navigazione principale"
         className="flex flex-1 flex-col items-start justify-center gap-10 px-8"
       >
-        <NavLinks variant="mobile" onNavigate={onClose} />
+        <NavLinks variant="mobile" items={navItems} onNavigate={onClose} />
         <LanguageSwitcher className="text-base" />
       </nav>
 

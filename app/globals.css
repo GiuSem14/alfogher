@@ -64,31 +64,13 @@ body {
 }
 
 /* ------------------------------------------------------------------ *
- * Animazioni orchestrate (solo CSS) per Header e Hero.
- * I keyframes e le classi PRIVE DI COLORE sono ora condivisi in
+ * Regole CSS che dipendono dai colori del tema.
+ * I keyframes e le classi PRIVE DI COLORE sono condivisi in
  * @repo/config-tailwind/animations.css come utility `rt-*`, applicate nei
  * componenti col variant `motion-safe:` (reduced-motion gestito lì).
- * Qui restano solo le regole che dipendono dai colori del tema.
+ * L'overlay dell'Hero è ora nelle utility gradient del componente condiviso
+ * (@repo/ui, Hero.tsx). Qui resta solo l'underline nav (fino allo step NavLinks).
  * ------------------------------------------------------------------ */
-
-/*
- * Overlay scuro dell'Hero: tinta del primario (bordeaux) al centro/basso +
- * scurimento lineare verso il basso per la leggibilità del testo.
- */
-.af-hero-overlay {
-  background:
-    radial-gradient(
-      ellipse at 50% 68%,
-      color-mix(in srgb, var(--af-primary) 38%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--af-surface-dark) 25%, transparent) 0%,
-      color-mix(in srgb, var(--af-surface-dark) 15%, transparent) 45%,
-      color-mix(in srgb, var(--af-surface-dark) 72%, transparent) 100%
-    );
-}
 
 /*
  * Link di navigazione con underline animato dal centro verso i bordi.

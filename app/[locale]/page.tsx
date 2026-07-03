@@ -1,8 +1,16 @@
 import {use} from 'react';
 import {useTranslations} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
-import {Container, Heading, ReservationSection, Section} from '@repo/ui';
-import {Hero} from '@/components/hero/Hero';
+import {
+  Container,
+  formatLockupLine,
+  Heading,
+  Hero,
+  ReservationSection,
+  type RestaurantSectionId,
+  Section
+} from '@repo/ui';
+import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 
 // Ancore delle future sezioni: placeholder per far funzionare i link dell'Header
@@ -19,10 +27,22 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
   const {locale} = use(params);
   setRequestLocale(locale);
   const t = useTranslations('Reservation');
+  const tHero = useTranslations('Hero');
+
+  // Ancora stabile (config) per id di sezione — destinazione dei CTA dell'Hero.
+  const anchorOf = (id: RestaurantSectionId) =>
+    restaurantConfig.sections.find((section) => section.id === id)?.anchor ?? '#';
 
   return (
     <main>
-      <Hero />
+      <Hero
+        imageSrc={restaurantConfig.assets.heroImage}
+        title={restaurantConfig.identity.name}
+        locationLine={formatLockupLine(restaurantConfig.identity)}
+        tagline={tHero('tagline')}
+        primaryCta={{href: anchorOf('reserve'), label: tHero('ctaPrimary')}}
+        secondaryCta={{href: anchorOf('story'), label: tHero('ctaSecondary')}}
+      />
 
       {/* Sezioni segnaposto (in costruzione): servono solo come bersaglio delle
           ancore di navigazione finché non saranno realizzate quelle reali. */}

@@ -13,6 +13,9 @@ import type {RestaurantConfig} from '@repo/ui';
  * andare online finché Nicolò non li conferma.
  */
 export const restaurantConfig: RestaurantConfig = {
+  // Blocca il deploy di PRODUZIONE finché i dati non sono reali e verificati
+  // (vedi @repo/ui/guard). Abbassare a false SOLO con numeri/orari/indirizzo veri.
+  isDraft: true,
   identity: {
     name: 'Al Fogher',
     locality: 'Piazza Armerina',

@@ -26,6 +26,25 @@
     "ctaPrimary": "Reserve a table",
     "ctaSecondary": "Discover our story"
   },
+  "Story": {
+    "eyebrow": "Our story",
+    "title": "Since 1992, the signature of Angelo Treno",
+    "imageAlt": "Chef Angelo Treno holding a bunch of fresh bay leaves at the entrance of Al Fogher.",
+    "body": [
+      "Al Fogher was born in 1992 in a former railway house, between Piazza Armerina and Aidone. Since then, it has been led by Angelo Treno.",
+      "His is a Sicilian cuisine that starts from the region's produce and interprets it with a personal hand — no folklore, no shortcuts. Alongside it, a cellar of over 450 labels, built over the years one bottle at a time.",
+      "Thirty years on, the railway house is still a place of passage. Only now, it invites you to stay."
+    ]
+  },
+  "Family": {
+    "eyebrow": "Who we are",
+    "title": "One family, one table",
+    "imageAlt": "The Treno family under the pergola at Al Fogher.",
+    "body": [
+      "Behind every service is the Treno family. In the kitchen, in the dining room, in the cellar: the same people, every day, for over thirty years.",
+      "That is the meaning of the name. \"Al Fogher\" evokes the hearth — the fire people gather around. Those who come to us are, to us, guests in our home."
+    ]
+  },
   "Reservation": {
     "title": "Reserve a table",
     "description": "Message us on WhatsApp or give us a call: we answer in person.",

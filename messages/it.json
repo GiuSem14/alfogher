@@ -26,6 +26,25 @@
     "ctaPrimary": "Prenota un tavolo",
     "ctaSecondary": "Scopri la nostra storia"
   },
+  "Story": {
+    "eyebrow": "La nostra storia",
+    "title": "Dal 1992, la firma di Angelo Treno",
+    "imageAlt": "Lo chef Angelo Treno con un mazzo di alloro fresco, all'ingresso del ristorante Al Fogher.",
+    "body": [
+      "Al Fogher nasce nel 1992 in un ex casello ferroviario, tra Piazza Armerina e Aidone. A guidarlo, da allora, è Angelo Treno.",
+      "La sua è una cucina siciliana che parte dalla materia prima del territorio e la interpreta con mano personale — senza folklore, senza scorciatoie. Ad accompagnarla, una cantina di oltre 450 etichette, costruita negli anni una bottiglia alla volta.",
+      "Trent'anni dopo, il casello è ancora un luogo di passaggio. Solo che adesso invita a fermarsi."
+    ]
+  },
+  "Family": {
+    "eyebrow": "Chi siamo",
+    "title": "Una famiglia, una tavola",
+    "imageAlt": "La famiglia Treno sotto il pergolato del ristorante Al Fogher.",
+    "body": [
+      "Dietro ogni servizio c'è la famiglia Treno. In cucina, in sala, in cantina: le stesse persone, ogni giorno, da oltre trent'anni.",
+      "È il senso del nome. \"Al Fogher\" richiama il focolare — il fuoco attorno a cui ci si raduna. Chi entra da noi, per noi, è ospite di casa."
+    ]
+  },
   "Reservation": {
     "title": "Prenota un tavolo",
     "description": "Scrivici su WhatsApp o chiamaci: ti rispondiamo noi, di persona.",

@@ -8,15 +8,16 @@ import {
   Hero,
   ReservationSection,
   type RestaurantSectionId,
-  Section
+  Section,
+  SplitSection
 } from '@repo/ui';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 
-// Ancore delle future sezioni: placeholder per far funzionare i link dell'Header
-// e dell'Hero e per dare scroll alla pagina. Verranno sostituite dalle sezioni reali.
+// Ancore delle sezioni ancora da realizzare: placeholder per far funzionare i
+// link dell'Header e per dare scroll alla pagina. Vengono sostituite man mano
+// dalle sezioni reali (storia è già realizzata, vedi sotto).
 const PLACEHOLDER_SECTIONS = [
-  {id: 'storia', label: 'Storia'},
   {id: 'menu', label: 'Menù'},
   {id: 'cantina', label: 'Cantina'},
   {id: 'eventi', label: 'Eventi'},
@@ -28,6 +29,8 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
   setRequestLocale(locale);
   const t = useTranslations('Reservation');
   const tHero = useTranslations('Hero');
+  const tStory = useTranslations('Story');
+  const tFamily = useTranslations('Family');
 
   // Ancora stabile (config) per id di sezione — destinazione dei CTA dell'Hero.
   const anchorOf = (id: RestaurantSectionId) =>
@@ -42,6 +45,28 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         tagline={tHero('tagline')}
         primaryCta={{href: anchorOf('reserve'), label: tHero('ctaPrimary')}}
         secondaryCta={{href: anchorOf('story'), label: tHero('ctaSecondary')}}
+      />
+
+      {/* Sezione "La nostra storia": prima sezione narrativa reale, stampo delle
+          successive (SplitSection testo + immagine). Immagine a destra. */}
+      <SplitSection
+        id="storia"
+        eyebrow={tStory('eyebrow')}
+        title={tStory('title')}
+        paragraphs={tStory.raw('body') as string[]}
+        image={{src: restaurantConfig.assets.storyImage, alt: tStory('imageAlt')}}
+        imageSide="end"
+      />
+
+      {/* Sezione "La famiglia": immagine a sinistra per alternare il ritmo
+          visivo rispetto a Storia. */}
+      <SplitSection
+        id="famiglia"
+        eyebrow={tFamily('eyebrow')}
+        title={tFamily('title')}
+        paragraphs={tFamily.raw('body') as string[]}
+        image={{src: restaurantConfig.assets.familyImage, alt: tFamily('imageAlt')}}
+        imageSide="start"
       />
 
       {/* Sezioni segnaposto (in costruzione): servono solo come bersaglio delle

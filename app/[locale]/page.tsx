@@ -20,7 +20,6 @@ import {reservationConfig} from '@/lib/reservation-config';
 // link dell'Header e per dare scroll alla pagina. Vengono sostituite man mano
 // dalle sezioni reali (storia è già realizzata, vedi sotto).
 const PLACEHOLDER_SECTIONS = [
-  {id: 'eventi', label: 'Eventi'},
   {id: 'contatti', label: 'Contatti'}
 ] as const;
 

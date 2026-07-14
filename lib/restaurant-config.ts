@@ -26,7 +26,6 @@ export const restaurantConfig: RestaurantConfig = {
     {id: 'menu', anchor: '#menu'},
     {id: 'story', anchor: '#storia'},
     {id: 'wines', anchor: '#cantina'},
-    {id: 'events', anchor: '#eventi'},
     {id: 'contact', anchor: '#contatti'},
     {id: 'reserve', anchor: '#prenota', inNav: false}
   ],
@@ -63,7 +62,7 @@ export const restaurantConfig: RestaurantConfig = {
   assets: {
     // Foto reale della sala (verticale 2:3): tavolo apparecchiato + parete a mosaico.
     heroImage: '/images/hero/al-fogher-hero-sala-mosaico.webp',
-    // Storia: lo chef Angelo Treno. (Il dehors è riservato alla futura sezione Eventi.)
+    // Storia: lo chef Angelo Treno.
     storyImage: '/images/storia/al-fogher-storia-angelo-chef.webp',
     // La famiglia: ritratto della famiglia Treno.
     familyImage: '/images/storia/al-fogher-storia-famiglia-treno.webp'

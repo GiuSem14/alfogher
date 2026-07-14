@@ -3,11 +3,12 @@ import {Cormorant_Garamond, Inter, Lora} from 'next/font/google';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {WhatsAppFloatingButton} from '@repo/ui';
+import {formatLockupLine, getNavSections, SiteFooter, WhatsAppFloatingButton} from '@repo/ui';
 import {routing} from '@/i18n/routing';
 import {ThemeProvider} from '@/components/ThemeProvider';
 import {ThemeSwitcher} from '@/components/ThemeSwitcher';
 import {Header} from '@/components/header/Header';
+import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import '../globals.css';
 
@@ -83,6 +84,19 @@ export default async function LocaleLayout({
   // Testi del bottone flottante WhatsApp, presente su tutte le pagine.
   const tReservation = await getTranslations({locale, namespace: 'Reservation'});
 
+  // Footer (dati dal config + i18n). I blocchi con dati mancanti (es. legali) non
+  // vengono resi; email compare solo se valorizzata.
+  const tFooter = await getTranslations({locale, namespace: 'Footer'});
+  const tNav = await getTranslations({locale, namespace: 'Nav'});
+  const {identity, address, social, email} = restaurantConfig;
+  const footerNav = getNavSections(restaurantConfig).map((section) => ({
+    href: section.anchor,
+    label: tNav(section.id)
+  }));
+  const footerSocial = social.instagram
+    ? [{href: social.instagram, label: 'Instagram', external: true}]
+    : [];
+
   return (
     <html
       lang={locale}
@@ -94,6 +108,23 @@ export default async function LocaleLayout({
           <ThemeProvider>
             <Header />
             {children}
+            <SiteFooter
+              brandName={identity.name}
+              brandLine={formatLockupLine(identity)}
+              tagline={tFooter('tagline')}
+              contactTitle={tFooter('contactTitle')}
+              addressLines={[address.street, `${address.locality} (${address.region})`]}
+              phone={{
+                href: `tel:${reservationConfig.location.phone.e164}`,
+                label: reservationConfig.location.phone.display
+              }}
+              email={email ? {href: `mailto:${email}`, label: email} : undefined}
+              navTitle={tFooter('navTitle')}
+              nav={footerNav}
+              socialTitle={tFooter('socialTitle')}
+              social={footerSocial}
+              copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
+            />
             <WhatsAppFloatingButton
               location={reservationConfig.location}
               message={tReservation('whatsappMessage')}

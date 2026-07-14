@@ -81,6 +81,25 @@
     "title": "Una ricerca lunga trent'anni",
     "text": "Oltre 450 etichette selezionate una alla volta. Grandi nomi e piccoli produttori siciliani, per accompagnare ogni piatto con la bottiglia giusta."
   },
+  "Contatti": {
+    "eyebrow": "Contatti",
+    "title": "Vieni a trovarci",
+    "intro": "Un ex casello ferroviario tra Piazza Armerina e Aidone. Per un tavolo, meglio chiamare.",
+    "addressTitle": "Dove siamo",
+    "directions": "Come arrivare",
+    "hoursTitle": "Orari",
+    "closed": "Chiuso",
+    "contactTitle": "Contatti",
+    "call": "Chiama {phone}",
+    "email": "Scrivici"
+  },
+  "Footer": {
+    "tagline": "Da oltre trent'anni, casa nostra è anche la vostra.",
+    "contactTitle": "Contatti",
+    "navTitle": "Naviga",
+    "socialTitle": "Seguici",
+    "copyright": "© {year} Al Fogher. Tutti i diritti riservati."
+  },
   "Reservation": {
     "title": "Prenota un tavolo",
     "description": "Scrivici su WhatsApp o chiamaci: ti rispondiamo noi, di persona.",

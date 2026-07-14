@@ -47,10 +47,13 @@ export const restaurantConfig: RestaurantConfig = {
     sunday: [{service: 'lunch', opens: '12:30', closes: '14:30'}]
   },
   address: {
-    // TODO: INDIRIZZO REALE — ex casello ferroviario, via/contrada e CAP esatti da confermare.
-    street: 'Contrada Bellia (ex casello ferroviario)',
-    postalCode: '94015',
-    locality: 'Piazza Armerina',
+    // Indirizzo reale (Nicolò): via + contrada + comune.
+    street: 'Viale Conte Ruggero, Contrada Bellia',
+    // TODO: CAP non fornito. Aidone ≈ 94010, ma Contrada Bellia è al confine con
+    // Piazza Armerina: da confermare. Marcato TODO (guard lo intercetta) e NON
+    // mostrato in pagina finché non è confermato.
+    postalCode: 'TODO',
+    locality: 'Aidone',
     region: 'EN',
     country: 'IT'
   },
@@ -92,9 +95,9 @@ export const restaurantConfig: RestaurantConfig = {
       // Da chiedere a Nicolò: è un account WhatsApp Business?
       whatsappPhone: '390000000000',
       phone: {
-        // TODO: numero di telefono reale.
-        e164: '+390000000000',
-        display: '+39 000 000 0000'
+        // Numero di telefono reale (Nicolò).
+        e164: '+390935684123',
+        display: '0935 684123'
       }
     },
     channels: ['whatsapp', 'phone']

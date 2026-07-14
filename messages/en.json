@@ -81,6 +81,25 @@
     "title": "A search thirty years in the making",
     "text": "Over 450 labels chosen one at a time. Great names and small Sicilian producers, to pair every dish with the right bottle."
   },
+  "Contatti": {
+    "eyebrow": "Contact",
+    "title": "Come and find us",
+    "intro": "A former railway house between Piazza Armerina and Aidone. For a table, it's best to call.",
+    "addressTitle": "Where we are",
+    "directions": "Get directions",
+    "hoursTitle": "Opening hours",
+    "closed": "Closed",
+    "contactTitle": "Get in touch",
+    "call": "Call {phone}",
+    "email": "Email us"
+  },
+  "Footer": {
+    "tagline": "For over thirty years, our home has been yours.",
+    "contactTitle": "Contact",
+    "navTitle": "Explore",
+    "socialTitle": "Follow us",
+    "copyright": "© {year} Al Fogher. All rights reserved."
+  },
   "Reservation": {
     "title": "Reserve a table",
     "description": "Message us on WhatsApp or give us a call: we answer in person.",

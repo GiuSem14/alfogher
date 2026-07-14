@@ -2,26 +2,24 @@ import {use} from 'react';
 import {useTranslations} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
 import {
-  Container,
+  ContactSection,
   formatLockupLine,
-  Heading,
+  formatWeekHours,
   Hero,
   MenuGallery,
   ReservationSection,
   type RestaurantSectionId,
-  Section,
   SplitSection,
   StatementBlock
 } from '@repo/ui';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 
-// Ancore delle sezioni ancora da realizzare: placeholder per far funzionare i
-// link dell'Header e per dare scroll alla pagina. Vengono sostituite man mano
-// dalle sezioni reali (storia è già realizzata, vedi sotto).
-const PLACEHOLDER_SECTIONS = [
-  {id: 'contatti', label: 'Contatti'}
-] as const;
+// Link "come arrivare" generico (ricerca ?q= su Google Maps) = ancora placeholder:
+// la stessa euristica della guard. Finché è generico non mostriamo il bottone.
+function isRealDirectionsUrl(url: string): boolean {
+  return !/google\.[a-z.]+\/\?q=/i.test(url);
+}
 
 export default function HomePage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = use(params);
@@ -32,6 +30,7 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
   const tFamily = useTranslations('Family');
   const tMenu = useTranslations('Menu');
   const tCantina = useTranslations('Cantina');
+  const tContatti = useTranslations('Contatti');
 
   // Testi dei piatti indicizzati per id (alt oggi; nome/ingredienti in futuro).
   // Letti come oggetto grezzo per agganciarli agli id del config senza chiave
@@ -41,6 +40,21 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
   // Ancora stabile (config) per id di sezione — destinazione dei CTA dell'Hero.
   const anchorOf = (id: RestaurantSectionId) =>
     restaurantConfig.sections.find((section) => section.id === id)?.anchor ?? '#';
+
+  // Dati Contatti derivati dal config (dati reali; i campi mancanti restano off).
+  const {address} = restaurantConfig;
+  const contactAddressLines = [address.street, `${address.locality} (${address.region})`];
+  const contactHoursRows = formatWeekHours(restaurantConfig.hours, locale).map((row) => ({
+    label: row.label,
+    value: row.ranges.length > 0 ? row.ranges.join(', ') : undefined
+  }));
+  // "Come arrivare" ed email: resi SOLO quando reali/valorizzati (oggi entrambi off).
+  const contactDirections = isRealDirectionsUrl(restaurantConfig.map.directionsUrl)
+    ? {href: restaurantConfig.map.directionsUrl, label: tContatti('directions')}
+    : undefined;
+  const contactEmail = restaurantConfig.email
+    ? {href: `mailto:${restaurantConfig.email}`, label: tContatti('email')}
+    : undefined;
 
   return (
     <main>
@@ -101,18 +115,25 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         text={tCantina('text')}
       />
 
-      {/* Sezioni segnaposto (in costruzione): servono solo come bersaglio delle
-          ancore di navigazione finché non saranno realizzate quelle reali. */}
-      {PLACEHOLDER_SECTIONS.map((section) => (
-        <Section key={section.id} id={section.id} spacing="lg" className="scroll-mt-20">
-          <Container width="md">
-            <Heading level={2} className="text-muted">
-              {section.label}
-            </Heading>
-            <p className="font-body text-muted mt-3">Sezione in costruzione.</p>
-          </Container>
-        </Section>
-      ))}
+      {/* Sezione "Contatti": dove siamo, orari, contatti. Dati reali dal config;
+          "come arrivare" ed email compaiono solo quando valorizzati/reali.
+          WhatsApp non incluso finché il numero non è confermato. */}
+      <ContactSection
+        id="contatti"
+        eyebrow={tContatti('eyebrow')}
+        title={tContatti('title')}
+        intro={tContatti('intro')}
+        addressTitle={tContatti('addressTitle')}
+        addressLines={contactAddressLines}
+        directions={contactDirections}
+        hoursTitle={tContatti('hoursTitle')}
+        hoursRows={contactHoursRows}
+        closedLabel={tContatti('closed')}
+        contactTitle={tContatti('contactTitle')}
+        phoneLocation={reservationConfig.location}
+        callLabel={tContatti('call', {phone: reservationConfig.location.phone.display})}
+        email={contactEmail}
+      />
 
       {/* Sezione prenotazione reale: destinazione dei CTA #prenota di Header e Hero. */}
       <ReservationSection

@@ -122,9 +122,9 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         }))}
       />
 
-      {/* Sezione "Cantina": statement block su fondo bordeaux — respiro/stacco
-          rispetto alle sezioni chiare. Numero dal config, testi dall'i18n.
-          Nessuna immagine per ora (la cantina non ha foto). */}
+      {/* Sezione "Cantina": statement block su fondo bordeaux con bordi ondulati
+          (vino che scorre) — respiro/stacco rispetto alle sezioni chiare. Numero
+          dal config, testi dall'i18n. Nessuna immagine per ora. */}
       <StatementBlock
         id="cantina"
         eyebrow={tCantina('eyebrow')}
@@ -132,7 +132,7 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         unit={tCantina('unit')}
         title={tCantina('title')}
         text={tCantina('text')}
-        divider="wave"
+        wavyEdges
       />
 
       {/* Sezione "Contatti": dove siamo, orari, contatti. Dati reali dal config;

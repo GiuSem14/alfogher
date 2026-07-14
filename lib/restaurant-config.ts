@@ -82,6 +82,8 @@ export const restaurantConfig: RestaurantConfig = {
       {id: 'panino', image: '/images/menu/al-fogher-menu-panino.webp'}
     ]
   },
+  // Cantina: numero etichette (dato). L'unità 'etichette' è nell'i18n (tradotta).
+  cellar: {labelCount: 450},
   // TODO: email di contatto reale (opzionale: omessa finché ignota).
   reservation: {
     location: {

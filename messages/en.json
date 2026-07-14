@@ -76,6 +76,12 @@
       }
     }
   },
+  "Cantina": {
+    "eyebrow": "The cellar",
+    "unit": "labels",
+    "title": "A search thirty years in the making",
+    "text": "Over 450 labels chosen one at a time. Great names and small Sicilian producers, to pair every dish with the right bottle."
+  },
   "Reservation": {
     "title": "Reserve a table",
     "description": "Message us on WhatsApp or give us a call: we answer in person.",

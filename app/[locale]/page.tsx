@@ -10,7 +10,8 @@ import {
   ReservationSection,
   type RestaurantSectionId,
   Section,
-  SplitSection
+  SplitSection,
+  StatementBlock
 } from '@repo/ui';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
@@ -19,7 +20,6 @@ import {reservationConfig} from '@/lib/reservation-config';
 // link dell'Header e per dare scroll alla pagina. Vengono sostituite man mano
 // dalle sezioni reali (storia è già realizzata, vedi sotto).
 const PLACEHOLDER_SECTIONS = [
-  {id: 'cantina', label: 'Cantina'},
   {id: 'eventi', label: 'Eventi'},
   {id: 'contatti', label: 'Contatti'}
 ] as const;
@@ -32,6 +32,7 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
   const tStory = useTranslations('Story');
   const tFamily = useTranslations('Family');
   const tMenu = useTranslations('Menu');
+  const tCantina = useTranslations('Cantina');
 
   // Testi dei piatti indicizzati per id (alt oggi; nome/ingredienti in futuro).
   // Letti come oggetto grezzo per agganciarli agli id del config senza chiave
@@ -87,6 +88,18 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
           src: dish.image,
           alt: menuDishTexts[dish.id]?.alt ?? ''
         }))}
+      />
+
+      {/* Sezione "Cantina": statement block su fondo bordeaux — respiro/stacco
+          rispetto alle sezioni chiare. Numero dal config, testi dall'i18n.
+          Nessuna immagine per ora (la cantina non ha foto). */}
+      <StatementBlock
+        id="cantina"
+        eyebrow={tCantina('eyebrow')}
+        number={restaurantConfig.cellar.labelCount}
+        unit={tCantina('unit')}
+        title={tCantina('title')}
+        text={tCantina('text')}
       />
 
       {/* Sezioni segnaposto (in costruzione): servono solo come bersaglio delle

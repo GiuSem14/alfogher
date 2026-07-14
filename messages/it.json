@@ -76,6 +76,12 @@
       }
     }
   },
+  "Cantina": {
+    "eyebrow": "La cantina",
+    "unit": "etichette",
+    "title": "Una ricerca lunga trent'anni",
+    "text": "Oltre 450 etichette selezionate una alla volta. Grandi nomi e piccoli produttori siciliani, per accompagnare ogni piatto con la bottiglia giusta."
+  },
   "Reservation": {
     "title": "Prenota un tavolo",
     "description": "Scrivici su WhatsApp o chiamaci: ti rispondiamo noi, di persona.",

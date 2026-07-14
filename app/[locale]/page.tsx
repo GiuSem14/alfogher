@@ -55,6 +55,10 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
   const contactEmail = restaurantConfig.email
     ? {href: `mailto:${restaurantConfig.email}`, label: tContatti('email')}
     : undefined;
+  // Mappa: passata solo se l'embed è un URL reale (https). Il placeholder 'TODO'
+  // → mappa non renderizzata (e la guard lo intercetta).
+  const {embedUrl} = restaurantConfig.map;
+  const contactMapEmbedUrl = embedUrl?.startsWith('https://') ? embedUrl : undefined;
 
   return (
     <main>
@@ -153,6 +157,8 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         phoneLocation={reservationConfig.location}
         callLabel={tContatti('call', {phone: reservationConfig.location.phone.display})}
         email={contactEmail}
+        mapEmbedUrl={contactMapEmbedUrl}
+        mapTitle={tContatti('mapTitle')}
       />
     </main>
   );

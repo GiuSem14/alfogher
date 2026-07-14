@@ -91,7 +91,8 @@
     "closed": "Closed",
     "contactTitle": "Get in touch",
     "call": "Call {phone}",
-    "email": "Email us"
+    "email": "Email us",
+    "mapTitle": "Map — how to reach Al Fogher"
   },
   "Footer": {
     "tagline": "For over thirty years, our home has been yours.",

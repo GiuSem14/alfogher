@@ -72,7 +72,11 @@ export const restaurantConfig: RestaurantConfig = {
   // TODO: coordinate reali del ristorante (geo è opzionale: omesso finché ignote).
   map: {
     // TODO: link "come arrivare" reale (Google Maps) e, se serve, embedUrl per l'iframe.
-    directionsUrl: 'https://maps.google.com/?q=Al+Fogher+Piazza+Armerina'
+    directionsUrl: 'https://maps.google.com/?q=Al+Fogher+Piazza+Armerina',
+    // TODO: URL embed reale della mappa. ⚠️ Il pin della scheda Google è SBAGLIATO
+    // (porta nel posto errato): prima correggere il pin, poi incollare qui l'embed.
+    // 'TODO' finché non è reale → la guard blocca e la mappa NON viene renderizzata.
+    embedUrl: 'TODO'
   },
   assets: {
     // Foto reale della sala (verticale 2:3): tavolo apparecchiato + parete a mosaico.

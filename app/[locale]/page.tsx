@@ -7,7 +7,7 @@ import {
   formatWeekHours,
   Hero,
   MenuGallery,
-  ReservationSection,
+  ReservationCallout,
   type RestaurantSectionId,
   SplitSection,
   StatementBlock
@@ -94,23 +94,15 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
       />
 
       {/* Prenotazione: subito dopo "chi siamo", momento emotivo giusto per la CTA.
-          Trattamento dedicato — centrato, su una lieve velatura bordeaux che la
-          stacca dalle sezioni chiare senza pesare come la fascia Cantina. */}
-      <ReservationSection
+          Callout editoriale — cornice ottone su crema, centrato, unico CTA (telefono).
+          Al Fogher non ha WhatsApp: la CTA è "Chiama". */}
+      <ReservationCallout
         id="prenota"
-        config={reservationConfig}
-        align="center"
-        className="bg-primary/[0.04]"
+        eyebrow={t('eyebrow')}
         title={t('title')}
-        description={t('description')}
-        whatsappMessage={t('whatsappMessage')}
-        labels={{
-          whatsapp: t('whatsappCta'),
-          phone: t('phoneCta', {phone: reservationConfig.location.phone.display})
-        }}
-      >
-        <p className="font-body text-muted text-sm">{t('hoursNote')}</p>
-      </ReservationSection>
+        subtitle={t('description')}
+        location={reservationConfig.location}
+      />
 
       {/* Sezione "Menù": vetrina fotografica. Secondo stampo (griglia). I piatti
           vengono dal config (id + immagine); l'alt lo prende dall'i18n per id.

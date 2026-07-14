@@ -102,13 +102,9 @@
     "copyright": "© {year} Al Fogher. All rights reserved."
   },
   "Reservation": {
+    "eyebrow": "Reservations",
     "title": "Reserve a table",
-    "description": "Message us on WhatsApp or give us a call: we answer in person.",
-    "whatsappCta": "Reserve on WhatsApp",
-    "phoneCta": "Call {phone}",
-    "floatingLabel": "Reserve a table on WhatsApp",
-    "whatsappMessage": "Hello Al Fogher! I would like to reserve a table.\n\nName:\nGuests:\nDate:\nTime:\nNotes:",
-    "hoursNote": "We reply during opening hours. For last-minute reservations, a phone call works best."
+    "description": "Call us: we answer in person."
   },
   "NotFound": {
     "title": "Page not found",

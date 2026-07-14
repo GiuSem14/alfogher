@@ -102,13 +102,9 @@
     "copyright": "© {year} Al Fogher. Tutti i diritti riservati."
   },
   "Reservation": {
+    "eyebrow": "Prenotazioni",
     "title": "Prenota un tavolo",
-    "description": "Scrivici su WhatsApp o chiamaci: ti rispondiamo noi, di persona.",
-    "whatsappCta": "Prenota su WhatsApp",
-    "phoneCta": "Chiama {phone}",
-    "floatingLabel": "Prenota un tavolo su WhatsApp",
-    "whatsappMessage": "Ciao Al Fogher! Vorrei prenotare un tavolo.\n\nNome:\nPersone:\nData:\nOrario:\nNote:",
-    "hoursNote": "Ti rispondiamo negli orari di apertura. Per le prenotazioni dell'ultimo momento, meglio una telefonata."
+    "description": "Chiamaci: ti rispondiamo noi, di persona."
   },
   "NotFound": {
     "title": "Pagina non trovata",

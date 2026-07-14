@@ -73,10 +73,9 @@ export const restaurantConfig: RestaurantConfig = {
   map: {
     // TODO: link "come arrivare" reale (Google Maps) e, se serve, embedUrl per l'iframe.
     directionsUrl: 'https://maps.google.com/?q=Al+Fogher+Piazza+Armerina',
-    // TODO: URL embed reale della mappa. ⚠️ Il pin della scheda Google è SBAGLIATO
-    // (porta nel posto errato): prima correggere il pin, poi incollare qui l'embed.
-    // 'TODO' finché non è reale → la guard blocca e la mappa NON viene renderizzata.
-    embedUrl: 'TODO'
+    // Embed reale della mappa (Nicolò) — pin corretto su "Al Fogher".
+    embedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29078.150699892765!2d14.38622466406779!3d37.40428993149228!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13111edd43125aad%3A0xda0b83567f03e0c7!2sAl%20Fogher!5e0!3m2!1sit!2sit!4v1784063622969!5m2!1sit!2sit'
   },
   assets: {
     // Foto reale della sala (verticale 2:3): tavolo apparecchiato + parete a mosaico.

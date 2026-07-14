@@ -3,10 +3,9 @@ import {Cormorant_Garamond, Inter, Lora} from 'next/font/google';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {formatLockupLine, getNavSections, SiteFooter, WhatsAppFloatingButton} from '@repo/ui';
+import {formatLockupLine, getNavSections, SiteFooter} from '@repo/ui';
 import {routing} from '@/i18n/routing';
 import {ThemeProvider} from '@/components/ThemeProvider';
-import {ThemeSwitcher} from '@/components/ThemeSwitcher';
 import {Header} from '@/components/header/Header';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
@@ -81,9 +80,6 @@ export default async function LocaleLayout({
   // Abilita il rendering statico delle pagine localizzate.
   setRequestLocale(locale);
 
-  // Testi del bottone flottante WhatsApp, presente su tutte le pagine.
-  const tReservation = await getTranslations({locale, namespace: 'Reservation'});
-
   // Footer (dati dal config + i18n). I blocchi con dati mancanti (es. legali) non
   // vengono resi; email compare solo se valorizzata.
   const tFooter = await getTranslations({locale, namespace: 'Footer'});
@@ -125,12 +121,6 @@ export default async function LocaleLayout({
               social={footerSocial}
               copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
             />
-            <WhatsAppFloatingButton
-              location={reservationConfig.location}
-              message={tReservation('whatsappMessage')}
-              label={tReservation('floatingLabel')}
-            />
-            <ThemeSwitcher />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

@@ -89,6 +89,25 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         imageSide="start"
       />
 
+      {/* Prenotazione: subito dopo "chi siamo", momento emotivo giusto per la CTA.
+          Trattamento dedicato — centrato, su una lieve velatura bordeaux che la
+          stacca dalle sezioni chiare senza pesare come la fascia Cantina. */}
+      <ReservationSection
+        id="prenota"
+        config={reservationConfig}
+        align="center"
+        className="bg-primary/[0.04]"
+        title={t('title')}
+        description={t('description')}
+        whatsappMessage={t('whatsappMessage')}
+        labels={{
+          whatsapp: t('whatsappCta'),
+          phone: t('phoneCta', {phone: reservationConfig.location.phone.display})
+        }}
+      >
+        <p className="font-body text-muted text-sm">{t('hoursNote')}</p>
+      </ReservationSection>
+
       {/* Sezione "Menù": vetrina fotografica. Secondo stampo (griglia). I piatti
           vengono dal config (id + immagine); l'alt lo prende dall'i18n per id.
           Nome/ingredienti non passati per ora (arriveranno da Angelo). */}
@@ -113,6 +132,7 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         unit={tCantina('unit')}
         title={tCantina('title')}
         text={tCantina('text')}
+        divider="wave"
       />
 
       {/* Sezione "Contatti": dove siamo, orari, contatti. Dati reali dal config;
@@ -134,21 +154,6 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         callLabel={tContatti('call', {phone: reservationConfig.location.phone.display})}
         email={contactEmail}
       />
-
-      {/* Sezione prenotazione reale: destinazione dei CTA #prenota di Header e Hero. */}
-      <ReservationSection
-        id="prenota"
-        config={reservationConfig}
-        title={t('title')}
-        description={t('description')}
-        whatsappMessage={t('whatsappMessage')}
-        labels={{
-          whatsapp: t('whatsappCta'),
-          phone: t('phoneCta', {phone: reservationConfig.location.phone.display})
-        }}
-      >
-        <p className="font-body text-muted text-sm">{t('hoursNote')}</p>
-      </ReservationSection>
     </main>
   );
 }

@@ -34,17 +34,29 @@ export const restaurantConfig: RestaurantConfig = {
     instagram: 'https://www.instagram.com/ristorantealfogher/'
   },
   hours: {
-    // TODO: ORARI REALI — placeholder. Giorno assente = chiuso. Al Fogher è
-    // storicamente chiuso il lunedì, ma confermare fasce pranzo/cena reali.
-    tuesday: [{service: 'dinner', opens: '19:30', closes: '22:30'}],
-    wednesday: [{service: 'dinner', opens: '19:30', closes: '22:30'}],
-    thursday: [{service: 'dinner', opens: '19:30', closes: '22:30'}],
-    friday: [{service: 'dinner', opens: '19:30', closes: '22:30'}],
-    saturday: [
-      {service: 'lunch', opens: '12:30', closes: '14:30'},
-      {service: 'dinner', opens: '19:30', closes: '22:30'}
+    // Orari reali (Nicolò). Giorno assente = chiuso → lunedì chiuso.
+    // Mar–Sab: pranzo + cena. Domenica: solo pranzo.
+    tuesday: [
+      {service: 'lunch', opens: '12:00', closes: '14:30'},
+      {service: 'dinner', opens: '19:00', closes: '23:00'}
     ],
-    sunday: [{service: 'lunch', opens: '12:30', closes: '14:30'}]
+    wednesday: [
+      {service: 'lunch', opens: '12:00', closes: '14:30'},
+      {service: 'dinner', opens: '19:00', closes: '23:00'}
+    ],
+    thursday: [
+      {service: 'lunch', opens: '12:00', closes: '14:30'},
+      {service: 'dinner', opens: '19:00', closes: '23:00'}
+    ],
+    friday: [
+      {service: 'lunch', opens: '12:00', closes: '14:30'},
+      {service: 'dinner', opens: '19:00', closes: '23:00'}
+    ],
+    saturday: [
+      {service: 'lunch', opens: '12:00', closes: '14:30'},
+      {service: 'dinner', opens: '19:00', closes: '23:00'}
+    ],
+    sunday: [{service: 'lunch', opens: '12:00', closes: '14:30'}]
   },
   address: {
     // Indirizzo reale (Nicolò): via + contrada + comune.
@@ -91,8 +103,9 @@ export const restaurantConfig: RestaurantConfig = {
     location: {
       id: 'piazza-armerina',
       name: 'Al Fogher',
-      // TODO: numero WhatsApp reale (solo cifre con prefisso, senza '+').
-      // Da chiedere a Nicolò: è un account WhatsApp Business?
+      // Al Fogher NON ha WhatsApp: il numero è un fisso. Il canale è disattivato
+      // (channels sotto). whatsappPhone resta placeholder (richiesto dal tipo)
+      // finché la famiglia non decide se attivare un WhatsApp Business.
       whatsappPhone: '390000000000',
       phone: {
         // Numero di telefono reale (Nicolò).
@@ -100,6 +113,7 @@ export const restaurantConfig: RestaurantConfig = {
         display: '0935 684123'
       }
     },
-    channels: ['whatsapp', 'phone']
+    // Solo telefono: la CTA primaria è "Chiama". WhatsApp non offerto (vedi sopra).
+    channels: ['phone']
   }
 };

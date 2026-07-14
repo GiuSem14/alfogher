@@ -112,6 +112,7 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         eyebrow={tMenu('eyebrow')}
         title={tMenu('title')}
         intro={tMenu('intro')}
+        align="center"
         dishes={restaurantConfig.menu.dishes.map((dish) => ({
           src: dish.image,
           alt: menuDishTexts[dish.id]?.alt ?? ''
@@ -139,6 +140,7 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         eyebrow={tContatti('eyebrow')}
         title={tContatti('title')}
         intro={tContatti('intro')}
+        align="center"
         addressTitle={tContatti('addressTitle')}
         addressLines={contactAddressLines}
         directions={contactDirections}

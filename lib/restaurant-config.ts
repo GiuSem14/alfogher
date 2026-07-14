@@ -61,8 +61,8 @@ export const restaurantConfig: RestaurantConfig = {
     directionsUrl: 'https://maps.google.com/?q=Al+Fogher+Piazza+Armerina'
   },
   assets: {
-    // Placeholder temporaneo condiviso col resto degli asset (vedi CLAUDE.md).
-    heroImage: '/images/hero/hero-home.webp'
+    // Foto reale della sala (verticale 2:3): tavolo apparecchiato + parete a mosaico.
+    heroImage: '/images/hero/al-fogher-hero-sala-mosaico.webp'
   },
   // TODO: email di contatto reale (opzionale: omessa finché ignota).
   reservation: {

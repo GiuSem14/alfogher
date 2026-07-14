@@ -45,6 +45,37 @@
       "That is the meaning of the name. \"Al Fogher\" evokes the hearth — the fire people gather around. Those who come to us are, to us, guests in our home."
     ]
   },
+  "Menu": {
+    "eyebrow": "Our cuisine",
+    "title": "Sicilian cooking, interpreted",
+    "intro": "Dishes that change with the seasons and the market: what you see is a glimpse — the rest is discovered at the table.",
+    "dishes": {
+      "pasta": {
+        "alt": "Spaghetti with toasted breadcrumbs, bottarga, lemon zest and mint, on a white plate."
+      },
+      "pesce-agrumi": {
+        "alt": "Fish salad with orange, fennel, pomegranate, fish roe and mint, on a white plate."
+      },
+      "carne": {
+        "alt": "Braised beef cheek over potatoes and green beans, on a white plate."
+      },
+      "melanzana": {
+        "alt": "Reinterpreted eggplant parmigiana with basil cream and a crisp parmesan tuile, on a white plate."
+      },
+      "pesce": {
+        "alt": "Fish fillet cooked in parchment with cherry tomato, courgette and olive oil."
+      },
+      "carne-uovo": {
+        "alt": "Braised beef with a soft-yolk poached egg, green beans, roasted tomato and pesto, on a white plate."
+      },
+      "zuppa": {
+        "alt": "Soup served in a terracotta pot with egg and rosemary, lid ajar."
+      },
+      "panino": {
+        "alt": "Gourmet sandwich cut in half on a wooden board: artisan bread, meat patty, caramelised onion and lettuce."
+      }
+    }
+  },
   "Reservation": {
     "title": "Reserve a table",
     "description": "Message us on WhatsApp or give us a call: we answer in person.",

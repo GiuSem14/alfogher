@@ -68,6 +68,20 @@ export const restaurantConfig: RestaurantConfig = {
     // La famiglia: ritratto della famiglia Treno.
     familyImage: '/images/storia/al-fogher-storia-famiglia-treno.webp'
   },
+  // Vetrina Menù: solo foto (niente nomi/prezzi — il menù cambia e si scopre al
+  // tavolo). `id` aggancia ogni piatto ai testi in messages/*.json → Menu.dishes.
+  menu: {
+    dishes: [
+      {id: 'pasta', image: '/images/menu/al-fogher-menu-pasta.webp'},
+      {id: 'pesce-agrumi', image: '/images/menu/al-fogher-menu-pesce-agrumi.webp'},
+      {id: 'carne', image: '/images/menu/al-fogher-menu-carne.webp'},
+      {id: 'melanzana', image: '/images/menu/al-fogher-menu-melanzana.webp'},
+      {id: 'pesce', image: '/images/menu/al-fogher-menu-pesce.webp'},
+      {id: 'carne-uovo', image: '/images/menu/al-fogher-menu-carne-uovo.webp'},
+      {id: 'zuppa', image: '/images/menu/al-fogher-menu-zuppa.webp'},
+      {id: 'panino', image: '/images/menu/al-fogher-menu-panino.webp'}
+    ]
+  },
   // TODO: email di contatto reale (opzionale: omessa finché ignota).
   reservation: {
     location: {

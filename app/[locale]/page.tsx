@@ -6,6 +6,7 @@ import {
   formatLockupLine,
   Heading,
   Hero,
+  MenuGallery,
   ReservationSection,
   type RestaurantSectionId,
   Section,
@@ -18,7 +19,6 @@ import {reservationConfig} from '@/lib/reservation-config';
 // link dell'Header e per dare scroll alla pagina. Vengono sostituite man mano
 // dalle sezioni reali (storia è già realizzata, vedi sotto).
 const PLACEHOLDER_SECTIONS = [
-  {id: 'menu', label: 'Menù'},
   {id: 'cantina', label: 'Cantina'},
   {id: 'eventi', label: 'Eventi'},
   {id: 'contatti', label: 'Contatti'}
@@ -31,6 +31,12 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
   const tHero = useTranslations('Hero');
   const tStory = useTranslations('Story');
   const tFamily = useTranslations('Family');
+  const tMenu = useTranslations('Menu');
+
+  // Testi dei piatti indicizzati per id (alt oggi; nome/ingredienti in futuro).
+  // Letti come oggetto grezzo per agganciarli agli id del config senza chiave
+  // dinamica tipizzata.
+  const menuDishTexts = tMenu.raw('dishes') as Record<string, {alt: string}>;
 
   // Ancora stabile (config) per id di sezione — destinazione dei CTA dell'Hero.
   const anchorOf = (id: RestaurantSectionId) =>
@@ -67,6 +73,20 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         paragraphs={tFamily.raw('body') as string[]}
         image={{src: restaurantConfig.assets.familyImage, alt: tFamily('imageAlt')}}
         imageSide="start"
+      />
+
+      {/* Sezione "Menù": vetrina fotografica. Secondo stampo (griglia). I piatti
+          vengono dal config (id + immagine); l'alt lo prende dall'i18n per id.
+          Nome/ingredienti non passati per ora (arriveranno da Angelo). */}
+      <MenuGallery
+        id="menu"
+        eyebrow={tMenu('eyebrow')}
+        title={tMenu('title')}
+        intro={tMenu('intro')}
+        dishes={restaurantConfig.menu.dishes.map((dish) => ({
+          src: dish.image,
+          alt: menuDishTexts[dish.id]?.alt ?? ''
+        }))}
       />
 
       {/* Sezioni segnaposto (in costruzione): servono solo come bersaglio delle

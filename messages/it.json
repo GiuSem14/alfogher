@@ -45,6 +45,37 @@
       "È il senso del nome. \"Al Fogher\" richiama il focolare — il fuoco attorno a cui ci si raduna. Chi entra da noi, per noi, è ospite di casa."
     ]
   },
+  "Menu": {
+    "eyebrow": "La nostra cucina",
+    "title": "Cucina siciliana, interpretata",
+    "intro": "Piatti che cambiano con le stagioni e con il mercato: quello che vedete è un assaggio, il resto si scopre al tavolo.",
+    "dishes": {
+      "pasta": {
+        "alt": "Spaghetti con mollica tostata, bottarga, scorza di limone e menta, su piatto bianco."
+      },
+      "pesce-agrumi": {
+        "alt": "Insalata di pesce con arancia, finocchio, melagrana, uova di pesce e menta, su piatto bianco."
+      },
+      "carne": {
+        "alt": "Guancia di manzo brasata su patate e fagiolini, su piatto bianco."
+      },
+      "melanzana": {
+        "alt": "Parmigiana di melanzane rivisitata con crema al basilico e cialda di parmigiano, su piatto bianco."
+      },
+      "pesce": {
+        "alt": "Filetto di pesce cotto al cartoccio con pomodorino, zucchine e olio d'oliva."
+      },
+      "carne-uovo": {
+        "alt": "Manzo brasato con uovo in camicia dal tuorlo morbido, fagiolini, pomodoro arrostito e pesto, su piatto bianco."
+      },
+      "zuppa": {
+        "alt": "Zuppa servita in coccio di terracotta con uovo e rosmarino, coperchio socchiuso."
+      },
+      "panino": {
+        "alt": "Panino gourmet tagliato a metà su tagliere di legno: pane artigianale, hamburger di carne, cipolla caramellata e insalata."
+      }
+    }
+  },
   "Reservation": {
     "title": "Prenota un tavolo",
     "description": "Scrivici su WhatsApp o chiamaci: ti rispondiamo noi, di persona.",

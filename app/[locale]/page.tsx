@@ -1,5 +1,5 @@
 import {use} from 'react';
-import {useTranslations} from 'next-intl';
+import {useFormatter, useTranslations} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
 import {
   ContactSection,
@@ -12,6 +12,10 @@ import {
   SplitSection,
   StatementBlock
 } from '@repo/ui';
+import type {CarouselImageRef, SplitSectionImage} from '@repo/ui';
+import {AnimateOnScroll, ImageCarousel} from '@repo/ui/client';
+import {Link} from '@/i18n/navigation';
+import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 
@@ -21,25 +25,69 @@ function isRealDirectionsUrl(url: string): boolean {
   return !/google\.[a-z.]+\/\?q=/i.test(url);
 }
 
+// Unisce le foto del config (src, per id) con gli alt i18n (mappa "images" del
+// namespace di sezione). Restituisce l'array pronto per il carosello, o undefined
+// se il config non ha la lista (→ SplitSection ricade sull'immagine singola).
+function toCarouselImages(
+  refs: readonly CarouselImageRef[] | undefined,
+  alts: Record<string, {alt: string}>
+): SplitSectionImage[] | undefined {
+  return refs?.map((ref) => ({src: ref.src, alt: alts[ref.id]?.alt ?? ''}));
+}
+
 export default function HomePage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = use(params);
   setRequestLocale(locale);
   const t = useTranslations('Reservation');
   const tHero = useTranslations('Hero');
   const tStory = useTranslations('Story');
+  const tSousChef = useTranslations('SousChef');
   const tFamily = useTranslations('Family');
   const tMenu = useTranslations('Menu');
   const tCantina = useTranslations('Cantina');
   const tContatti = useTranslations('Contatti');
+  const tCarousel = useTranslations('Carousel');
+  const format = useFormatter();
 
-  // Testi dei piatti indicizzati per id (alt oggi; nome/ingredienti in futuro).
-  // Letti come oggetto grezzo per agganciarli agli id del config senza chiave
-  // dinamica tipizzata.
-  const menuDishTexts = tMenu.raw('dishes') as Record<string, {alt: string}>;
+  // Etichette accessibili del carosello (i18n), condivise dalle tre sezioni.
+  // `goToImage` letto grezzo: contiene il token {n} che il componente sostituisce
+  // (t() lo interpreterebbe come argomento ICU mancante).
+  const carouselLabels = {
+    region: tCarousel('region'),
+    previous: tCarousel('previous'),
+    next: tCarousel('next'),
+    goToImage: tCarousel.raw('goToImage') as string
+  };
+
+  // Caroselli: foto dal config (src per id) + alt dall'i18n (mappa "images").
+  const {assets} = restaurantConfig;
+  const storyImages = toCarouselImages(
+    assets.storyImages,
+    tStory.raw('images') as Record<string, {alt: string}>
+  );
+  const sousChefImages = toCarouselImages(
+    assets.sousChefImages,
+    tSousChef.raw('images') as Record<string, {alt: string}>
+  );
+  const familyImages = toCarouselImages(
+    assets.familyImages,
+    tFamily.raw('images') as Record<string, {alt: string}>
+  );
+
+  // Vetrina Menù della home: foto dal config (src per id) + alt dall'i18n.
+  // È un assaggio visivo; la carta vera vive nella pagina /menu.
+  const menuGalleryAlts = tMenu.raw('gallery') as Record<string, {alt: string} | undefined>;
+  const menuGallery = (restaurantConfig.menu.gallery ?? []).map((photo) => ({
+    src: photo.image,
+    alt: menuGalleryAlts[photo.id]?.alt ?? ''
+  }));
+
+  // Recensioni: il config porta chiave + autore + voto reale, l'i18n il testo
+  // per id — stesso join dei piatti del menù.
 
   // Ancora stabile (config) per id di sezione — destinazione dei CTA dell'Hero.
   const anchorOf = (id: RestaurantSectionId) =>
-    restaurantConfig.sections.find((section) => section.id === id)?.anchor ?? '#';
+    restaurantConfig.sections.find((section) => section.id === id)?.href ?? '#';
 
   // Dati Contatti derivati dal config (dati reali; i campi mancanti restano off).
   const {address} = restaurantConfig;
@@ -72,51 +120,85 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
       />
 
       {/* Sezione "La nostra storia": prima sezione narrativa reale, stampo delle
-          successive (SplitSection testo + immagine). Immagine a destra. */}
+          successive (SplitSection testo + immagine). Ora carosello (3 foto di
+          Angelo) al posto dell'immagine singola; `image` resta come fallback.
+          Immagine a destra. `reveal`: ingresso allo scroll — testo da sinistra,
+          immagine da destra (sobrio, reduced-motion safe). */}
       <SplitSection
         id="storia"
         eyebrow={tStory('eyebrow')}
         title={tStory('title')}
         paragraphs={tStory.raw('body') as string[]}
         image={{src: restaurantConfig.assets.storyImage, alt: tStory('imageAlt')}}
+        images={storyImages}
+        carousel={ImageCarousel}
+        carouselLabels={carouselLabels}
         imageSide="end"
+        reveal={AnimateOnScroll}
       />
 
-      {/* Sezione "La famiglia": immagine a sinistra per alternare il ritmo
-          visivo rispetto a Storia. */}
+      {/* Sezione "Sous Chef": Nicolò Treno, tra Storia e Menù. Carosello (3
+          foto). imageSide opposto a Storia ('start') per alternare il ritmo. */}
       <SplitSection
-        id="famiglia"
-        eyebrow={tFamily('eyebrow')}
-        title={tFamily('title')}
-        paragraphs={tFamily.raw('body') as string[]}
-        image={{src: restaurantConfig.assets.familyImage, alt: tFamily('imageAlt')}}
+        id="sous-chef"
+        eyebrow={tSousChef('eyebrow')}
+        title={tSousChef('title')}
+        paragraphs={tSousChef.raw('body') as string[]}
+        images={sousChefImages}
+        carousel={ImageCarousel}
+        carouselLabels={carouselLabels}
         imageSide="start"
+        reveal={AnimateOnScroll}
       />
 
-      {/* Prenotazione: subito dopo "chi siamo", momento emotivo giusto per la CTA.
-          Callout editoriale — cornice ottone su crema, centrato, unico CTA (telefono).
-          Al Fogher non ha WhatsApp: la CTA è "Chiama". */}
-      <ReservationCallout
-        id="prenota"
-        eyebrow={t('eyebrow')}
-        title={t('title')}
-        subtitle={t('description')}
-        location={reservationConfig.location}
-      />
-
-      {/* Sezione "Menù": vetrina fotografica. Secondo stampo (griglia). I piatti
-          vengono dal config (id + immagine); l'alt lo prende dall'i18n per id.
-          Nome/ingredienti non passati per ora (arriveranno da Angelo). */}
+      {/* Sezione "La nostra cucina": vetrina fotografica (assaggio visivo). La
+          carta leggibile vive nella pagina dedicata /menu, dove punta sia la
+          voce di nav "Menù" sia il CTA qui sotto. */}
       <MenuGallery
         id="menu"
         eyebrow={tMenu('eyebrow')}
         title={tMenu('title')}
         intro={tMenu('intro')}
         align="center"
-        dishes={restaurantConfig.menu.dishes.map((dish) => ({
-          src: dish.image,
-          alt: menuDishTexts[dish.id]?.alt ?? ''
-        }))}
+        dishes={menuGallery}
+        cta={
+          <Link
+            href="/menu"
+            className="font-ui border-primary text-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-accent focus-visible:ring-offset-background inline-flex h-12 items-center justify-center rounded-md border px-7 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+          >
+            {tMenu('ctaFull')}
+          </Link>
+        }
+      />
+
+      {/* Prenotazione: striscia full-bleed bordeaux, bassa, con unico CTA a
+          destra. Al Fogher non ha WhatsApp: la CTA è "Chiama".
+          Posizione: tra Menù e Famiglia. Sta DOPO il menù (si desidera il
+          piatto, poi si prenota) e soprattutto NON è adiacente alla Cantina:
+          Famiglia (fondo chiaro) fa da stacco tra le due fasce bordeaux, che
+          altrimenti si fondono in un blocco unico. */}
+      <ReservationCallout
+        id="prenota"
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        location={reservationConfig.location}
+      />
+
+      {/* Sezione "La famiglia": carosello (3 foto della famiglia). `image` resta
+          come fallback. Immagine a sinistra. `reveal`: ingresso allo scroll —
+          ogni colonna scivola dal proprio lato; la direzione la deriva
+          SplitSection dal lato della colonna. */}
+      <SplitSection
+        id="famiglia"
+        eyebrow={tFamily('eyebrow')}
+        title={tFamily('title')}
+        paragraphs={tFamily.raw('body') as string[]}
+        image={{src: restaurantConfig.assets.familyImage, alt: tFamily('imageAlt')}}
+        images={familyImages}
+        carousel={ImageCarousel}
+        carouselLabels={carouselLabels}
+        imageSide="start"
+        reveal={AnimateOnScroll}
       />
 
       {/* Sezione "Cantina": statement block su fondo bordeaux con bordi ondulati
@@ -131,6 +213,14 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         text={tCantina('text')}
         wavyEdges
       />
+
+      {/* Sezione "Recensioni": header con il dato aggregato reale (voto medio +
+          numero) e griglia di card. Fondo CHIARO di proposito: la Cantina qui
+          sopra è bordeaux, due fasce bordeaux adiacenti si fondono.
+          La sezione dipende SOLO dalla presenza del blocco `reviews` in config
+          (3No non ce l'ha ancora). NON legarla al link Google né al numero di
+          recensioni: le card devono vedersi sempre. */}
+      <ReviewsBlock id="recensioni" />
 
       {/* Sezione "Contatti": dove siamo, orari, contatti. Dati reali dal config;
           "come arrivare" ed email compaiono solo quando valorizzati/reali.

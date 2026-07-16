@@ -14,7 +14,7 @@ export function useNavItems(): readonly NavItem[] {
   const t = useTranslations('Nav');
   return getNavSections(restaurantConfig).map((section) => ({
     id: section.id,
-    href: section.anchor,
+    href: section.href,
     label: t(section.id)
   }));
 }

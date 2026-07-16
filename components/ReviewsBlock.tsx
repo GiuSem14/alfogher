@@ -1,0 +1,57 @@
+import {useTranslations} from 'next-intl';
+import {type Review, ReviewsSection} from '@repo/ui';
+import {restaurantConfig} from '@/lib/restaurant-config';
+
+/**
+ * Sezione "Dicono di noi", pronta al montaggio: fa il join config + i18n e
+ * rende `ReviewsSection`. Componente SERVER.
+ *
+ * Esiste per avere UNA sola fonte: è montato sia in home sia in /menu, e il
+ * join sta qui una volta invece che copiato in due pagine. Cambiare le
+ * recensioni (config o messages) le aggiorna ovunque, e non possono divergere.
+ *
+ * `id` è parametrico perché l'ancora della home ('#recensioni') è un bersaglio
+ * di navigazione, mentre in /menu la sezione è solo un blocco della pagina.
+ */
+export function ReviewsBlock({id = 'recensioni'}: {id?: string}) {
+  const t = useTranslations('Reviews');
+  const reviewsConfig = restaurantConfig.reviews;
+
+  // Nessun blocco `reviews` in config (es. 3No) → niente sezione.
+  if (reviewsConfig == null) return null;
+
+  // Il config porta chiave + autore + voto reale, l'i18n il testo per id.
+  const reviewTexts = t.raw('items') as Record<string, {text: string} | undefined>;
+  const reviews: Review[] = reviewsConfig.items.map((ref) => ({
+    id: ref.id,
+    author: ref.author,
+    rating: ref.rating,
+    text: reviewTexts[ref.id]?.text ?? ''
+  }));
+
+  // `{rating}` letto grezzo: è un token che sostituisce ReviewGrid, non un
+  // argomento ICU (t() lo tratterebbe come parametro mancante).
+  const cardRatingLabel = t.raw('cardRatingLabel') as string;
+
+  // CTA verso Google: resa solo con un URL reale. Oggi è un TODO in config
+  // (link non ancora fornito) → niente bottone, e la guard blocca il build prod.
+  // Il gate vale SOLO per il bottone: le card non dipendono da questo link.
+  const cta = reviewsConfig.googleUrl.startsWith('https://')
+    ? {href: reviewsConfig.googleUrl, label: t('cta')}
+    : undefined;
+
+  return (
+    <ReviewsSection
+      id={id}
+      eyebrow={t('eyebrow')}
+      title={t('title')}
+      aggregateLabel={t('aggregate', {
+        rating: reviewsConfig.rating,
+        count: reviewsConfig.count
+      })}
+      reviews={reviews}
+      cardRatingLabel={cardRatingLabel}
+      cta={cta}
+    />
+  );
+}

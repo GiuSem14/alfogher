@@ -33,7 +33,36 @@
       "Al Fogher nasce nel 1992 in un ex casello ferroviario, tra Piazza Armerina e Aidone. A guidarlo, da allora, è Angelo Treno.",
       "La sua è una cucina siciliana che parte dalla materia prima del territorio e la interpreta con mano personale — senza folklore, senza scorciatoie. Ad accompagnarla, una cantina di oltre 450 etichette, costruita negli anni una bottiglia alla volta.",
       "Trent'anni dopo, il casello è ancora un luogo di passaggio. Solo che adesso invita a fermarsi."
-    ]
+    ],
+    "images": {
+      "angelo-chef": {
+        "alt": "Lo chef Angelo Treno con un mazzo di alloro fresco, all'ingresso del ristorante Al Fogher."
+      },
+      "angelo": {
+        "alt": "Ritratto dello chef Angelo Treno nel suo ristorante Al Fogher."
+      },
+      "angelo-e-moglie": {
+        "alt": "Angelo Treno insieme alla moglie, nella sala del ristorante Al Fogher."
+      }
+    }
+  },
+  "SousChef": {
+    "eyebrow": "Sous Chef",
+    "title": "Nicolò Treno",
+    "body": [
+      "In cucina, accanto ad Angelo, c'è Nicolò. È qui che i piatti prendono forma: le mani sulla materia, il ritmo del servizio, la cura dei dettagli che non si vedono ma si sentono. La tradizione di famiglia che passa da una generazione all'altra, un gesto alla volta."
+    ],
+    "images": {
+      "nicolo-taglia": {
+        "alt": "Nicolò Treno taglia gli ingredienti al banco, concentrato sul lavoro delle mani."
+      },
+      "nicolo-annusa": {
+        "alt": "Nicolò Treno annusa un ingrediente per valutarne la freschezza."
+      },
+      "nicolo-impiatta": {
+        "alt": "Nicolò Treno rifinisce con cura l'impiattamento di un piatto."
+      }
+    }
   },
   "Family": {
     "eyebrow": "Chi siamo",
@@ -42,13 +71,36 @@
     "body": [
       "Dietro ogni servizio c'è la famiglia Treno. In cucina, in sala, in cantina: le stesse persone, ogni giorno, da oltre trent'anni.",
       "È il senso del nome. \"Al Fogher\" richiama il focolare — il fuoco attorno a cui ci si raduna. Chi entra da noi, per noi, è ospite di casa."
-    ]
+    ],
+    "images": {
+      "famiglia-treno": {
+        "alt": "La famiglia Treno sotto il pergolato del ristorante Al Fogher."
+      },
+      "famiglia-calici": {
+        "alt": "La famiglia Treno brinda con i calici a tavola, al ristorante Al Fogher."
+      },
+      "famiglia-dehor": {
+        "alt": "La famiglia Treno nel dehors del ristorante Al Fogher."
+      }
+    }
+  },
+  "Carousel": {
+    "region": "Galleria fotografica",
+    "previous": "Foto precedente",
+    "next": "Foto successiva",
+    "goToImage": "Vai alla foto {n}"
   },
   "Menu": {
     "eyebrow": "La nostra cucina",
     "title": "Cucina siciliana, interpretata",
-    "intro": "Piatti che cambiano con le stagioni e con il mercato: quello che vedete è un assaggio, il resto si scopre al tavolo.",
-    "dishes": {
+    "intro": "Piatti che cambiano con le stagioni e con il mercato: la carta si rinnova, la materia prima resta la stessa ossessione.",
+    "ctaFull": "Vedi il menù completo →",
+    "pageTitle": "Il menù",
+    "pageEyebrow": "Menù",
+    "reserveCta": "Prenota ora",
+    "photosEyebrow": "In cucina",
+    "photosTitle": "I nostri piatti",
+    "gallery": {
       "pasta": {
         "alt": "Spaghetti con mollica tostata, bottarga, scorza di limone e menta, su piatto bianco."
       },
@@ -73,6 +125,68 @@
       "panino": {
         "alt": "Panino gourmet tagliato a metà su tagliere di legno: pane artigianale, hamburger di carne, cipolla caramellata e insalata."
       }
+    },
+    "courses": {
+      "antipasti": "Antipasti",
+      "primi": "Primi",
+      "secondi": "Secondi",
+      "dolci": "Dolci"
+    },
+    "dishes": {
+      "parmigiana": {
+        "name": "Parmigiana di melanzane",
+        "description": "Crema al basilico, cialda di parmigiano.",
+        "alt": "Parmigiana di melanzane rivisitata con crema al basilico e cialda di parmigiano, su piatto bianco."
+      },
+      "insalata-mare-agrumi": {
+        "name": "Insalata di mare agli agrumi",
+        "description": "Arancia, finocchio, melagrana, uova di pesce, menta.",
+        "alt": "Insalata di pesce con arancia, finocchio, melagrana, uova di pesce e menta, su piatto bianco."
+      },
+      "sarde-beccafico": {
+        "name": "Sarde a beccafico",
+        "description": "Mollica, uvetta, pinoli, foglia d'alloro."
+      },
+      "spaghetti-bottarga": {
+        "name": "Spaghetti con bottarga e mollica tostata",
+        "description": "Scorza di limone, menta.",
+        "alt": "Spaghetti con mollica tostata, bottarga, scorza di limone e menta, su piatto bianco."
+      },
+      "zuppa-legumi": {
+        "name": "Zuppa di legumi antichi",
+        "description": "Cotta nel coccio, uovo, rosmarino.",
+        "alt": "Zuppa servita in coccio di terracotta con uovo e rosmarino, coperchio socchiuso."
+      },
+      "spaghetti-ricci": {
+        "name": "Spaghetti ai ricci di mare",
+        "description": "Ricci freschi, olio d'oliva, pepe bianco."
+      },
+      "pescato-cartoccio": {
+        "name": "Pescato del giorno al cartoccio",
+        "description": "Pomodorino, zucchine, olio d'oliva.",
+        "alt": "Filetto di pesce cotto al cartoccio con pomodorino, zucchine e olio d'oliva."
+      },
+      "guancia-manzo": {
+        "name": "Guancia di manzo brasata",
+        "description": "Patate, fagiolini, fondo di cottura.",
+        "alt": "Guancia di manzo brasata su patate e fagiolini, su piatto bianco."
+      },
+      "maialino-nebrodi": {
+        "name": "Maialino dei Nebrodi",
+        "description": "Cotto a bassa temperatura, mela cotogna."
+      },
+      "cassata": {
+        "name": "Cassata siciliana",
+        "description": "Ricotta di pecora, pasta reale, frutta candita."
+      },
+      "cannolo": {
+        "name": "Cannolo di ricotta",
+        "description": "Scorza fritta al momento, pistacchio di Bronte."
+      },
+      "granita-mandorla": {
+        "name": "Granita di mandorla",
+        "description": "Mandorle di Avola, brioche col tuppo."
+      }
     }
   },
   "Cantina": {
@@ -80,6 +194,27 @@
     "unit": "etichette",
     "title": "Una ricerca lunga trent'anni",
     "text": "Oltre 450 etichette selezionate una alla volta. Grandi nomi e piccoli produttori siciliani, per accompagnare ogni piatto con la bottiglia giusta."
+  },
+  "Reviews": {
+    "eyebrow": "Dicono di noi",
+    "title": "Le parole dei nostri ospiti",
+    "aggregate": "{rating, number} · {count, number} recensioni su Google",
+    "cta": "Leggi tutte su Google",
+    "cardRatingLabel": "Valutazione {rating} su 5",
+    "items": {
+      "vittoria-s": {
+        "text": "Locale storico, cucina di alta qualità. È compreso nella guida dei migliori ristoranti d'Italia a buon diritto. Piatti di pesce squisiti e dolci indimenticabili."
+      },
+      "linda-naegeli": {
+        "text": "Cibo e servizio eccellenti. Abbiamo preso il menù del pranzo. Era tutto delizioso."
+      },
+      "rom": {
+        "text": "Un vero gioiello, segnalato dalla guida Michelin, che propone una cucina italiana con prodotti locali e la raffinatezza dell'alta ristorazione in stile francese."
+      },
+      "rosanna-piazza": {
+        "text": "Bellissima esperienza! Locale accogliente e cibo molto buono! Ottima carta dei vini e dolci gourmet. Tutto perfetto."
+      }
+    }
   },
   "Contatti": {
     "eyebrow": "Contatti",
@@ -103,8 +238,7 @@
   },
   "Reservation": {
     "eyebrow": "Prenotazioni",
-    "title": "Prenota un tavolo",
-    "description": "Chiamaci: ti rispondiamo noi, di persona."
+    "title": "Prenota il tuo tavolo"
   },
   "NotFound": {
     "title": "Pagina non trovata",

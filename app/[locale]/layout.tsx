@@ -3,7 +3,7 @@ import {Cormorant_Garamond, Inter, Lora} from 'next/font/google';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {formatLockupLine, getNavSections, SiteFooter} from '@repo/ui';
+import {formatLockupLine, getNavSections, isRouteHref, SiteFooter} from '@repo/ui';
 import {routing} from '@/i18n/routing';
 import {ThemeProvider} from '@/components/ThemeProvider';
 import {Header} from '@/components/header/Header';
@@ -85,8 +85,11 @@ export default async function LocaleLayout({
   const tFooter = await getTranslations({locale, namespace: 'Footer'});
   const tNav = await getTranslations({locale, namespace: 'Nav'});
   const {identity, address, social, email} = restaurantConfig;
+  // Le rotte ('/menu') vanno prefissate col locale: il footer usa <a> puri, non
+  // il Link i18n, quindi il prefisso lo mettiamo qui (il layout il locale ce
+  // l'ha). Le ancore ('#storia') restano com'erano.
   const footerNav = getNavSections(restaurantConfig).map((section) => ({
-    href: section.anchor,
+    href: isRouteHref(section.href) ? `/${locale}${section.href}` : section.href,
     label: tNav(section.id)
   }));
   const footerSocial = social.instagram

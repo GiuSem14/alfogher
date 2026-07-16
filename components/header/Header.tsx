@@ -1,8 +1,9 @@
 'use client';
 
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {type RestaurantSectionId} from '@repo/ui';
 import {Header as SharedHeader} from '@repo/ui/client';
+import {Link, usePathname} from '@/i18n/navigation';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {Logo} from './Logo';
 import {LanguageSwitcher} from './LanguageSwitcher';
@@ -19,15 +20,31 @@ export function Header() {
   const t = useTranslations('Header');
   const tCta = useTranslations('Cta');
   const navItems = useNavItems();
+  const pathname = usePathname();
+  const locale = useLocale();
 
-  const anchorOf = (id: RestaurantSectionId) =>
-    restaurantConfig.sections.find((section) => section.id === id)?.anchor ?? '#';
+  // Trasparente solo sulla HOME, dove sotto c'è l'hero a tutto schermo. Sulle
+  // pagine interne (es. /menu) non c'è nulla da lasciar trasparire: header
+  // sempre solido, altrimenti il testo galleggia sul fondo crema.
+  // `usePathname` di next-intl è già senza prefisso di lingua → '/' su /it e /en.
+  const isHome = pathname === '/';
+
+  const hrefOf = (id: RestaurantSectionId) =>
+    restaurantConfig.sections.find((section) => section.id === id)?.href ?? '#';
+
+  // La CTA "Prenota" è un'ancora della HOME: da una pagina interna deve
+  // riportare alla home (un '#prenota' su /menu non esiste). Locale esplicito
+  // nell'URL: il bottone è un <a> puro, e un '/#prenota' senza prefisso
+  // passerebbe dal redirect del middleware, che può perdere il frammento.
+  const reserveHref = isHome ? hrefOf('reserve') : `/${locale}/${hrefOf('reserve')}`;
 
   return (
     <SharedHeader
+      transparent={isHome}
+      link={Link}
       logo={<Logo />}
       navItems={navItems}
-      reserveCta={{href: anchorOf('reserve'), label: tCta('reserve')}}
+      reserveCta={{href: reserveHref, label: tCta('reserve')}}
       labels={{openMenu: t('openMenu'), closeMenu: t('closeMenu'), mainNav: t('mainNav')}}
       languageSwitcher={<LanguageSwitcher />}
       mobileMenuLanguageSwitcher={<LanguageSwitcher className="text-base" />}

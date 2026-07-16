@@ -33,7 +33,36 @@
       "Al Fogher was born in 1992 in a former railway house, between Piazza Armerina and Aidone. Since then, it has been led by Angelo Treno.",
       "His is a Sicilian cuisine that starts from the region's produce and interprets it with a personal hand — no folklore, no shortcuts. Alongside it, a cellar of over 450 labels, built over the years one bottle at a time.",
       "Thirty years on, the railway house is still a place of passage. Only now, it invites you to stay."
-    ]
+    ],
+    "images": {
+      "angelo-chef": {
+        "alt": "Chef Angelo Treno holding a bunch of fresh bay leaves at the entrance of Al Fogher."
+      },
+      "angelo": {
+        "alt": "Portrait of chef Angelo Treno in his restaurant, Al Fogher."
+      },
+      "angelo-e-moglie": {
+        "alt": "Angelo Treno together with his wife, in the dining room at Al Fogher."
+      }
+    }
+  },
+  "SousChef": {
+    "eyebrow": "Sous Chef",
+    "title": "Nicolò Treno",
+    "body": [
+      "In the kitchen, beside Angelo, is Nicolò. This is where the dishes take shape: hands on the ingredients, the rhythm of service, the care for the details you don't see but you feel. A family tradition passed from one generation to the next, one gesture at a time."
+    ],
+    "images": {
+      "nicolo-taglia": {
+        "alt": "Nicolò Treno slicing ingredients at the counter, focused on the work of his hands."
+      },
+      "nicolo-annusa": {
+        "alt": "Nicolò Treno smelling an ingredient to check its freshness."
+      },
+      "nicolo-impiatta": {
+        "alt": "Nicolò Treno carefully finishing the plating of a dish."
+      }
+    }
   },
   "Family": {
     "eyebrow": "Who we are",
@@ -42,13 +71,36 @@
     "body": [
       "Behind every service is the Treno family. In the kitchen, in the dining room, in the cellar: the same people, every day, for over thirty years.",
       "That is the meaning of the name. \"Al Fogher\" evokes the hearth — the fire people gather around. Those who come to us are, to us, guests in our home."
-    ]
+    ],
+    "images": {
+      "famiglia-treno": {
+        "alt": "The Treno family under the pergola at Al Fogher."
+      },
+      "famiglia-calici": {
+        "alt": "The Treno family toasting with wine glasses at the table, at Al Fogher."
+      },
+      "famiglia-dehor": {
+        "alt": "The Treno family in the outdoor dining area at Al Fogher."
+      }
+    }
+  },
+  "Carousel": {
+    "region": "Photo gallery",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "goToImage": "Go to photo {n}"
   },
   "Menu": {
     "eyebrow": "Our cuisine",
     "title": "Sicilian cooking, interpreted",
-    "intro": "Dishes that change with the seasons and the market: what you see is a glimpse — the rest is discovered at the table.",
-    "dishes": {
+    "intro": "Dishes that change with the seasons and the market: the menu is rewritten, the obsession with the ingredients is not.",
+    "ctaFull": "See the full menu →",
+    "pageTitle": "The menu",
+    "pageEyebrow": "Menu",
+    "reserveCta": "Book now",
+    "photosEyebrow": "In the kitchen",
+    "photosTitle": "Our dishes",
+    "gallery": {
       "pasta": {
         "alt": "Spaghetti with toasted breadcrumbs, bottarga, lemon zest and mint, on a white plate."
       },
@@ -73,6 +125,68 @@
       "panino": {
         "alt": "Gourmet sandwich cut in half on a wooden board: artisan bread, meat patty, caramelised onion and lettuce."
       }
+    },
+    "courses": {
+      "antipasti": "Starters",
+      "primi": "First courses",
+      "secondi": "Main courses",
+      "dolci": "Desserts"
+    },
+    "dishes": {
+      "parmigiana": {
+        "name": "Eggplant parmigiana",
+        "description": "Basil cream, crisp parmesan tuile.",
+        "alt": "Reinterpreted eggplant parmigiana with basil cream and a crisp parmesan tuile, on a white plate."
+      },
+      "insalata-mare-agrumi": {
+        "name": "Seafood salad with citrus",
+        "description": "Orange, fennel, pomegranate, fish roe, mint.",
+        "alt": "Fish salad with orange, fennel, pomegranate, fish roe and mint, on a white plate."
+      },
+      "sarde-beccafico": {
+        "name": "Sarde a beccafico",
+        "description": "Breadcrumbs, raisins, pine nuts, bay leaf."
+      },
+      "spaghetti-bottarga": {
+        "name": "Spaghetti with bottarga and toasted breadcrumbs",
+        "description": "Lemon zest, mint.",
+        "alt": "Spaghetti with toasted breadcrumbs, bottarga, lemon zest and mint, on a white plate."
+      },
+      "zuppa-legumi": {
+        "name": "Heritage pulse soup",
+        "description": "Cooked in terracotta, egg, rosemary.",
+        "alt": "Soup served in a terracotta pot with egg and rosemary, lid ajar."
+      },
+      "spaghetti-ricci": {
+        "name": "Spaghetti with sea urchin",
+        "description": "Fresh urchin, olive oil, white pepper."
+      },
+      "pescato-cartoccio": {
+        "name": "Catch of the day in parchment",
+        "description": "Cherry tomato, courgette, olive oil.",
+        "alt": "Fish fillet cooked in parchment with cherry tomato, courgette and olive oil."
+      },
+      "guancia-manzo": {
+        "name": "Braised beef cheek",
+        "description": "Potatoes, green beans, pan juices.",
+        "alt": "Braised beef cheek over potatoes and green beans, on a white plate."
+      },
+      "maialino-nebrodi": {
+        "name": "Nebrodi suckling pig",
+        "description": "Slow-cooked, quince."
+      },
+      "cassata": {
+        "name": "Sicilian cassata",
+        "description": "Sheep's ricotta, marzipan, candied fruit."
+      },
+      "cannolo": {
+        "name": "Ricotta cannolo",
+        "description": "Shell fried to order, Bronte pistachio."
+      },
+      "granita-mandorla": {
+        "name": "Almond granita",
+        "description": "Avola almonds, brioche col tuppo."
+      }
     }
   },
   "Cantina": {
@@ -80,6 +194,27 @@
     "unit": "labels",
     "title": "A search thirty years in the making",
     "text": "Over 450 labels chosen one at a time. Great names and small Sicilian producers, to pair every dish with the right bottle."
+  },
+  "Reviews": {
+    "eyebrow": "What they say about us",
+    "title": "In our guests' words",
+    "aggregate": "{rating, number} · {count, number} reviews on Google",
+    "cta": "Read them all on Google",
+    "cardRatingLabel": "Rating {rating} out of 5",
+    "items": {
+      "vittoria-s": {
+        "text": "A historic place, high-quality cooking. It is rightly included in the guide to Italy's best restaurants. Exquisite fish dishes and unforgettable desserts."
+      },
+      "linda-naegeli": {
+        "text": "Excellent food and service. We had the lunch menu. Everything was delicious."
+      },
+      "rom": {
+        "text": "A real gem, listed in the Michelin guide, serving Italian cuisine with local produce and the refinement of French-style fine dining."
+      },
+      "rosanna-piazza": {
+        "text": "Wonderful experience! Welcoming place and very good food! Excellent wine list and gourmet desserts. Everything perfect."
+      }
+    }
   },
   "Contatti": {
     "eyebrow": "Contact",
@@ -103,8 +238,7 @@
   },
   "Reservation": {
     "eyebrow": "Reservations",
-    "title": "Reserve a table",
-    "description": "Call us: we answer in person."
+    "title": "Reserve your table"
   },
   "NotFound": {
     "title": "Page not found",

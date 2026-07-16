@@ -16,7 +16,7 @@ import {useNavItems} from './use-nav-items';
  * e mobile), footer Instagram, ancora "Prenota" — passati come props/slot. Il
  * montaggio in `layout.tsx` resta invariato (`{Header}` da questo path).
  */
-export function Header({preview = false}: {preview?: boolean} = {}) {
+export function Header() {
   const t = useTranslations('Header');
   const tCta = useTranslations('Cta');
   const navItems = useNavItems();
@@ -41,9 +41,6 @@ export function Header({preview = false}: {preview?: boolean} = {}) {
   return (
     <SharedHeader
       transparent={isHome}
-      // Con il banner di anteprima (fisso, h-8) l'header scende sotto di lui:
-      // sono entrambi `fixed top-0`, altrimenti si sovrappongono.
-      className={preview ? 'top-8' : undefined}
       link={Link}
       logo={<Logo />}
       navItems={navItems}

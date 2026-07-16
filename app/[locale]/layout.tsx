@@ -7,8 +7,6 @@ import {formatLockupLine, getNavSections, isRouteHref, SiteFooter} from '@repo/u
 import {routing} from '@/i18n/routing';
 import {ThemeProvider} from '@/components/ThemeProvider';
 import {Header} from '@/components/header/Header';
-import {PreviewBanner} from '@/components/PreviewBanner';
-import {isPreview} from '@/lib/preview';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import '../globals.css';
@@ -107,11 +105,7 @@ export default async function LocaleLayout({
       <body className="bg-background text-foreground font-body antialiased">
         <NextIntlClientProvider>
           <ThemeProvider>
-            {/* Solo nei deploy di anteprima. `isPreview` è server-only: l'Header
-                è un client component e non può leggerlo da sé → glielo passiamo
-                da qui, che è server. */}
-            <PreviewBanner />
-            <Header preview={isPreview} />
+            <Header />
             {children}
             <SiteFooter
               brandName={identity.name}

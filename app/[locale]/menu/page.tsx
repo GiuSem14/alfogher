@@ -14,7 +14,6 @@ import {
 } from '@repo/ui';
 import {routing} from '@/i18n/routing';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
-import {isPreview} from '@/lib/preview';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 
@@ -110,9 +109,8 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
 
   return (
     // pt-20 = altezza dell'header fisso: senza hero sotto cui scorrere, il
-    // contenuto partirebbe coperto. In anteprima l'header scende di h-8 (il
-    // banner), quindi lo spazio da lasciare diventa 20+8 = pt-28.
-    <main className={isPreview ? 'pt-28' : 'pt-20'}>
+    // contenuto partirebbe coperto.
+    <main className="pt-20">
       <MenuList
         id="menu"
         // Occhiello DEDICATO alla pagina ("Menù"), non `Menu.eyebrow`: quella

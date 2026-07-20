@@ -7,6 +7,8 @@ import {
   formatWeekHours,
   Hero,
   MenuGallery,
+  MosaicSection,
+  type PhotoMosaicPhoto,
   ReservationCallout,
   type RestaurantSectionId,
   SplitSection,
@@ -45,6 +47,7 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
   const tFamily = useTranslations('Family');
   const tMenu = useTranslations('Menu');
   const tCantina = useTranslations('Cantina');
+  const tVenue = useTranslations('Venue');
   const tContatti = useTranslations('Contatti');
   const tCarousel = useTranslations('Carousel');
   const format = useFormatter();
@@ -80,6 +83,19 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
   const menuGallery = (restaurantConfig.menu.gallery ?? []).map((photo) => ({
     src: photo.image,
     alt: menuGalleryAlts[photo.id]?.alt ?? ''
+  }));
+
+  // Sezione "Il locale": stesso join di tutte le liste — il config porta id,
+  // sorgente e cella del mosaico, l'i18n l'alt agganciato per id.
+  // Oggi `venue.gallery` è VUOTA (foto non ancora in repo) → MosaicSection non
+  // rende nulla: la sezione si accende da sola quando il config si popola.
+  const venueAlts = tVenue.raw('gallery') as Record<string, {alt: string} | undefined>;
+  const venuePhotos: PhotoMosaicPhoto[] = (restaurantConfig.venue?.gallery ?? []).map((photo) => ({
+    id: photo.id,
+    src: photo.image,
+    alt: venueAlts[photo.id]?.alt ?? '',
+    slot: photo.mosaic.slot,
+    focus: photo.mosaic.focus
   }));
 
   // Recensioni: il config porta chiave + autore + voto reale, l'i18n il testo
@@ -212,6 +228,23 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         title={tCantina('title')}
         text={tCantina('text')}
         wavyEdges
+      />
+
+      {/* Sezione "Il locale": mosaico degli spazi, stesso componente del
+          mosaico piatti di /menu (MosaicSection → PhotoMosaic). Quale scatto
+          va nella cella grande si decide nel config (`venue.gallery[].mosaic`),
+          non qui.
+          Posizione: tra Cantina e Recensioni. Fondo CHIARO, e questo è anche il
+          motivo per cui sta qui: spezza la fascia bordeaux della Cantina prima
+          delle recensioni, come già fa Famiglia tra Prenota e Cantina.
+          Non renderizza nulla finché non arrivano le foto. */}
+      <MosaicSection
+        id="locale"
+        eyebrow={tVenue('eyebrow')}
+        title={tVenue('title')}
+        intro={tVenue('intro')}
+        photos={venuePhotos}
+        reveal={AnimateOnScroll}
       />
 
       {/* Sezione "Recensioni": header con il dato aggregato reale (voto medio +

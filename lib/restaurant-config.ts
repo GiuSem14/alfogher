@@ -26,6 +26,12 @@ export const restaurantConfig: RestaurantConfig = {
     {id: 'menu', href: '/menu'},
     {id: 'story', href: '#storia'},
     {id: 'wines', href: '#cantina'},
+    // "Il locale" (#locale): dichiarata qui perché l'ancora abbia una fonte
+    // unica come tutte le altre, ma FUORI dalla nav — le voci restano 4
+    // (Menù, Storia, Cantina, Contatti) e la sezione si raggiunge scorrendo.
+    // Per portarla in nav basta togliere `inNav`: la label Nav.gallery esiste
+    // già in IT/EN, e l'ordine qui è già quello di rendering.
+    {id: 'gallery', href: '#locale', inNav: false},
     {id: 'contact', href: '#contatti'},
     {id: 'reserve', href: '#prenota', inNav: false}
   ],
@@ -188,6 +194,77 @@ export const restaurantConfig: RestaurantConfig = {
           {id: 'cannolo', price: 9},
           {id: 'granita-mandorla', price: 8}
         ]
+      }
+    ]
+  },
+  // Sezione "Il locale" (#locale) — mosaico degli spazi, tra Cantina e
+  // Recensioni. Foto REALI dello shooting (le uniche del sito che non siano
+  // placeholder, insieme a quelle di storia/sous-chef).
+  //
+  // I conti della griglia, che è quello che decide la composizione:
+  // large (2 col × 2 righe = 4 unità) + wide (2 unità) + 3 normal (3 unità)
+  // = 9 = 3×3 esatto su desktop, nessuna cella vuota. Una griglia a 3 colonne
+  // chiude solo a multipli di 3: con 6 foto (large + wide + 4 normal = 10) la
+  // sesta resterebbe sola in fondo accanto a due celle vuote. Per questo il
+  // mosaico ne mostra CINQUE, ed è una scelta, non una dimenticanza.
+  //
+  // Fuori dal mosaico resta 'esterno' (l'altro scatto del giardino): il dehors
+  // è già raccontato da 'esterno-tavoli'. Se un giorno si vuole rientrare, va
+  // SCAMBIATA con una delle normal, non aggiunta (altrimenti si torna a 10
+  // unità e la griglia si apre). Il suo alt IT/EN è già in messages/*.json →
+  // Venue.gallery.esterno: è tenuto apposta per lo scambio, non è un residuo.
+  //
+  // Sui RITAGLI: tutte le foto sono verticali 2:3 (1400×2100), quindi ogni
+  // cella ritaglia (object-cover). 'large' e 'normal' sono ~1,10:1 e ne
+  // tengono il 61%: lì il margine è comodo e nessuno scatto soffre. La 'wide'
+  // invece è un 2,27:1 e ne tiene ~il 29%: è la cella DELICATA di questo
+  // mosaico, l'unica su cui vada guardato il risultato prima di cambiare foto.
+  // Regola pratica: nella 'wide' sta bene solo uno scatto il cui soggetto vive
+  // già in una fascia orizzontale.
+  //
+  // L'ordine è quello di rendering: [1] cella grande, [2-3] colonna destra,
+  // [4] fascia larga in fondo a sinistra, [5] ultima cella.
+  venue: {
+    gallery: [
+      // Il camino: è il "fogher" che dà il nome al ristorante — eroe naturale.
+      {
+        id: 'interno-camino',
+        image: '/images/locale/al-fogher-locale-interno-camino.webp',
+        mosaic: {slot: 'large'}
+      },
+      // Colonna destra: il verde del dehors stacca sul caldo della cella
+      // grande, poi un'altra sala.
+      {
+        id: 'esterno-tavoli',
+        image: '/images/locale/al-fogher-locale-esterno-tavoli.webp',
+        mosaic: {slot: 'normal'}
+      },
+      {
+        id: 'interno-parete',
+        image: '/images/locale/al-fogher-locale-interno-parete.webp',
+        mosaic: {slot: 'normal'}
+      },
+      // Fascia in fondo.
+      //
+      // ⚠️ COMPROMESSO NOTO: 'interno' è uno scatto verticale 2:3 in una cella
+      // 2,27:1 — ne resta il 29% dell'altezza. Il soffitto a travi, che è la
+      // cosa più caratteristica della sala, va perso: la fascia mostra la
+      // credenza e il tavolo, senza aria sopra. Regge, ma è più compressa di
+      // com'era 'esterno-tavoli' qui (là tavoli ed edera stavano già in banda
+      // orizzontale, quindi il ritaglio lavorava a favore).
+      // `focus` a 60% invece del 50% di default: sposta la fascia in basso
+      // quel tanto che basta a far leggere il tavolo apparecchiato per intero
+      // — a 30-40% il tavolo veniva decapitato. Valori provati a schermo.
+      {
+        id: 'interno',
+        image: '/images/locale/al-fogher-locale-interno.webp',
+        mosaic: {slot: 'wide', focus: '50% 60%'}
+      },
+      // Chiude il dettaglio ravvicinato: cambio di scala dopo tre campi lunghi.
+      {
+        id: 'interno-bicchiere',
+        image: '/images/locale/al-fogher-locale-interno-bicchiere.webp',
+        mosaic: {slot: 'normal'}
       }
     ]
   },

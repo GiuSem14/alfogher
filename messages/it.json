@@ -7,6 +7,7 @@
     "menu": "Menù",
     "story": "Storia",
     "wines": "Cantina",
+    "gallery": "Il locale",
     "contact": "Contatti"
   },
   "Cta": {
@@ -197,6 +198,31 @@
     "unit": "etichette",
     "title": "Una ricerca lunga trent'anni",
     "text": "Oltre 450 etichette selezionate una alla volta. Grandi nomi e piccoli produttori siciliani, per accompagnare ogni piatto con la bottiglia giusta."
+  },
+  "Venue": {
+    "eyebrow": "Gli spazi",
+    "title": "Il nostro locale",
+    "intro": "Un ex casello ferroviario tra le colline: sale raccolte, tavoli distanziati e un dehors che d'estate guarda il giardino.",
+    "gallery": {
+      "interno-camino": {
+        "alt": "Sala con soffitto a travi di legno chiaro, camino in muratura sul fondo e tavoli rotondi apparecchiati con tovaglie bianche e bicchieri azzurri."
+      },
+      "esterno-tavoli": {
+        "alt": "Dehors sotto il pergolato: tavoli rotondi con piano in vetro e sedie in ferro battuto, davanti a una parete di edera."
+      },
+      "interno": {
+        "alt": "Sala interna con vetrina di cristalli, credenza in legno e tavolo rotondo apparecchiato sotto la luce calda delle applique."
+      },
+      "interno-parete": {
+        "alt": "Tavolo apparecchiato accostato alla parete, sotto un dipinto di paesaggio di campagna e una mensola con ceramiche siciliane."
+      },
+      "interno-bicchiere": {
+        "alt": "Dettaglio di un tavolo: calice da vino e bicchiere azzurro in controluce, mentre una mano sistema il coperto."
+      },
+      "esterno": {
+        "alt": "Il pergolato visto dal giardino, tra vasi di fiori e piante mediterranee, con i tavoli in ferro battuto sulla pavimentazione in cotto."
+      }
+    }
   },
   "Reviews": {
     "eyebrow": "Dicono di noi",

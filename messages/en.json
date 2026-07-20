@@ -7,6 +7,7 @@
     "menu": "Menu",
     "story": "Story",
     "wines": "Wines",
+    "gallery": "The place",
     "contact": "Contact"
   },
   "Cta": {
@@ -197,6 +198,31 @@
     "unit": "labels",
     "title": "A search thirty years in the making",
     "text": "Over 450 labels chosen one at a time. Great names and small Sicilian producers, to pair every dish with the right bottle."
+  },
+  "Venue": {
+    "eyebrow": "The spaces",
+    "title": "Our dining rooms",
+    "intro": "A former railway house among the hills: intimate rooms, well-spaced tables and a terrace that looks out over the garden in summer.",
+    "gallery": {
+      "interno-camino": {
+        "alt": "Dining room with a pale wooden beamed ceiling, a masonry fireplace at the back and round tables laid with white linen and pale blue glasses."
+      },
+      "esterno-tavoli": {
+        "alt": "Terrace under the pergola: round glass-topped tables and wrought iron chairs against a wall of ivy."
+      },
+      "interno": {
+        "alt": "Inner dining room with a glass cabinet, a wooden sideboard and a round table laid under the warm light of the wall lamps."
+      },
+      "interno-parete": {
+        "alt": "A laid table against the wall, beneath a painted country landscape and a shelf of Sicilian ceramics."
+      },
+      "interno-bicchiere": {
+        "alt": "Table detail: a wine glass and a pale blue tumbler backlit, as a hand sets the place."
+      },
+      "esterno": {
+        "alt": "The pergola seen from the garden, among pots of flowers and Mediterranean plants, with wrought iron tables on the terracotta paving."
+      }
+    }
   },
   "Reviews": {
     "eyebrow": "What they say about us",

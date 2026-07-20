@@ -3,14 +3,11 @@ import {use} from 'react';
 import {useFormatter, useTranslations} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {
-  Container,
-  Heading,
   MenuList,
   type MenuListCourse,
+  MosaicSection,
   PhoneLink,
-  PhotoMosaic,
-  type PhotoMosaicPhoto,
-  Section
+  type PhotoMosaicPhoto
 } from '@repo/ui';
 import {routing} from '@/i18n/routing';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
@@ -125,24 +122,18 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
 
       {/* Mosaico foto piatti: statico, niente autoplay — le foto tolte dal menù
           testuale tornano qui come blocco a sé. Quale scatto va nella cella
-          grande si decide nel config (`menu.gallery[].mosaic`), non qui. */}
-      {mosaicPhotos.length > 0 ? (
-        <Section spacing="md" aria-labelledby="menu-foto-title">
-          <Container width="md">
-            <div className="text-center">
-              <p className="text-primary font-ui text-xs font-semibold uppercase tracking-[0.28em] sm:text-sm">
-                {t('photosEyebrow')}
-              </p>
-              <Heading id="menu-foto-title" level={2} className="text-foreground mt-5 font-medium">
-                {t('photosTitle')}
-              </Heading>
-              <span className="bg-secondary mx-auto mt-6 block h-px w-16" aria-hidden="true" />
-            </div>
-
-            <PhotoMosaic photos={mosaicPhotos} className="mt-12" />
-          </Container>
-        </Section>
-      ) : null}
+          grande si decide nel config (`menu.gallery[].mosaic`), non qui.
+          Stesso componente della sezione "Il locale" in home (MosaicSection
+          rende null da sé quando non ci sono foto). L'`id` qui non è un
+          bersaglio di nav: serve a etichettare la sezione (aria-labelledby), ed
+          è "menu-foto" — non "menu" né "recensioni", che sono ancore della
+          home: due bersagli con lo stesso nome si romperebbero a vicenda. */}
+      <MosaicSection
+        id="menu-foto"
+        eyebrow={t('photosEyebrow')}
+        title={t('photosTitle')}
+        photos={mosaicPhotos}
+      />
 
       {/* Recensioni: stesso componente e stessa fonte della home (ReviewsBlock
           fa il join una volta sola). Senza `id="recensioni"`: quell'ancora è

@@ -297,9 +297,7 @@ export const restaurantConfig: RestaurantConfig = {
     items: [
       {id: 'christine-moretti', author: 'Christine Moretti'},
       {id: 'rom', author: 'Rom'},
-      {id: 'astrid-slowing', author: 'Astrid Slowing'},
-      {id: 'fabio-guardala', author: 'Fabio Guardalà'},
-      {id: 'philippe-veillon', author: 'Philippe Veillon'}
+      {id: 'astrid-slowing', author: 'Astrid Slowing'}
     ]
   },
   // TODO: email di contatto reale (opzionale: omessa finché ignota).

@@ -2,13 +2,8 @@ import type {Metadata} from 'next';
 import {use} from 'react';
 import {useFormatter, useTranslations} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {
-  MenuList,
-  type MenuListCourse,
-  MosaicSection,
-  PhoneLink,
-  type PhotoMosaicPhoto
-} from '@repo/ui';
+import {MenuList, type MenuListCourse, MosaicSection, type PhotoMosaicPhoto} from '@repo/ui';
+import {ReservationFormModal, type ReservationFormLabels} from '@repo/ui/client';
 import {routing} from '@/i18n/routing';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {restaurantConfig} from '@/lib/restaurant-config';
@@ -48,6 +43,7 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
   const {locale} = use(params);
   setRequestLocale(locale);
   const t = useTranslations('Menu');
+  const tReservation = useTranslations('Reservation');
   const format = useFormatter();
 
   // Join config + i18n: il config porta struttura, prezzi e foto; l'i18n nomi,
@@ -91,17 +87,18 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
       focus: photo.mosaic?.focus
     }));
 
-  // CTA di prenotazione: telefonata diretta, come la striscia Prenota in home.
-  // Al Fogher non ha WhatsApp e non c'è form: il canale È il telefono, quindi
-  // rimandare all'ancora della home aggiungerebbe solo un passaggio. Il numero
-  // arriva dal config via PhoneLink — mai scritto a mano.
-  //
-  // Unica CTA della pagina, subito dopo l'ultima portata: è lì che il lettore
-  // ha appena deciso.
+  // CTA di prenotazione: apre lo STESSO form della home (ReservationFormModal →
+  // WhatsApp), con dentro l'alternativa "Chiama". Unica istanza montata su
+  // questa pagina: il suo bottone-trigger È la CTA, subito dopo l'ultima portata
+  // (è lì che il lettore ha appena deciso). Etichetta "Prenota ora" (Menu), il
+  // resto dei testi dal namespace Reservation.form; numero e telefono dal config.
   const reserveCta = (
-    <PhoneLink location={reservationConfig.location} variant="solid" size="lg" className="rounded-md">
-      {t('reserveCta')}
-    </PhoneLink>
+    <ReservationFormModal
+      location={reservationConfig.location}
+      labels={{...(tReservation.raw('form') as ReservationFormLabels), trigger: t('reserveCta')}}
+      triggerVariant="solid"
+      triggerSize="lg"
+    />
   );
 
   return (

@@ -34,8 +34,8 @@
     "title": "Dal 1992, la firma di Angelo Treno",
     "imageAlt": "Lo chef Angelo Treno con un mazzo di alloro fresco, all'ingresso del ristorante Al Fogher.",
     "body": [
-      "Al Fogher nasce nel 1992 in un ex casello ferroviario, tra Piazza Armerina e Aidone. A guidarlo, da allora, è Angelo Treno.",
-      "La sua è una cucina siciliana che parte dalla materia prima del territorio e la interpreta con mano personale — senza folklore, senza scorciatoie. Ad accompagnarla, una cantina di oltre 450 etichette, costruita negli anni una bottiglia alla volta.",
+      "Dal 1992… Angelo Treno ha voluto portare nell'entroterra siciliano, la sua terra d'origine, un'esperienza sensoriale che avvolgesse non solo il commensale, ma elevasse il territorio stesso, mettendo in risalto le sue qualità e contraddizioni.",
+      "La sua cucina affonda le radici direttamente nei suoi ricordi… come l'Insalata di Aringa… Erano portate a casa la domenica, dal padre contadino, quando vi era possibilità, e preparate con cura dalle mani di sua madre. Il cibo diventava comunicazione, silente ma pregna di sentimento.",
       "Trent'anni dopo, il casello è ancora un luogo di passaggio. Solo che adesso invita a fermarsi."
     ],
     "images": {
@@ -52,19 +52,20 @@
   },
   "SousChef": {
     "eyebrow": "Sous Chef",
-    "title": "Nicolò Treno",
+    "title": "Niccolò Treno",
     "body": [
-      "In cucina, accanto ad Angelo, c'è Nicolò. È qui che i piatti prendono forma: le mani sulla materia, il ritmo del servizio, la cura dei dettagli che non si vedono ma si sentono. La tradizione di famiglia che passa da una generazione all'altra, un gesto alla volta."
+      "In cucina accanto a lui, dopo anni di esperienze nei migliori ristoranti italiani ed esteri, suo figlio, Niccolò… Pensieri differenti, anime differenti, stesso cuore.",
+      "Mani sulla materia, ritmo del servizio, due generazioni che si scontrano e imparano a convivere, a guardare al futuro. La cura dei dettagli non ha più solo due occhi, ma quattro: la tradizione continua."
     ],
     "images": {
       "nicolo-taglia": {
-        "alt": "Nicolò Treno taglia gli ingredienti al banco, concentrato sul lavoro delle mani."
+        "alt": "Niccolò Treno taglia gli ingredienti al banco, concentrato sul lavoro delle mani."
       },
       "nicolo-annusa": {
-        "alt": "Nicolò Treno annusa un ingrediente per valutarne la freschezza."
+        "alt": "Niccolò Treno annusa un ingrediente per valutarne la freschezza."
       },
       "nicolo-impiatta": {
-        "alt": "Nicolò Treno rifinisce con cura l'impiattamento di un piatto."
+        "alt": "Niccolò Treno rifinisce con cura l'impiattamento di un piatto."
       }
     }
   },
@@ -197,7 +198,7 @@
     "eyebrow": "La cantina",
     "unit": "etichette",
     "title": "Una ricerca lunga trent'anni",
-    "text": "Oltre 450 etichette selezionate una alla volta. Grandi nomi e piccoli produttori siciliani, per accompagnare ogni piatto con la bottiglia giusta."
+    "text": "Questa rappresenta la conoscenza, la caparbietà nella ricerca, l'intima assonanza tra piatto e calice, che lo Chef Angelo Treno ha maturato lungo le decadi, sintesi perfetta tra cultura, viaggi ed esperienza."
   },
   "Venue": {
     "eyebrow": "Gli spazi",
@@ -231,17 +232,20 @@
     "cta": "Leggi tutte su Google",
     "cardRatingLabel": "Valutazione {rating} su 5",
     "items": {
-      "vittoria-s": {
-        "text": "Locale storico, cucina di alta qualità. È compreso nella guida dei migliori ristoranti d'Italia a buon diritto. Piatti di pesce squisiti e dolci indimenticabili."
-      },
-      "linda-naegeli": {
-        "text": "Cibo e servizio eccellenti. Abbiamo preso il menù del pranzo. Era tutto delizioso."
+      "christine-moretti": {
+        "text": "Al Fogher è stata una piacevole sorpresa. Lo chef, che è al timone del ristorante, e sua moglie creano una cucina che si può definire autentica. È deliziosa, fresca e preparata con maestria! Vera cucina siciliana!"
       },
       "rom": {
         "text": "Un vero gioiello, segnalato dalla guida Michelin, che propone una cucina italiana con prodotti locali e la raffinatezza dell'alta ristorazione in stile francese."
       },
-      "rosanna-piazza": {
-        "text": "Bellissima esperienza! Locale accogliente e cibo molto buono! Ottima carta dei vini e dolci gourmet. Tutto perfetto."
+      "astrid-slowing": {
+        "text": "Il cibo è eccezionale, con sapori molto ben bilanciati. Il ristorante ci è stato consigliato da una guida turistica locale, cosa che abbiamo apprezzato molto; io e mio marito abbiamo avuto un'esperienza meravigliosa."
+      },
+      "fabio-guardala": {
+        "text": "Una certezza della buona cucina: tradizione che si innova."
+      },
+      "philippe-veillon": {
+        "text": "Cena superba in un ottimo ristorante gourmet. Cibo e vini eccellenti. Vale assolutamente la pena fare il viaggio."
       }
     }
   },

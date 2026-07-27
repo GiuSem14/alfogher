@@ -34,8 +34,8 @@
     "title": "Since 1992, the signature of Angelo Treno",
     "imageAlt": "Chef Angelo Treno holding a bunch of fresh bay leaves at the entrance of Al Fogher.",
     "body": [
-      "Al Fogher was born in 1992 in a former railway house, between Piazza Armerina and Aidone. Since then, it has been led by Angelo Treno.",
-      "His is a Sicilian cuisine that starts from the region's produce and interprets it with a personal hand — no folklore, no shortcuts. Alongside it, a cellar of over 450 labels, built over the years one bottle at a time.",
+      "Since 1992… Angelo Treno set out to bring to the Sicilian hinterland, his native land, a sensory experience that would embrace not only the diner but elevate the land itself, bringing out its qualities and its contradictions.",
+      "His cooking draws its roots directly from his memories… like the Herring Salad… brought home on Sundays by his farmer father, whenever it was possible, and prepared with care by his mother's hands. Food became communication — silent, yet charged with feeling.",
       "Thirty years on, the railway house is still a place of passage. Only now, it invites you to stay."
     ],
     "images": {
@@ -52,19 +52,20 @@
   },
   "SousChef": {
     "eyebrow": "Sous Chef",
-    "title": "Nicolò Treno",
+    "title": "Niccolò Treno",
     "body": [
-      "In the kitchen, beside Angelo, is Nicolò. This is where the dishes take shape: hands on the ingredients, the rhythm of service, the care for the details you don't see but you feel. A family tradition passed from one generation to the next, one gesture at a time."
+      "In the kitchen beside him — after years spent in the finest restaurants in Italy and abroad — is his son, Niccolò… Different minds, different souls, the same heart.",
+      "Hands on the ingredients, the rhythm of service: two generations that clash and learn to live together, to look to the future. The care for detail no longer has just two eyes, but four — the tradition continues."
     ],
     "images": {
       "nicolo-taglia": {
-        "alt": "Nicolò Treno slicing ingredients at the counter, focused on the work of his hands."
+        "alt": "Niccolò Treno slicing ingredients at the counter, focused on the work of his hands."
       },
       "nicolo-annusa": {
-        "alt": "Nicolò Treno smelling an ingredient to check its freshness."
+        "alt": "Niccolò Treno smelling an ingredient to check its freshness."
       },
       "nicolo-impiatta": {
-        "alt": "Nicolò Treno carefully finishing the plating of a dish."
+        "alt": "Niccolò Treno carefully finishing the plating of a dish."
       }
     }
   },
@@ -197,7 +198,7 @@
     "eyebrow": "The cellar",
     "unit": "labels",
     "title": "A search thirty years in the making",
-    "text": "Over 450 labels chosen one at a time. Great names and small Sicilian producers, to pair every dish with the right bottle."
+    "text": "This is knowledge, the tenacity of the search, the intimate accord between plate and glass that Chef Angelo Treno has built over the decades — a perfect synthesis of culture, travel and experience."
   },
   "Venue": {
     "eyebrow": "The spaces",
@@ -231,17 +232,20 @@
     "cta": "Read them all on Google",
     "cardRatingLabel": "Rating {rating} out of 5",
     "items": {
-      "vittoria-s": {
-        "text": "A historic place, high-quality cooking. It is rightly included in the guide to Italy's best restaurants. Exquisite fish dishes and unforgettable desserts."
-      },
-      "linda-naegeli": {
-        "text": "Excellent food and service. We had the lunch menu. Everything was delicious."
+      "christine-moretti": {
+        "text": "Al Fogher was a lovely surprise. The chef, who is at the helm of the restaurant, and his wife create cooking you can only call authentic. It's delicious, fresh and prepared with real skill! True Sicilian cuisine!"
       },
       "rom": {
         "text": "A real gem, listed in the Michelin guide, serving Italian cuisine with local produce and the refinement of French-style fine dining."
       },
-      "rosanna-piazza": {
-        "text": "Wonderful experience! Welcoming place and very good food! Excellent wine list and gourmet desserts. Everything perfect."
+      "astrid-slowing": {
+        "text": "The food is outstanding, with very well-balanced flavours. The restaurant was recommended to us by a local tourist guide, which we really appreciated; my husband and I had a wonderful experience."
+      },
+      "fabio-guardala": {
+        "text": "A sure bet for good food: tradition that reinvents itself."
+      },
+      "philippe-veillon": {
+        "text": "Superb dinner at an excellent gourmet restaurant. Excellent food and wines. Absolutely worth the trip."
       }
     }
   },

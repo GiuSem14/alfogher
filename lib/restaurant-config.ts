@@ -286,19 +286,20 @@ export const restaurantConfig: RestaurantConfig = {
     // VALORI del config, non il sorgente). A bloccare il deploy oggi sono
     // `isDraft: true` e il TODO in `googleUrl` qui sopra, che è un valore.
     //
-    // Recensioni reali dalla scheda Google (fornite da Nicolò). Qui chiave +
-    // autore (nome proprio) + voto reale; i testi stanno in messages/*.json →
-    // Reviews.items, agganciati per `id`.
+    // Recensioni reali dalla scheda Google. Qui chiave + autore (nome proprio);
+    // i testi stanno in messages/*.json → Reviews.items, agganciati per `id`.
     //
-    // Selezione: solo recensioni con 5 stelle piene, perché la card mostra le
-    // stelle. Escluse per questo motivo Christine Moretti (voti misti: ambiente
-    // 3) e Aki Okuda (nessun voto lasciato): mostrarle a 5 stelle avrebbe
-    // attribuito loro un voto che non hanno dato.
+    // NIENTE `rating` per-card: di queste recensioni non conosciamo il voto
+    // esatto lasciato da ogni autore, quindi le stelle di card sono state tolte
+    // (ReviewGrid le rende solo se `rating` è presente). Così non si inventa un
+    // voto attribuendolo a una persona reale. Resta la media REALE della scheda
+    // (rating/count qui sopra), mostrata come testo nell'header.
     items: [
-      {id: 'vittoria-s', author: 'Vittoria S.', rating: 5},
-      {id: 'linda-naegeli', author: 'Linda Naegeli', rating: 5},
-      {id: 'rom', author: 'Rom', rating: 5},
-      {id: 'rosanna-piazza', author: 'Rosanna Piazza', rating: 5}
+      {id: 'christine-moretti', author: 'Christine Moretti'},
+      {id: 'rom', author: 'Rom'},
+      {id: 'astrid-slowing', author: 'Astrid Slowing'},
+      {id: 'fabio-guardala', author: 'Fabio Guardalà'},
+      {id: 'philippe-veillon', author: 'Philippe Veillon'}
     ]
   },
   // TODO: email di contatto reale (opzionale: omessa finché ignota).

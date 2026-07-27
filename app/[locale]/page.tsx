@@ -209,6 +209,9 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
             labels={t.raw('form') as ReservationFormLabels}
             triggerVariant="inverse"
             triggerSize="lg"
+            /* Unica istanza in pagina: intercetta anche header e hero
+               (a[href="#prenota"]) così aprono lo stesso form. */
+            intercept
           />
         }
       />

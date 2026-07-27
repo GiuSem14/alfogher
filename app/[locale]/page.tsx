@@ -15,7 +15,12 @@ import {
   StatementBlock
 } from '@repo/ui';
 import type {CarouselImageRef, SplitSectionImage} from '@repo/ui';
-import {AnimateOnScroll, ImageCarousel} from '@repo/ui/client';
+import {
+  AnimateOnScroll,
+  ImageCarousel,
+  ReservationFormModal,
+  type ReservationFormLabels
+} from '@repo/ui/client';
 import {Link} from '@/i18n/navigation';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {restaurantConfig} from '@/lib/restaurant-config';
@@ -198,6 +203,14 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         eyebrow={t('eyebrow')}
         title={t('title')}
         location={reservationConfig.location}
+        action={
+          <ReservationFormModal
+            location={reservationConfig.location}
+            labels={t.raw('form') as ReservationFormLabels}
+            triggerVariant="inverse"
+            triggerSize="lg"
+          />
+        }
       />
 
       {/* Sezione "La famiglia": carosello (3 foto della famiglia). `image` resta

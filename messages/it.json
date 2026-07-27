@@ -265,7 +265,27 @@
   },
   "Reservation": {
     "eyebrow": "Prenotazioni",
-    "title": "Prenota il tuo tavolo"
+    "title": "Prenota il tuo tavolo",
+    "form": {
+      "trigger": "Prenota un tavolo",
+      "title": "Prenota un tavolo",
+      "intro": "Compila i dati: prepariamo il messaggio WhatsApp da inviarci.",
+      "disclaimer": "Ti ricontatteremo su WhatsApp per confermare la disponibilità.",
+      "name": "Nome",
+      "date": "Data",
+      "shift": "Turno",
+      "shiftLunch": "Pranzo",
+      "shiftDinner": "Cena",
+      "guests": "Persone",
+      "notes": "Note",
+      "optional": "(facoltativo)",
+      "notesPlaceholder": "Allergie, seggiolone, occasione…",
+      "submit": "Invia su WhatsApp",
+      "required": "Compila nome, data, turno e numero di persone.",
+      "close": "Chiudi",
+      "callPrompt": "Preferisci chiamare?",
+      "greeting": "Ciao, vorrei prenotare un tavolo da Al Fogher."
+    }
   },
   "NotFound": {
     "title": "Pagina non trovata",

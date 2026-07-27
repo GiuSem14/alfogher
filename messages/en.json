@@ -265,7 +265,27 @@
   },
   "Reservation": {
     "eyebrow": "Reservations",
-    "title": "Reserve your table"
+    "title": "Reserve your table",
+    "form": {
+      "trigger": "Book a table",
+      "title": "Book a table",
+      "intro": "Fill in the details: we'll prepare the WhatsApp message for you to send us.",
+      "disclaimer": "We'll get back to you on WhatsApp to confirm availability.",
+      "name": "Name",
+      "date": "Date",
+      "shift": "Service",
+      "shiftLunch": "Lunch",
+      "shiftDinner": "Dinner",
+      "guests": "Guests",
+      "notes": "Notes",
+      "optional": "(optional)",
+      "notesPlaceholder": "Allergies, high chair, occasion…",
+      "submit": "Send on WhatsApp",
+      "required": "Please fill in name, date, service and number of guests.",
+      "close": "Close",
+      "callPrompt": "Prefer to call?",
+      "greeting": "Hello, I'd like to book a table at Al Fogher."
+    }
   },
   "NotFound": {
     "title": "Page not found",

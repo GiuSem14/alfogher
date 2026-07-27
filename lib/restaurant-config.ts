@@ -305,17 +305,18 @@ export const restaurantConfig: RestaurantConfig = {
     location: {
       id: 'piazza-armerina',
       name: 'Al Fogher',
-      // Al Fogher NON ha WhatsApp: il numero è un fisso. Il canale è disattivato
-      // (channels sotto). whatsappPhone resta placeholder (richiesto dal tipo)
-      // finché la famiglia non decide se attivare un WhatsApp Business.
-      whatsappPhone: '390000000000',
+      // Numero WhatsApp REALE per le richieste di prenotazione (mobile del
+      // ristorante) — usato dal form modale (ReservationFormModal → wa.me).
+      // Diverso dal fisso qui sotto, che resta il canale telefonico.
+      whatsappPhone: '393483337561',
       phone: {
-        // Numero di telefono reale (Nicolò).
+        // Numero di telefono reale (fisso del ristorante).
         e164: '+390935684123',
         display: '0935 684123'
       }
     },
-    // Solo telefono: la CTA primaria è "Chiama". WhatsApp non offerto (vedi sopra).
-    channels: ['phone']
+    // Entrambi i canali: il form apre WhatsApp col messaggio precompilato, e
+    // dentro il modale c'è l'alternativa "Chiama".
+    channels: ['whatsapp', 'phone']
   }
 };

@@ -62,3 +62,18 @@ body {
   color: var(--af-foreground);
   font-family: var(--af-font-body);
 }
+
+/*
+ * ─── MARCHIO ─────────────────────────────────────────────────────────────────
+ * Nell'header ci sono due versioni del logo (Logo.tsx): a scegliere è
+ * `data-solid` sul tag <header>, esposto dal componente condiviso di @repo/ui.
+ * Header trasparente sopra l'hero (home, in cima) → logo CHIARO; header solido
+ * (dopo lo scroll, e sempre sulle pagine interne come /menu) → logo SCURO sul
+ * crema. Vale solo dentro <header>: il footer riceve già la sua versione chiara.
+ */
+header[data-solid='true'] .af-logo-light {
+  display: none;
+}
+header[data-solid='false'] .af-logo-dark {
+  display: none;
+}

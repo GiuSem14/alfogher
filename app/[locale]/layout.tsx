@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import Image from 'next/image';
 import {Cormorant_Garamond, Inter, Lora} from 'next/font/google';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
@@ -108,7 +109,18 @@ export default async function LocaleLayout({
             <Header />
             {children}
             <SiteFooter
-              brandName={identity.name}
+              brandName={
+                /* Logo CHIARO: il footer è su surface-dark. PNG 490×400 servito
+                   ottimizzato da next/image; alt = nome brand (qui non è un link). */
+                <Image
+                  src="/images/logo/al-fogher-logo-light.png"
+                  alt={identity.name}
+                  width={490}
+                  height={400}
+                  sizes="88px"
+                  className="block h-16 w-auto"
+                />
+              }
               brandLine={formatLockupLine(identity)}
               tagline={tFooter('tagline')}
               contactTitle={tFooter('contactTitle')}

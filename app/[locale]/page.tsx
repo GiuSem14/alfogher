@@ -134,6 +134,9 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
       <Hero
         imageSrc={restaurantConfig.assets.heroImage}
         title={restaurantConfig.identity.name}
+        /* Titolo DRITTO (roman) peso 500, per avvicinarlo al logo — che è dritto
+           e semibold, non corsivo. Cormorant 500 è già caricato (next/font). */
+        titleClassName="not-italic font-medium"
         locationLine={formatLockupLine(restaurantConfig.identity)}
         tagline={tHero('tagline')}
         primaryCta={{href: anchorOf('reserve'), label: tHero('ctaPrimary')}}

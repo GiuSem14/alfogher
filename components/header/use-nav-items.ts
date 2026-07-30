@@ -1,7 +1,7 @@
 'use client';
 
-import {useTranslations} from 'next-intl';
-import {getNavSections, type NavItem} from '@repo/ui';
+import {useLocale, useTranslations} from 'next-intl';
+import {getNavSections, isRouteHref, type NavItem} from '@repo/ui';
 import {restaurantConfig} from '@/lib/restaurant-config';
 
 /**
@@ -12,9 +12,14 @@ import {restaurantConfig} from '@/lib/restaurant-config';
  */
 export function useNavItems(): readonly NavItem[] {
   const t = useTranslations('Nav');
+  const locale = useLocale();
   return getNavSections(restaurantConfig).map((section) => ({
     id: section.id,
-    href: section.href,
+    // Ancore di sezione (#storia) → ASSOLUTE e locale-aware (/it#storia): da una
+    // pagina interna (/menu) tornano alla home e scrollano alla sezione, dalla
+    // home restano uno scroll con hash. Le rotte (/menu) restano invariate: è il
+    // Link i18n (in NavLinks) ad aggiungere il prefisso di lingua.
+    href: isRouteHref(section.href) ? section.href : `/${locale}${section.href}`,
     label: t(section.id)
   }));
 }

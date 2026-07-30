@@ -4,7 +4,7 @@ import {Cormorant_Garamond, Inter, Lora} from 'next/font/google';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {formatLockupLine, getNavSections, isRouteHref, SiteFooter} from '@repo/ui';
+import {formatLockupLine, getNavSections, SiteFooter} from '@repo/ui';
 import {routing} from '@/i18n/routing';
 import {ThemeProvider} from '@/components/ThemeProvider';
 import {Header} from '@/components/header/Header';
@@ -91,11 +91,12 @@ export default async function LocaleLayout({
   const legalInfo = legal
     ? `${legal.businessName} · P.IVA ${legal.vatNumber} · ${legal.registeredAddress}`
     : undefined;
-  // Le rotte ('/menu') vanno prefissate col locale: il footer usa <a> puri, non
-  // il Link i18n, quindi il prefisso lo mettiamo qui (il layout il locale ce
-  // l'ha). Le ancore ('#storia') restano com'erano.
+  // Il footer usa <a> puri (non il Link i18n), quindi qui gli href sono SEMPRE
+  // assoluti e locale-aware: rotte → /it/menu, ancore → /it#storia. Così i link
+  // del footer funzionano anche da una pagina interna come /menu (tornano alla
+  // home e scrollano), oltre che dalla home.
   const footerNav = getNavSections(restaurantConfig).map((section) => ({
-    href: isRouteHref(section.href) ? `/${locale}${section.href}` : section.href,
+    href: `/${locale}${section.href}`,
     label: tNav(section.id)
   }));
   const footerSocial = social.instagram

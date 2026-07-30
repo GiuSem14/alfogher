@@ -142,7 +142,10 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         locationLine={formatLockupLine(restaurantConfig.identity)}
         tagline={tHero('tagline')}
         primaryCta={{href: anchorOf('reserve'), label: tHero('ctaPrimary')}}
-        secondaryCta={{href: anchorOf('story'), label: tHero('ctaSecondary')}}
+        /* CTA secondaria: porta alla pagina /menu completa, col prefisso di
+           lingua (da home IT → /it/menu, da home EN → /en/menu). Il path viene
+           dal config (anchorOf('menu') = '/menu'), il locale dai params. */
+        secondaryCta={{href: `/${locale}${anchorOf('menu')}`, label: tHero('ctaSecondary')}}
       />
 
       {/* Sezione "La nostra storia": prima sezione narrativa reale, stampo delle

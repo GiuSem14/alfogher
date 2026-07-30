@@ -36,8 +36,9 @@ export const restaurantConfig: RestaurantConfig = {
     {id: 'reserve', href: '#prenota', inNav: false}
   ],
   social: {
-    // TODO: confermare con Nicolò l'handle Instagram ufficiale (URL provvisorio).
-    instagram: 'https://www.instagram.com/ristorantealfogher/'
+    // Profilo Instagram REALE (attenzione all'underscore finale nell'handle).
+    // Fonte unica: footer e menu mobile leggono da qui.
+    instagram: 'https://www.instagram.com/al_fogher_ristorante_/'
   },
   hours: {
     // Orari reali (Nicolò). Giorno assente = chiuso → lunedì chiuso.

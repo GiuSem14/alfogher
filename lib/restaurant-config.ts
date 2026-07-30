@@ -286,18 +286,17 @@ export const restaurantConfig: RestaurantConfig = {
     // VALORI del config, non il sorgente). A bloccare il deploy oggi sono
     // `isDraft: true` e il TODO in `googleUrl` qui sopra, che è un valore.
     //
-    // Recensioni reali dalla scheda Google. Qui chiave + autore (nome proprio);
-    // i testi stanno in messages/*.json → Reviews.items, agganciati per `id`.
+    // Recensioni reali dalla scheda Google. Qui chiave + autore (nome proprio) +
+    // voto REALE; i testi stanno in messages/*.json → Reviews.items, per `id`.
     //
-    // NIENTE `rating` per-card: di queste recensioni non conosciamo il voto
-    // esatto lasciato da ogni autore, quindi le stelle di card sono state tolte
-    // (ReviewGrid le rende solo se `rating` è presente). Così non si inventa un
-    // voto attribuendolo a una persona reale. Resta la media REALE della scheda
-    // (rating/count qui sopra), mostrata come testo nell'header.
+    // `rating: 5` è il voto REALE lasciato da ognuno dei tre autori (tutti 5/5):
+    // ReviewGrid mostra le stelle piene (ottone del tema) quando il voto c'è. È
+    // un dato distinto dalla media della scheda (rating/count qui sopra, 4,5),
+    // che resta come testo nell'header: i due possono coesistere.
     items: [
-      {id: 'christine-moretti', author: 'Christine Moretti'},
-      {id: 'rom', author: 'Rom'},
-      {id: 'astrid-slowing', author: 'Astrid Slowing'}
+      {id: 'christine-moretti', author: 'Christine Moretti', rating: 5},
+      {id: 'rom', author: 'Rom', rating: 5},
+      {id: 'astrid-slowing', author: 'Astrid Slowing', rating: 5}
     ]
   },
   // TODO: email di contatto reale (opzionale: omessa finché ignota).

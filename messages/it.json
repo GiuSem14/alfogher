@@ -132,67 +132,141 @@
       }
     },
     "courses": {
-      "antipasti": "Antipasti",
-      "primi": "Primi",
-      "secondi": "Secondi",
-      "dolci": "Dolci"
+      "entrata": "Piatti d'Entrata",
+      "primi": "Primi Piatti",
+      "secondi-pesce": "Secondi di Pesce",
+      "secondi-carne": "Secondi di Carne",
+      "panino": "Il Panino Gourmet"
     },
     "dishes": {
-      "parmigiana": {
-        "name": "Parmigiana di melanzane",
-        "description": "Crema al basilico, cialda di parmigiano.",
-        "alt": "Parmigiana di melanzane rivisitata con crema al basilico e cialda di parmigiano, su piatto bianco."
+      "uovo-angestrale": {
+        "name": "L'uovo ange-strale",
+        "description": "Su carta di riso croccante."
       },
-      "insalata-mare-agrumi": {
-        "name": "Insalata di mare agli agrumi",
-        "description": "Arancia, finocchio, melagrana, uova di pesce, menta.",
-        "alt": "Insalata di pesce con arancia, finocchio, melagrana, uova di pesce e menta, su piatto bianco."
+      "quaglia": {
+        "name": "Quaglia ripiena",
+        "description": "Su tortino di patate al formaggio, gocce di liquirizia e fichi d'India."
       },
-      "sarde-beccafico": {
-        "name": "Sarde a beccafico",
-        "description": "Mollica, uvetta, pinoli, foglia d'alloro."
+      "insalata-carciofi-gamberi": {
+        "name": "Insalata tiepida di carciofi e code di gamberi",
+        "description": "Con il suo ridotto."
       },
-      "spaghetti-bottarga": {
-        "name": "Spaghetti con bottarga e mollica tostata",
-        "description": "Scorza di limone, menta.",
-        "alt": "Spaghetti con mollica tostata, bottarga, scorza di limone e menta, su piatto bianco."
+      "tartar-vitello": {
+        "name": "Tartar di vitello e le sue varianti",
+        "description": "Con gelato al tartufo."
       },
-      "zuppa-legumi": {
-        "name": "Zuppa di legumi antichi",
-        "description": "Cotta nel coccio, uovo, rosmarino.",
-        "alt": "Zuppa servita in coccio di terracotta con uovo e rosmarino, coperchio socchiuso."
+      "bottoni-nero-seppia": {
+        "name": "Bottoni al nero di seppia",
+        "description": "Ripieni di pesce azzurro e alghe, in guazzetto di datterini, chiodini, arselle e gamberi."
       },
-      "spaghetti-ricci": {
-        "name": "Spaghetti ai ricci di mare",
-        "description": "Ricci freschi, olio d'oliva, pepe bianco."
+      "croccante-riso-zafferano": {
+        "name": "Croccante di riso allo zafferano",
+        "description": "Carciofi al dragoncello, animelle al burro e tartufo."
       },
-      "pescato-cartoccio": {
-        "name": "Pescato del giorno al cartoccio",
-        "description": "Pomodorino, zucchine, olio d'oliva.",
-        "alt": "Filetto di pesce cotto al cartoccio con pomodorino, zucchine e olio d'oliva."
+      "spaghetto-grano-siciliano": {
+        "name": "Spaghetto di grano siciliano trafilato al bronzo",
+        "description": "Olio EVO, aglio e peperoncino su vellutata di piacentino DOP e bottarga di tonno."
       },
-      "guancia-manzo": {
-        "name": "Guancia di manzo brasata",
-        "description": "Patate, fagiolini, fondo di cottura.",
-        "alt": "Guancia di manzo brasata su patate e fagiolini, su piatto bianco."
+      "sfilateddi": {
+        "name": "Sfilateddi di pasta lievitata",
+        "description": "Con ragout ricco speziato al profumo di finocchietto."
       },
-      "maialino-nebrodi": {
-        "name": "Maialino dei Nebrodi",
-        "description": "Cotto a bassa temperatura, mela cotogna."
+      "lingotto-storione": {
+        "name": "Lingotto di storione in cappotto di lardo",
+        "description": "Profumo di barbecue, su lenticchie con lumache e caviale di muggine."
       },
-      "cassata": {
-        "name": "Cassata siciliana",
-        "description": "Ricotta di pecora, pasta reale, frutta candita."
+      "baccala-tempura": {
+        "name": "Baccalà in tempura",
+        "description": "Cipolla caramellata, olive e foglia d'ortica."
       },
-      "cannolo": {
-        "name": "Cannolo di ricotta",
-        "description": "Scorza fritta al momento, pistacchio di Bronte."
+      "triglia": {
+        "name": "Filetti di triglia tostati con il suo culis",
+        "description": "Adagiati su cicoria, olive e mandorle."
       },
-      "granita-mandorla": {
-        "name": "Granita di mandorla",
-        "description": "Mandorle di Avola, brioche col tuppo."
+      "vecchio-e-mare": {
+        "name": "«Il vecchio e il mare»",
+        "description": "Sgombro al profumo di brace su spinacino saltato, caprino, salsa ai ricci di mare e foie gras."
+      },
+      "agnello": {
+        "name": "Interpretazione d'Agnello",
+        "description": "Ratatouille, patate saltate e mela cotogna."
+      },
+      "canette-barberie": {
+        "name": "Petto di canette de Barberie al profumo di ginepro",
+        "description": "Su crema di zucca gialla all'aceto di champagne, noisette e noci."
+      },
+      "tornedo-scottona": {
+        "name": "Tornedò di scottona alla senape",
+        "description": "Con creola di pepi e verza fermentata."
+      },
+      "copertina-spalla": {
+        "name": "Copertina di spalla brasata al perricone",
+        "description": "Sentori di cacao, purea di patate, barbabietola e pera alla senape."
+      },
+      "panino-ricordandomi": {
+        "name": "«Ricordandomi la strada»",
+        "description": "Battuta di manzo, scaloppa di foie gras d'anatra, «capuliato» di pomodoro, cipolla rossa caramellata, pancetta tostata e briciole d'argento. In abbinamento suggeriamo un Marsala (€12)."
       }
-    }
+    },
+    "tasting": {
+      "eyebrow": "Menù degustazione",
+      "title": "Le proposte dello chef",
+      "perPerson": "a persona",
+      "menus": {
+        "non-solo-mediterraneo": {
+          "title": "Non Solo Mediterraneo",
+          "note": "Servito per l'insieme della tavola.",
+          "dishes": [
+            "L'Aringa — dedicata a mio padre",
+            "Abalone al gratin con crema allo champagne, sentori di torba e veli di tartufo",
+            "Spaghetto di grano siciliano trafilato al bronzo, olio EVO, aglio e peperoncino su vellutata di piacentino DOP e bottarga di tonno",
+            "Tagliata di tonno con mandorle tostate e insalata siciliana",
+            "Pre-dessert",
+            "Crostatina con pere, amaretti e crumble alle mandorle su ridotto di pere abate al distillato"
+          ]
+        },
+        "tradizione": {
+          "title": "Menù della Tradizione",
+          "note": "Servito per l'insieme della tavola.",
+          "dishes": [
+            "L'uovo ange-strale su carta di riso croccante",
+            "Schioppetto di vitello, verdure dell'orto ed erborinato al marsala",
+            "Sfilateddi di pasta lievitata con ragout ricco speziato al profumo di finocchietto",
+            "Copertina di spalla brasata al perricone, sentori di cacao, purea con barbabietola e pera alla senape",
+            "Pre-dessert",
+            "Mousse di ricotta del Fogher"
+          ]
+        },
+        "lunch": {
+          "title": "Menù Lunch",
+          "note": "Due varianti a scelta. Incluso calice di vino, acqua e caffè.",
+          "variants": [
+            {
+              "label": "Variante 1",
+              "dishes": [
+                "Benvenuto",
+                "Tortino di finocchio su emulsione di cipolla all'eucalipto, sesamo tostato, mousse di bufala e bottarga",
+                "Filetto di maialino con funghi del territorio e prugna al marsala",
+                "Mousse di ricotta del Fogher"
+              ]
+            },
+            {
+              "label": "Variante 2",
+              "dishes": [
+                "Benvenuto",
+                "Gnocchetti di zucca d'autunno con ragout di pesce",
+                "Cotoletta di ceci e zucchine al rosmarino su lenticchie del territorio",
+                "Mousse di ricotta del Fogher"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "notes": [
+      "Per informazioni su allergeni e intolleranze, rivolgersi al personale di sala.",
+      "Al solo fine di garantire la massima qualità delle materie prime impiegate, per alcune preparazioni viene utilizzata la tecnica del congelamento rapido (Reg. CE 853/04)."
+    ]
   },
   "Cantina": {
     "eyebrow": "La cantina",

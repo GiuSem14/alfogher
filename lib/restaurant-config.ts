@@ -121,7 +121,8 @@ export const restaurantConfig: RestaurantConfig = {
   // sostituire nomi/descrizioni/prezzi e abbassare il flag → badge e blocco
   // spariscono da soli.
   menu: {
-    isSample: true,
+    // Menù REALE del ristorante (degustazione + carta): non più di esempio.
+    isSample: false,
     // Vetrina fotografica della HOME (sezione "La nostra cucina"): un assaggio
     // visivo, non la carta. Lista separata dalle portate — sono due cose
     // diverse e cambiano per motivi diversi. Alt in messages/*.json →
@@ -155,45 +156,56 @@ export const restaurantConfig: RestaurantConfig = {
       {id: 'carne-uovo', image: '/images/menu/al-fogher-menu-carne-uovo.webp'},
       {id: 'panino', image: '/images/menu/al-fogher-menu-panino.webp'}
     ],
+    // Menù degustazione (proposte dello chef), sopra la carta. Solo id + prezzo:
+    // titoli, portate, note e varianti vivono nell'i18n → Menu.tasting.menus.<id>.
+    tastingMenus: [
+      {id: 'non-solo-mediterraneo', price: 75},
+      {id: 'tradizione', price: 65},
+      {id: 'lunch', price: 40}
+    ],
+    // À la carte. Solo id + prezzo; nome e descrizione nell'i18n → Menu.dishes.<id>.
+    // NB: niente `image` — la pagina /menu è testuale e i piatti reali non hanno
+    // (ancora) una foto dedicata.
     courses: [
-      // NB: i piatti con foto sono descritti a partire da ciò che la foto
-      // mostra davvero (vedi gli alt in messages/*.json), non viceversa: un
-      // nome che contraddice l'immagine si nota subito.
       {
-        id: 'antipasti',
+        id: 'entrata',
         dishes: [
-          {id: 'parmigiana', price: 14, image: '/images/menu/al-fogher-menu-melanzana.webp'},
-          {
-            id: 'insalata-mare-agrumi',
-            price: 18,
-            image: '/images/menu/al-fogher-menu-pesce-agrumi.webp'
-          },
-          {id: 'sarde-beccafico', price: 16}
+          {id: 'uovo-angestrale', price: 18},
+          {id: 'quaglia', price: 22},
+          {id: 'insalata-carciofi-gamberi', price: 20},
+          {id: 'tartar-vitello', price: 20}
         ]
       },
       {
         id: 'primi',
         dishes: [
-          {id: 'spaghetti-bottarga', price: 18, image: '/images/menu/al-fogher-menu-pasta.webp'},
-          {id: 'zuppa-legumi', price: 16, image: '/images/menu/al-fogher-menu-zuppa.webp'},
-          {id: 'spaghetti-ricci', price: 24}
+          {id: 'bottoni-nero-seppia', price: 20},
+          {id: 'croccante-riso-zafferano', price: 22},
+          {id: 'spaghetto-grano-siciliano', price: 22},
+          {id: 'sfilateddi', price: 20}
         ]
       },
       {
-        id: 'secondi',
+        id: 'secondi-pesce',
         dishes: [
-          {id: 'pescato-cartoccio', price: 28, image: '/images/menu/al-fogher-menu-pesce.webp'},
-          {id: 'guancia-manzo', price: 26, image: '/images/menu/al-fogher-menu-carne.webp'},
-          {id: 'maialino-nebrodi', price: 25}
+          {id: 'lingotto-storione', price: 30},
+          {id: 'baccala-tempura', price: 25},
+          {id: 'triglia', price: 25},
+          {id: 'vecchio-e-mare', price: 25}
         ]
       },
       {
-        id: 'dolci',
+        id: 'secondi-carne',
         dishes: [
-          {id: 'cassata', price: 10},
-          {id: 'cannolo', price: 9},
-          {id: 'granita-mandorla', price: 8}
+          {id: 'agnello', price: 25},
+          {id: 'canette-barberie', price: 28},
+          {id: 'tornedo-scottona', price: 28},
+          {id: 'copertina-spalla', price: 25}
         ]
+      },
+      {
+        id: 'panino',
+        dishes: [{id: 'panino-ricordandomi', price: 25}]
       }
     ]
   },

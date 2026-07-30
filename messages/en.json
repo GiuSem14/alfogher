@@ -132,67 +132,141 @@
       }
     },
     "courses": {
-      "antipasti": "Starters",
-      "primi": "First courses",
-      "secondi": "Main courses",
-      "dolci": "Desserts"
+      "entrata": "Starters",
+      "primi": "First Courses",
+      "secondi-pesce": "Fish Main Courses",
+      "secondi-carne": "Meat Main Courses",
+      "panino": "The Gourmet Sandwich"
     },
     "dishes": {
-      "parmigiana": {
-        "name": "Eggplant parmigiana",
-        "description": "Basil cream, crisp parmesan tuile.",
-        "alt": "Reinterpreted eggplant parmigiana with basil cream and a crisp parmesan tuile, on a white plate."
+      "uovo-angestrale": {
+        "name": "The 'ange-strale' egg",
+        "description": "On crisp rice paper."
       },
-      "insalata-mare-agrumi": {
-        "name": "Seafood salad with citrus",
-        "description": "Orange, fennel, pomegranate, fish roe, mint.",
-        "alt": "Fish salad with orange, fennel, pomegranate, fish roe and mint, on a white plate."
+      "quaglia": {
+        "name": "Stuffed quail",
+        "description": "On a cheesy potato cake, with drops of liquorice and prickly pear."
       },
-      "sarde-beccafico": {
-        "name": "Sarde a beccafico",
-        "description": "Breadcrumbs, raisins, pine nuts, bay leaf."
+      "insalata-carciofi-gamberi": {
+        "name": "Warm salad of artichokes and prawn tails",
+        "description": "With its own reduction."
       },
-      "spaghetti-bottarga": {
-        "name": "Spaghetti with bottarga and toasted breadcrumbs",
-        "description": "Lemon zest, mint.",
-        "alt": "Spaghetti with toasted breadcrumbs, bottarga, lemon zest and mint, on a white plate."
+      "tartar-vitello": {
+        "name": "Veal tartare and its variations",
+        "description": "With truffle ice cream."
       },
-      "zuppa-legumi": {
-        "name": "Heritage pulse soup",
-        "description": "Cooked in terracotta, egg, rosemary.",
-        "alt": "Soup served in a terracotta pot with egg and rosemary, lid ajar."
+      "bottoni-nero-seppia": {
+        "name": "Squid-ink bottoni",
+        "description": "Filled with oily fish and seaweed, in a broth of datterino tomatoes, honey fungus, clams and prawns."
       },
-      "spaghetti-ricci": {
-        "name": "Spaghetti with sea urchin",
-        "description": "Fresh urchin, olive oil, white pepper."
+      "croccante-riso-zafferano": {
+        "name": "Crisp saffron rice",
+        "description": "Tarragon artichokes, sweetbreads in butter and truffle."
       },
-      "pescato-cartoccio": {
-        "name": "Catch of the day in parchment",
-        "description": "Cherry tomato, courgette, olive oil.",
-        "alt": "Fish fillet cooked in parchment with cherry tomato, courgette and olive oil."
+      "spaghetto-grano-siciliano": {
+        "name": "Bronze-drawn Sicilian wheat spaghetto",
+        "description": "EVO oil, garlic and chilli on a Piacentino DOP velouté with tuna bottarga."
       },
-      "guancia-manzo": {
-        "name": "Braised beef cheek",
-        "description": "Potatoes, green beans, pan juices.",
-        "alt": "Braised beef cheek over potatoes and green beans, on a white plate."
+      "sfilateddi": {
+        "name": "Sfilateddi of leavened pasta",
+        "description": "With a rich, spiced ragù scented with wild fennel."
       },
-      "maialino-nebrodi": {
-        "name": "Nebrodi suckling pig",
-        "description": "Slow-cooked, quince."
+      "lingotto-storione": {
+        "name": "Sturgeon lingot in a lardo coat",
+        "description": "Barbecue aromas, on lentils with snails and grey mullet caviar."
       },
-      "cassata": {
-        "name": "Sicilian cassata",
-        "description": "Sheep's ricotta, marzipan, candied fruit."
+      "baccala-tempura": {
+        "name": "Salt cod in tempura",
+        "description": "Caramelised onion, olives and a nettle leaf."
       },
-      "cannolo": {
-        "name": "Ricotta cannolo",
-        "description": "Shell fried to order, Bronte pistachio."
+      "triglia": {
+        "name": "Toasted red mullet fillets with their coulis",
+        "description": "Set on chicory, olives and almonds."
       },
-      "granita-mandorla": {
-        "name": "Almond granita",
-        "description": "Avola almonds, brioche col tuppo."
+      "vecchio-e-mare": {
+        "name": "«The Old Man and the Sea»",
+        "description": "Ember-scented mackerel on sautéed baby spinach, goat's cheese, sea urchin sauce and foie gras."
+      },
+      "agnello": {
+        "name": "An interpretation of Lamb",
+        "description": "Ratatouille, sautéed potatoes and quince."
+      },
+      "canette-barberie": {
+        "name": "Barbary duck breast scented with juniper",
+        "description": "On a yellow squash cream with champagne vinegar, noisette and walnuts."
+      },
+      "tornedo-scottona": {
+        "name": "Heifer beef tournedos with mustard",
+        "description": "With a creole of peppers and fermented cabbage."
+      },
+      "copertina-spalla": {
+        "name": "Shoulder braised in Perricone",
+        "description": "Notes of cocoa, potato purée, beetroot and mustard pear."
+      },
+      "panino-ricordandomi": {
+        "name": "«Remembering the road»",
+        "description": "Beef tartare, a scaloppa of duck foie gras, tomato «capuliato», caramelised red onion, toasted pancetta and silver crumbs. To pair, we suggest a Marsala (€12)."
       }
-    }
+    },
+    "tasting": {
+      "eyebrow": "Tasting menus",
+      "title": "The chef's selections",
+      "perPerson": "per person",
+      "menus": {
+        "non-solo-mediterraneo": {
+          "title": "Not Only Mediterranean",
+          "note": "Served for the whole table.",
+          "dishes": [
+            "The Herring — dedicated to my father",
+            "Gratinated abalone with champagne cream, notes of peat and veils of truffle",
+            "Bronze-drawn Sicilian wheat spaghetto, EVO oil, garlic and chilli on a Piacentino DOP velouté with tuna bottarga",
+            "Sliced tuna with toasted almonds and Sicilian salad",
+            "Pre-dessert",
+            "Little tart with pears, amaretti and almond crumble on a reduction of Abate pears with spirit"
+          ]
+        },
+        "tradizione": {
+          "title": "The Tradition Menu",
+          "note": "Served for the whole table.",
+          "dishes": [
+            "The 'ange-strale' egg on crisp rice paper",
+            "Veal schioppetto, garden vegetables and Marsala blue cheese",
+            "Sfilateddi of leavened pasta with a rich, spiced ragù scented with wild fennel",
+            "Shoulder braised in Perricone, notes of cocoa, purée with beetroot and mustard pear",
+            "Pre-dessert",
+            "Fogher's ricotta mousse"
+          ]
+        },
+        "lunch": {
+          "title": "Lunch Menu",
+          "note": "Two options to choose from. Includes a glass of wine, water and coffee.",
+          "variants": [
+            {
+              "label": "Option 1",
+              "dishes": [
+                "Welcome bite",
+                "Fennel cake on an onion and eucalyptus emulsion, toasted sesame, buffalo mousse and bottarga",
+                "Pork fillet with local mushrooms and Marsala plum",
+                "Fogher's ricotta mousse"
+              ]
+            },
+            {
+              "label": "Option 2",
+              "dishes": [
+                "Welcome bite",
+                "Autumn squash gnocchetti with fish ragù",
+                "Chickpea and courgette cutlet with rosemary on local lentils",
+                "Fogher's ricotta mousse"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "notes": [
+      "For information on allergens and intolerances, please ask our dining-room staff.",
+      "Solely to guarantee the highest quality of the ingredients used, the rapid-freezing technique is applied to some preparations (Reg. CE 853/04)."
+    ]
   },
   "Cantina": {
     "eyebrow": "The cellar",

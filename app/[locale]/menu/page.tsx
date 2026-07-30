@@ -6,6 +6,7 @@ import {MenuList, type MenuListCourse, MosaicSection, type PhotoMosaicPhoto} fro
 import {ReservationFormModal, type ReservationFormLabels} from '@repo/ui/client';
 import {routing} from '@/i18n/routing';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
+import {TastingMenus, type TastingMenuVM} from '@/components/TastingMenus';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 
@@ -68,10 +69,40 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
     })
   }));
 
-  // NB: il menù è ancora DI ESEMPIO (`menu.isSample: true` in config). L'avviso
-  // a schermo è stato rimosso per scelta, ma la protezione resta: la guard
-  // legge quel flag e fa fallire il build di produzione. Non abbassarlo finché
-  // non arrivano i piatti veri.
+  // Menù degustazione (sopra la carta). Il config porta id + prezzo; l'i18n
+  // titoli, portate, note e varianti. Prezzo formattato + "a persona".
+  const tasting = t.raw('tasting') as {
+    eyebrow: string;
+    title: string;
+    perPerson: string;
+    menus: Record<
+      string,
+      {
+        title: string;
+        note?: string;
+        dishes?: string[];
+        variants?: {label: string; dishes: string[]}[];
+      }
+    >;
+  };
+  const tastingMenus: TastingMenuVM[] = (restaurantConfig.menu.tastingMenus ?? []).map((menu) => {
+    const texts = tasting.menus[menu.id];
+    return {
+      id: menu.id,
+      title: texts?.title ?? menu.id,
+      price: `${format.number(menu.price, {style: 'currency', currency: 'EUR'})} ${tasting.perPerson}`,
+      note: texts?.note,
+      dishes: texts?.dishes,
+      variants: texts?.variants?.map((variant, index) => ({
+        id: `${menu.id}-${index}`,
+        label: variant.label,
+        dishes: variant.dishes
+      }))
+    };
+  });
+
+  // Note di fondo menù (allergeni + congelamento rapido): array i18n.
+  const menuNotes = t.raw('notes') as string[];
 
   // Foto del mosaico: STESSA lista della vetrina in home (`menu.gallery` + alt
   // in `Menu.gallery`), non una copia. Entrano solo quelle con `mosaic`, nella
@@ -113,8 +144,14 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
         eyebrow={t('pageEyebrow')}
         title={t('title')}
         intro={t('intro')}
+        intro2={
+          tastingMenus.length > 0 ? (
+            <TastingMenus eyebrow={tasting.eyebrow} title={tasting.title} menus={tastingMenus} />
+          ) : undefined
+        }
         courses={courses}
         cta={reserveCta}
+        footnotes={menuNotes}
       />
 
       {/* Mosaico foto piatti: statico, niente autoplay — le foto tolte dal menù

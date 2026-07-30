@@ -85,7 +85,12 @@ export default async function LocaleLayout({
   // vengono resi; email compare solo se valorizzata.
   const tFooter = await getTranslations({locale, namespace: 'Footer'});
   const tNav = await getTranslations({locale, namespace: 'Nav'});
-  const {identity, address, social, email} = restaurantConfig;
+  const {identity, address, social, email, legal} = restaurantConfig;
+  // Anagrafica legale in una riga discreta (ragione sociale · P.IVA · sede
+  // legale). Dati non localizzati; "P.IVA" è la dicitura ufficiale italiana.
+  const legalInfo = legal
+    ? `${legal.businessName} · P.IVA ${legal.vatNumber} · ${legal.registeredAddress}`
+    : undefined;
   // Le rotte ('/menu') vanno prefissate col locale: il footer usa <a> puri, non
   // il Link i18n, quindi il prefisso lo mettiamo qui (il layout il locale ce
   // l'ha). Le ancore ('#storia') restano com'erano.
@@ -134,6 +139,7 @@ export default async function LocaleLayout({
               nav={footerNav}
               socialTitle={tFooter('socialTitle')}
               social={footerSocial}
+              legalInfo={legalInfo}
               copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
             />
           </ThemeProvider>

@@ -67,11 +67,11 @@ export const restaurantConfig: RestaurantConfig = {
   address: {
     // Indirizzo reale (Nicolò): via + contrada + comune.
     street: 'Viale Conte Ruggero, Contrada Bellia',
-    // TODO: CAP non fornito. Aidone ≈ 94010, ma Contrada Bellia è al confine con
-    // Piazza Armerina: da confermare. Marcato TODO (guard lo intercetta) e NON
-    // mostrato in pagina finché non è confermato.
-    postalCode: 'TODO',
-    locality: 'Aidone',
+    // CAP confermato: 94015. Contrada Bellia ricade nel comune di Piazza Armerina
+    // (CAP 94015), non Aidone (94010) — coerente col brand, coi metadata e con
+    // `reservation.location.id: 'piazza-armerina'`. "Aidone" era il placeholder.
+    postalCode: '94015',
+    locality: 'Piazza Armerina',
     region: 'EN',
     country: 'IT'
   },
@@ -299,7 +299,16 @@ export const restaurantConfig: RestaurantConfig = {
       {id: 'astrid-slowing', author: 'Astrid Slowing', rating: 5}
     ]
   },
-  // TODO: email di contatto reale (opzionale: omessa finché ignota).
+  // Email di contatto reale (mostrata in Contatti e nel footer come mailto:).
+  // Solo questa: NON la vecchia casella tin.it.
+  email: 'alfogher.treno@gmail.com',
+  // Dati legali dell'impresa, mostrati in piccolo nel footer (obbligo di legge).
+  legal: {
+    businessName: 'RISTORANTE «AL FOGHER» DI TRENO ANGELO & C. S.a.s.',
+    vatNumber: '00579830860',
+    // Sede legale (distinta dall'indirizzo di contatto sopra).
+    registeredAddress: 'C/da Bellia, SS 117 BIS, bivio per Aidone'
+  },
   reservation: {
     location: {
       id: 'piazza-armerina',

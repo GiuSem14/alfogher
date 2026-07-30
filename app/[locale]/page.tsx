@@ -117,12 +117,14 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
     label: row.label,
     value: row.ranges.length > 0 ? row.ranges.join(', ') : undefined
   }));
-  // "Come arrivare" ed email: resi SOLO quando reali/valorizzati (oggi entrambi off).
+  // "Come arrivare" ancora off (link Google generico); l'email è ora reale.
   const contactDirections = isRealDirectionsUrl(restaurantConfig.map.directionsUrl)
     ? {href: restaurantConfig.map.directionsUrl, label: tContatti('directions')}
     : undefined;
+  // Label = l'indirizzo email stesso (mostrato in chiaro), non "Scrivici": così
+  // il cliente vede a chi scrive. Resta un link mailto:.
   const contactEmail = restaurantConfig.email
-    ? {href: `mailto:${restaurantConfig.email}`, label: tContatti('email')}
+    ? {href: `mailto:${restaurantConfig.email}`, label: restaurantConfig.email}
     : undefined;
   // Mappa: passata solo se l'embed è un URL reale (https). Il placeholder 'TODO'
   // → mappa non renderizzata (e la guard lo intercetta).

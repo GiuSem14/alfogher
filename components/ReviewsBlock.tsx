@@ -33,22 +33,21 @@ export function ReviewsBlock({id = 'recensioni'}: {id?: string}) {
   // argomento ICU (t() lo tratterebbe come parametro mancante).
   const cardRatingLabel = t.raw('cardRatingLabel') as string;
 
-  // CTA verso Google: resa solo con un URL reale. Oggi è un TODO in config
-  // (link non ancora fornito) → niente bottone, e la guard blocca il build prod.
+  // CTA "Leggi tutte le recensioni su Google": resa solo con un URL reale.
   // Il gate vale SOLO per il bottone: le card non dipendono da questo link.
   const cta = reviewsConfig.googleUrl.startsWith('https://')
     ? {href: reviewsConfig.googleUrl, label: t('cta')}
     : undefined;
 
+  // NB: nessun `aggregateLabel`. Voto medio e conteggio (erano 4,5 su 349) sono
+  // stati tolti dalla pagina: sono un dato reale ma congelato, che invecchia a
+  // ogni nuova recensione e che nessuna guard può smascherare. Il numero
+  // aggiornato è su Google, dove porta la CTA qui sopra.
   return (
     <ReviewsSection
       id={id}
       eyebrow={t('eyebrow')}
       title={t('title')}
-      aggregateLabel={t('aggregate', {
-        rating: reviewsConfig.rating,
-        count: reviewsConfig.count
-      })}
       reviews={reviews}
       cardRatingLabel={cardRatingLabel}
       cta={cta}

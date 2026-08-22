@@ -1,7 +1,20 @@
 {
   "Metadata": {
-    "title": "Al Fogher",
-    "description": "Al Fogher restaurant in Piazza Armerina: Angelo Treno's research-driven Sicilian cuisine, set in a former railway house since 1992."
+    "siteName": "Al Fogher",
+    "cuisine": "Sicilian cuisine",
+    "imageAlt": "Al Fogher — restaurant in Piazza Armerina since 1992",
+    "home": {
+      "title": "Al Fogher — Sicilian restaurant in Piazza Armerina since 1992",
+      "description": "Al Fogher restaurant in Piazza Armerina: Angelo Treno's research-driven Sicilian cuisine, set in a former railway house since 1992."
+    },
+    "menu": {
+      "title": "The menu — à la carte and tasting menus",
+      "description": "The Al Fogher menu: starters, first courses, fish and meat mains, and three tasting menus by chef Angelo Treno. Prices and allergen notes."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or has been moved. Back to the Al Fogher home page."
+    }
   },
   "Nav": {
     "menu": "Menu",
@@ -58,13 +71,13 @@
       "Hands on the ingredients, the rhythm of service: two generations that clash and learn to live together, to look to the future. The care for detail no longer has just two eyes, but four — the tradition continues."
     ],
     "images": {
-      "nicolo-taglia": {
+      "niccolo-taglia": {
         "alt": "Niccolò Treno slicing ingredients at the counter, focused on the work of his hands."
       },
-      "nicolo-annusa": {
+      "niccolo-annusa": {
         "alt": "Niccolò Treno smelling an ingredient to check its freshness."
       },
-      "nicolo-impiatta": {
+      "niccolo-impiatta": {
         "alt": "Niccolò Treno carefully finishing the plating of a dish."
       }
     }
@@ -302,8 +315,7 @@
   "Reviews": {
     "eyebrow": "What they say about us",
     "title": "In our guests' words",
-    "aggregate": "{rating, number} · {count, number} reviews on Google",
-    "cta": "Read them all on Google",
+    "cta": "Read all reviews on Google",
     "cardRatingLabel": "Rating {rating} out of 5",
     "items": {
       "christine-moretti": {

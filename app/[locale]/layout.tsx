@@ -1,66 +1,82 @@
 import type {Metadata} from 'next';
-import Image from 'next/image';
-import {Cormorant_Garamond, Inter, Lora} from 'next/font/google';
 import {notFound} from 'next/navigation';
-import {hasLocale, NextIntlClientProvider} from 'next-intl';
-import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {formatLockupLine, getNavSections, SiteFooter} from '@repo/ui';
+import {hasLocale} from 'next-intl';
+import {getTranslations} from 'next-intl/server';
+import {buildRestaurantJsonLd} from '@repo/ui';
 import {routing} from '@/i18n/routing';
-import {ThemeProvider} from '@/components/ThemeProvider';
-import {Header} from '@/components/header/Header';
+import {SiteShell} from '@/components/SiteShell';
 import {restaurantConfig} from '@/lib/restaurant-config';
-import {reservationConfig} from '@/lib/reservation-config';
-import '../globals.css';
-
-// Font caricati e self-hosted da Next: esposti come CSS variables e agganciati
-// ai token tipografici dei temi (vedi lib/theme-tokens.ts).
-// - Cormorant Garamond → display (titoli serif italico del tema Focolare)
-// - Lora → body (testo corrente)
-// - Inter → ui (navigazione, bottoni, etichette)
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-  display: 'swap'
-});
-
-const lora = Lora({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
-  variable: '--font-lora',
-  display: 'swap'
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-inter',
-  display: 'swap'
-});
+import {buildRouteMetadata, OG_IMAGE_PATH} from '@/lib/seo';
+import {absoluteUrl} from '@/lib/site-url';
 
 // Pre-genera le pagine statiche per ogni locale supportato.
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({locale}));
 }
 
-// Metadata SEO di base, localizzati. Verranno arricchiti (Open Graph, dati
-// strutturati Restaurant, ecc.) nelle fasi successive.
+/*
+ * Nessun locale fuori da quelli generati sopra.
+ *
+ * È QUESTA la riga che chiude il 500 di massa: con `dynamicParams` a false un
+ * segmento diverso da 'it' o 'en' non arriva nemmeno al layout — Next risponde
+ * 404 al livello del routing e serve la pagina prerenderizzata
+ * `app/not-found.tsx`. Prima /favicon.ico, /robots.txt e /wp-login.php
+ * entravano qui con locale = "favicon.ico" e la pagina esplodeva su
+ * `new Intl.DateTimeFormat("favicon.ico")` → HTTP 500 a ogni bot di passaggio.
+ *
+ * ⚠️ NON toglierlo per far sparire le righe `Internal: NoFallbackError` dal log
+ * del server. È già stato provato, misurando: senza questo flag il locale non
+ * valido arriva fin qui, il `notFound()` sotto parte da quello che è il ROOT
+ * layout, e Next non può più renderizzare `app/not-found.tsx` dentro di esso —
+ * risponde col proprio guscio d'errore (`<html id="__next_error__">`, 26 KB,
+ * senza `lang` e senza <h1>; il contenuto vero arriva solo dopo l'idratazione).
+ * Il log resta pulito e lo status resta 404, ma la pagina che riceve un bot — o
+ * un utente senza JS — è vuota. Rumore nei log in cambio di una 404 vera: è lo
+ * scambio scelto, di proposito.
+ *
+ * I controlli `hasLocale` nel layout e nelle pagine restano come seconda rete:
+ * questo flag vale a runtime, quelli valgono anche se un domani qualcuno
+ * aggiunge una route dinamica senza `generateStaticParams`.
+ */
+export const dynamicParams = false;
+
 export async function generateMetadata({
   params
 }: {
   params: Promise<{locale: string}>;
 }): Promise<Metadata> {
   const {locale} = await params;
+  // Locale non valido: niente metadata, niente `getTranslations`. Il layout qui
+  // sotto risponde 404 — e questa funzione gira PRIMA di lui.
+  if (!hasLocale(routing.locales, locale)) return {};
+
   const t = await getTranslations({locale, namespace: 'Metadata'});
+  const base = await buildRouteMetadata({
+    locale,
+    path: '',
+    key: 'home',
+    // Il titolo della home contiene già il brand: il template `%s · Al Fogher`
+    // lo raddoppierebbe.
+    titleIsAbsolute: true
+  });
 
   return {
+    ...base,
+    // Il template vale per le pagine figlie che passano un titolo semplice
+    // (es. /menu → "Il menù — carta e degustazione · Al Fogher").
     title: {
-      default: t('title'),
-      template: `%s · ${t('title')}`
+      absolute: t('home.title'),
+      template: `%s · ${t('siteName')}`
     },
-    description: t('description')
+    icons: {
+      // `app/favicon.ico` è servito da Next su /favicon.ico; qui dichiariamo le
+      // varianti PNG per i browser moderni e per la schermata Home di iOS.
+      icon: [
+        {url: '/icon-192.png', sizes: '192x192', type: 'image/png'},
+        {url: '/icon-512.png', sizes: '512x512', type: 'image/png'}
+      ],
+      apple: [{url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png'}]
+    }
   };
 }
 
@@ -73,79 +89,42 @@ export default async function LocaleLayout({
 }) {
   const {locale} = await params;
 
-  // Locale non supportato → 404.
+  // Whitelist dei locale (routing.locales, fonte unica): qualunque altro
+  // segmento è 404. Seconda rete dopo `dynamicParams = false` (vedi sopra),
+  // che già impedisce a un segmento non valido di arrivare fin qui.
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
 
-  // Abilita il rendering statico delle pagine localizzate.
-  setRequestLocale(locale);
+  const t = await getTranslations({locale, namespace: 'Metadata'});
 
-  // Footer (dati dal config + i18n). I blocchi con dati mancanti (es. legali) non
-  // vengono resi; email compare solo se valorizzata.
-  const tFooter = await getTranslations({locale, namespace: 'Footer'});
-  const tNav = await getTranslations({locale, namespace: 'Nav'});
-  const {identity, address, social, email, legal} = restaurantConfig;
-  // Anagrafica legale in una riga discreta (ragione sociale · P.IVA · sede
-  // legale). Dati non localizzati; "P.IVA" è la dicitura ufficiale italiana.
-  const legalInfo = legal
-    ? `${legal.businessName} · P.IVA ${legal.vatNumber} · ${legal.registeredAddress}`
-    : undefined;
-  // Il footer usa <a> puri (non il Link i18n), quindi qui gli href sono SEMPRE
-  // assoluti e locale-aware: rotte → /it/menu, ancore → /it#storia. Così i link
-  // del footer funzionano anche da una pagina interna come /menu (tornano alla
-  // home e scrollano), oltre che dalla home.
-  const footerNav = getNavSections(restaurantConfig).map((section) => ({
-    href: `/${locale}${section.href}`,
-    label: tNav(section.id)
-  }));
-  const footerSocial = social.instagram
-    ? [{href: social.instagram, label: 'Instagram', external: true}]
-    : [];
+  // Dati strutturati schema.org `Restaurant`. Montati QUI, nel layout: esce
+  // esattamente un blocco per pagina, e vale sia per la home sia per /menu.
+  //
+  // Niente `aggregateRating`: il voto medio non è più mostrato a schermo, e
+  // Google richiede che i dati strutturati corrispondano a contenuto visibile.
+  const jsonLd = buildRestaurantJsonLd(restaurantConfig, {
+    url: absoluteUrl(`/${locale}`),
+    description: t('home.description'),
+    // URL ASSOLUTI: l'immagine di condivisione dedicata e la foto della sala.
+    image: [absoluteUrl(OG_IMAGE_PATH), absoluteUrl(restaurantConfig.assets.heroImage)],
+    servesCuisine: t('cuisine'),
+    menuUrl: absoluteUrl(`/${locale}/menu`)
+  });
 
   return (
-    <html
-      lang={locale}
-      suppressHydrationWarning
-      className={`${cormorant.variable} ${lora.variable} ${inter.variable}`}
+    <SiteShell
+      locale={locale}
+      afterContent={
+        <script
+          type="application/ld+json"
+          // JSON.stringify di un oggetto costruito da noi: nessun input utente,
+          // nessuna interpolazione di stringhe.
+          dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}}
+        />
+      }
     >
-      <body className="bg-background text-foreground font-body antialiased">
-        <NextIntlClientProvider>
-          <ThemeProvider>
-            <Header />
-            {children}
-            <SiteFooter
-              brandName={
-                /* Logo CHIARO: il footer è su surface-dark. PNG 490×400 servito
-                   ottimizzato da next/image; alt = nome brand (qui non è un link). */
-                <Image
-                  src="/images/logo/al-fogher-logo-light.png"
-                  alt={identity.name}
-                  width={490}
-                  height={400}
-                  sizes="88px"
-                  className="block h-16 w-auto"
-                />
-              }
-              brandLine={formatLockupLine(identity)}
-              tagline={tFooter('tagline')}
-              contactTitle={tFooter('contactTitle')}
-              addressLines={[address.street, `${address.locality} (${address.region})`]}
-              phone={{
-                href: `tel:${reservationConfig.location.phone.e164}`,
-                label: reservationConfig.location.phone.display
-              }}
-              email={email ? {href: `mailto:${email}`, label: email} : undefined}
-              navTitle={tFooter('navTitle')}
-              nav={footerNav}
-              socialTitle={tFooter('socialTitle')}
-              social={footerSocial}
-              legalInfo={legalInfo}
-              copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
-            />
-          </ThemeProvider>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+      {children}
+    </SiteShell>
   );
 }

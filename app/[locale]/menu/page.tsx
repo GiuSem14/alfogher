@@ -1,7 +1,8 @@
 import type {Metadata} from 'next';
 import {use} from 'react';
-import {useFormatter, useTranslations} from 'next-intl';
-import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {notFound} from 'next/navigation';
+import {hasLocale, useFormatter, useTranslations} from 'next-intl';
+import {setRequestLocale} from 'next-intl/server';
 import {MenuList, type MenuListCourse, MosaicSection, type PhotoMosaicPhoto} from '@repo/ui';
 import {ReservationFormModal, type ReservationFormLabels} from '@repo/ui/client';
 import {routing} from '@/i18n/routing';
@@ -9,6 +10,7 @@ import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {TastingMenus, type TastingMenuVM} from '@/components/TastingMenus';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
+import {buildRouteMetadata} from '@/lib/seo';
 
 /*
  * Pagina Menù — PRIMA pagina separata del sito (finora one-page), pensata come
@@ -35,13 +37,21 @@ export async function generateMetadata({
   params: Promise<{locale: string}>;
 }): Promise<Metadata> {
   const {locale} = await params;
-  const t = await getTranslations({locale, namespace: 'Menu'});
-  // Il `template` del layout aggiunge "· Al Fogher".
-  return {title: t('pageTitle'), description: t('intro')};
+  if (!hasLocale(routing.locales, locale)) return {};
+  // Titolo e descrizione PROPRI della pagina (namespace Metadata.menu), non
+  // riciclati dai testi a schermo: canonical, hreflang, Open Graph e Twitter
+  // arrivano dallo stesso blocco condiviso della home. Il `template` del layout
+  // aggiunge "· Al Fogher".
+  return buildRouteMetadata({locale, path: '/menu', key: 'menu'});
 }
 
 export default function MenuPage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = use(params);
+  // Whitelist dei locale prima di ogni API Intl (qui `useFormatter` per i
+  // prezzi) — stesso motivo della home.
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
   setRequestLocale(locale);
   const t = useTranslations('Menu');
   const tReservation = useTranslations('Reservation');
@@ -138,6 +148,11 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
     <main className="pt-20">
       <MenuList
         id="menu"
+        // Il titolo del menù È il titolo di questa pagina: h1, non h2. Senza,
+        // /menu restava l'unica pagina del sito senza h1 — difetto di
+        // accessibilità e rinuncia al suo segnale SEO più forte. La dimensione
+        // non cambia: `Heading` tiene separati livello semantico e scala visiva.
+        headingLevel={1}
         // Occhiello DEDICATO alla pagina ("Menù"), non `Menu.eyebrow`: quella
         // chiave dice "La nostra cucina" e la usa la vetrina in home, che deve
         // restare com'è.
@@ -146,7 +161,14 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
         intro={t('intro')}
         intro2={
           tastingMenus.length > 0 ? (
-            <TastingMenus eyebrow={tasting.eyebrow} title={tasting.title} menus={tastingMenus} />
+            <TastingMenus
+              eyebrow={tasting.eyebrow}
+              title={tasting.title}
+              menus={tastingMenus}
+              /* Il menù qui è titolato h1: i degustazione sono il suo primo
+                 sottolivello, quindi h2 (e i singoli menù h3). */
+              headingLevel={2}
+            />
           ) : undefined
         }
         courses={courses}

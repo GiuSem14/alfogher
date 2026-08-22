@@ -4,7 +4,7 @@ import {themeToCssVariables as toCssVariables, type Theme} from '@repo/ui';
  * Design token dei tre temi di Al Fogher.
  *
  * Strategia (vedi CLAUDE.md): sviluppiamo 3 layout/temi visivamente diversi
- * sopra la stessa logica. Nicolò ne sceglierà uno; gli altri restano nel codice
+ * sopra la stessa logica. Niccolò ne sceglierà uno; gli altri restano nel codice
  * come riferimento. I valori qui sono PLACEHOLDER coerenti con le direzioni
  * cromatiche descritte, da affinare con loghi e foto definitivi.
  *

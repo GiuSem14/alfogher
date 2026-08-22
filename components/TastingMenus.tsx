@@ -35,6 +35,13 @@ export interface TastingMenusProps {
   eyebrow: ReactNode;
   title: ReactNode;
   menus: readonly TastingMenuVM[];
+  /**
+   * Livello semantico del titolo "Le proposte dello chef". Default 3, perché il
+   * blocco nasce dentro un menù titolato h2. In /menu, dove il titolo del menù è
+   * l'h1 della pagina, va passato 2: i titoli dei singoli menù scalano di
+   * conseguenza (livello + 1), così la gerarchia non salta un gradino.
+   */
+  headingLevel?: 2 | 3;
 }
 
 function DishList({dishes}: {dishes: readonly ReactNode[]}) {
@@ -49,14 +56,19 @@ function DishList({dishes}: {dishes: readonly ReactNode[]}) {
   );
 }
 
-export function TastingMenus({eyebrow, title, menus}: TastingMenusProps) {
+export function TastingMenus({eyebrow, title, menus, headingLevel = 3}: TastingMenusProps) {
+  const SectionHeading = `h${headingLevel}` as 'h2' | 'h3';
+  const MenuHeading = `h${headingLevel + 1}` as 'h3' | 'h4';
+
   return (
     <section aria-label={typeof title === 'string' ? title : undefined}>
       <div className="text-center">
         <p className="text-primary font-ui text-xs font-semibold uppercase tracking-[0.28em] sm:text-sm">
           {eyebrow}
         </p>
-        <h3 className="font-display text-foreground mt-3 text-2xl font-medium sm:text-3xl">{title}</h3>
+        <SectionHeading className="font-display text-foreground mt-3 text-2xl font-medium sm:text-3xl">
+          {title}
+        </SectionHeading>
         <span className="bg-secondary mx-auto mt-5 block h-px w-12" aria-hidden="true" />
       </div>
 
@@ -66,9 +78,9 @@ export function TastingMenus({eyebrow, title, menus}: TastingMenusProps) {
             key={menu.id}
             className="ring-primary/15 bg-secondary/5 rounded-sm px-6 py-8 text-center ring-1 sm:px-10"
           >
-            <h4 className="font-display text-foreground text-2xl font-medium sm:text-[28px]">
+            <MenuHeading className="font-display text-foreground text-2xl font-medium sm:text-[28px]">
               {menu.title}
-            </h4>
+            </MenuHeading>
             <p className="font-ui text-foreground/70 mt-1 text-sm font-medium tabular-nums">
               {menu.price}
             </p>

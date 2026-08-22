@@ -1,5 +1,6 @@
 import {use} from 'react';
-import {useFormatter, useTranslations} from 'next-intl';
+import {notFound} from 'next/navigation';
+import {hasLocale, useTranslations} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
 import {
   ContactSection,
@@ -22,12 +23,15 @@ import {
   type ReservationFormLabels
 } from '@repo/ui/client';
 import {Link} from '@/i18n/navigation';
+import {routing} from '@/i18n/routing';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 
 // Link "come arrivare" generico (ricerca ?q= su Google Maps) = ancora placeholder:
 // la stessa euristica della guard. Finché è generico non mostriamo il bottone.
+// Oggi il config ha il link reale (destinazione per coordinate + place_id),
+// quindi il bottone si vede: il controllo resta come rete, non come attesa.
 function isRealDirectionsUrl(url: string): boolean {
   return !/google\.[a-z.]+\/\?q=/i.test(url);
 }
@@ -44,6 +48,14 @@ function toCarouselImages(
 
 export default function HomePage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = use(params);
+  // Whitelist dei locale PRIMA di qualunque cosa: più sotto `formatWeekHours`
+  // costruisce un `Intl.DateTimeFormat(locale)`, che su un segmento arbitrario
+  // (/favicon.ico → locale = "favicon.ico") lanciava RangeError → HTTP 500.
+  // Il layout fa già lo stesso controllo, ma layout e pagina rendono in
+  // parallelo: senza questa riga la pagina esplode prima che il layout risponda.
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
   setRequestLocale(locale);
   const t = useTranslations('Reservation');
   const tHero = useTranslations('Hero');
@@ -55,7 +67,6 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
   const tVenue = useTranslations('Venue');
   const tContatti = useTranslations('Contatti');
   const tCarousel = useTranslations('Carousel');
-  const format = useFormatter();
 
   // Etichette accessibili del carosello (i18n), condivise dalle tre sezioni.
   // `goToImage` letto grezzo: contiene il token {n} che il componente sostituisce
@@ -117,7 +128,7 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
     label: row.label,
     value: row.ranges.length > 0 ? row.ranges.join(', ') : undefined
   }));
-  // "Come arrivare" ancora off (link Google generico); l'email è ora reale.
+  // "Come arrivare" ed email: entrambi reali, entrambi mostrati.
   const contactDirections = isRealDirectionsUrl(restaurantConfig.map.directionsUrl)
     ? {href: restaurantConfig.map.directionsUrl, label: tContatti('directions')}
     : undefined;
@@ -166,7 +177,7 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         reveal={AnimateOnScroll}
       />
 
-      {/* Sezione "Sous Chef": Nicolò Treno, tra Storia e Menù. Carosello (3
+      {/* Sezione "Sous Chef": Niccolò Treno, tra Storia e Menù. Carosello (3
           foto). imageSide opposto a Storia ('start') per alternare il ritmo. */}
       <SplitSection
         id="sous-chef"
@@ -271,8 +282,9 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         reveal={AnimateOnScroll}
       />
 
-      {/* Sezione "Recensioni": header con il dato aggregato reale (voto medio +
-          numero) e griglia di card. Fondo CHIARO di proposito: la Cantina qui
+      {/* Sezione "Recensioni": header + griglia di card, e la CTA verso le
+          recensioni su Google. NIENTE voto medio né conteggio: erano un dato
+          che invecchiava da solo. Fondo CHIARO di proposito: la Cantina qui
           sopra è bordeaux, due fasce bordeaux adiacenti si fondono.
           La sezione dipende SOLO dalla presenza del blocco `reviews` in config
           (3No non ce l'ha ancora). NON legarla al link Google né al numero di

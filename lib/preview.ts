@@ -15,3 +15,15 @@
  * pagine statiche.
  */
 export const isPreview = process.env.VERCEL_ENV === 'preview';
+
+/**
+ * `true` solo nei deploy di PRODUZIONE su Vercel. Complementare a `isPreview`,
+ * e non il suo contrario: un `next build` in locale non è né l'uno né l'altro.
+ *
+ * Discrimina l'indicizzazione (vedi lib/seo.ts e app/robots.ts): la produzione
+ * è indicizzabile, anteprime e build locali no.
+ *
+ * ⚠️ Server-only come `isPreview`, per lo stesso motivo. Vive qui — modulo senza
+ * dipendenze — anche perché lo legge il middleware, che gira su runtime edge.
+ */
+export const isProductionDeploy = process.env.VERCEL_ENV === 'production';

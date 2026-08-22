@@ -5,7 +5,7 @@ import {useTheme} from './ThemeProvider';
 
 /**
  * Selettore di tema visibile SOLO in sviluppo.
- * Permette a Nicolò (e a noi) di confrontare al volo i tre temi durante la
+ * Permette a Niccolò (e a noi) di confrontare al volo i tre temi durante la
  * fase di scelta. In produzione non viene renderizzato.
  *
  * Posizionato in basso a sinistra (la destra è del bottone flottante WhatsApp).

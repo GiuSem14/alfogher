@@ -1,7 +1,20 @@
 {
   "Metadata": {
-    "title": "Al Fogher",
-    "description": "Ristorante Al Fogher a Piazza Armerina: cucina siciliana di ricerca dello chef Angelo Treno, in un ex casello ferroviario dal 1992."
+    "siteName": "Al Fogher",
+    "cuisine": "Cucina siciliana",
+    "imageAlt": "Al Fogher — ristorante a Piazza Armerina dal 1992",
+    "home": {
+      "title": "Al Fogher — Ristorante a Piazza Armerina dal 1992",
+      "description": "Ristorante Al Fogher a Piazza Armerina: cucina siciliana di ricerca dello chef Angelo Treno, in un ex casello ferroviario dal 1992."
+    },
+    "menu": {
+      "title": "Il menù — carta e degustazione",
+      "description": "La carta di Al Fogher: entrate, primi, secondi di pesce e di carne, e tre menù degustazione dello chef Angelo Treno. Prezzi e note sugli allergeni."
+    },
+    "notFound": {
+      "title": "Pagina non trovata",
+      "description": "La pagina che cerchi non esiste o è stata spostata. Torna alla home di Al Fogher."
+    }
   },
   "Nav": {
     "menu": "Menù",
@@ -58,13 +71,13 @@
       "Mani sulla materia, ritmo del servizio, due generazioni che si scontrano e imparano a convivere, a guardare al futuro. La cura dei dettagli non ha più solo due occhi, ma quattro: la tradizione continua."
     ],
     "images": {
-      "nicolo-taglia": {
+      "niccolo-taglia": {
         "alt": "Niccolò Treno taglia gli ingredienti al banco, concentrato sul lavoro delle mani."
       },
-      "nicolo-annusa": {
+      "niccolo-annusa": {
         "alt": "Niccolò Treno annusa un ingrediente per valutarne la freschezza."
       },
-      "nicolo-impiatta": {
+      "niccolo-impiatta": {
         "alt": "Niccolò Treno rifinisce con cura l'impiattamento di un piatto."
       }
     }
@@ -302,8 +315,7 @@
   "Reviews": {
     "eyebrow": "Dicono di noi",
     "title": "Le parole dei nostri ospiti",
-    "aggregate": "{rating, number} · {count, number} recensioni su Google",
-    "cta": "Leggi tutte su Google",
+    "cta": "Leggi tutte le recensioni su Google",
     "cardRatingLabel": "Valutazione {rating} su 5",
     "items": {
       "christine-moretti": {

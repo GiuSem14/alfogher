@@ -8,19 +8,25 @@ import type {RestaurantConfig} from '@repo/ui';
  * ri-esportato da lib/reservation-config.ts (composizione RestaurantConfig ⊃
  * ReservationConfig). Ancore e chiavi sezione coincidono col namespace "Nav".
  *
- * ⚠️ Diversi campi sono ANCORA PLACEHOLDER (vedi i TODO): indirizzo esatto,
- * CAP, orari, coordinate, mappa, email, numeri di telefono/WhatsApp. NON
- * andare online finché Nicolò non li conferma.
+ * Tutti i campi qui sotto sono CONFERMATI dal cliente (agosto 2026): indirizzo,
+ * CAP, coordinate, orari, mappa, email, telefono e WhatsApp. `isDraft` è quindi
+ * false e il build di produzione non è più bloccato dalla guard — vedi
+ * docs/audit-pre-produzione.md.
  */
 export const restaurantConfig: RestaurantConfig = {
-  // Blocca il deploy di PRODUZIONE finché i dati non sono reali e verificati
-  // (vedi @repo/ui/guard). Abbassare a false SOLO con numeri/orari/indirizzo veri.
-  isDraft: true,
+  // Dati reali e verificati col cliente → la guard di @repo/ui/guard lascia
+  // passare il build di produzione. Rialzare a true se un dato torna incerto.
+  isDraft: false,
   identity: {
     name: 'Al Fogher',
+    // Comune usato nel LOCKUP del brand ("Piazza Armerina · 1992"): il ristorante
+    // è conosciuto così. È volutamente diverso da `address.locality` (Aidone),
+    // che è il dato POSTALE della scheda Google — vedi lì.
     locality: 'Piazza Armerina',
     foundedYear: 1992
   },
+  // Fascia di prezzo per schema.org (`priceRange`). Confermata dal cliente.
+  priceRange: '€40–80',
   // Ordine di rendering/navigazione. reserve fuori dalla nav (CTA dedicata).
   sections: [
     {id: 'menu', href: '/menu'},
@@ -38,10 +44,16 @@ export const restaurantConfig: RestaurantConfig = {
   social: {
     // Profilo Instagram REALE (attenzione all'underscore finale nell'handle).
     // Fonte unica: footer e menu mobile leggono da qui.
-    instagram: 'https://www.instagram.com/al_fogher_ristorante_/'
+    instagram: 'https://www.instagram.com/al_fogher_ristorante_/',
+    // Scheda TripAdvisor reale. Oggi NON è mostrata a schermo (il footer rende
+    // solo Instagram): serve al `sameAs` del JSON-LD, dove elencare i profili
+    // ufficiali aiuta Google a collegare sito e attività — utile in particolare
+    // col Business Profile sospeso.
+    tripadvisor:
+      'https://www.tripadvisor.it/Restaurant_Review-g580232-d1914817-Reviews-Al_Fogher-Piazza_Armerina_Province_of_Enna_Sicily.html'
   },
   hours: {
-    // Orari reali (Nicolò). Giorno assente = chiuso → lunedì chiuso.
+    // Orari reali (Niccolò). Giorno assente = chiuso → lunedì chiuso.
     // Mar–Sab: pranzo + cena. Domenica: solo pranzo.
     tuesday: [
       {service: 'lunch', opens: '12:00', closes: '14:30'},
@@ -65,22 +77,30 @@ export const restaurantConfig: RestaurantConfig = {
     ],
     sunday: [{service: 'lunch', opens: '12:00', closes: '14:30'}]
   },
+  // Indirizzo POSTALE, ricopiato dalla scheda Google Business Profile e
+  // confermato dal cliente. È la fonte del `PostalAddress` del JSON-LD, del
+  // blocco "Dove siamo" e del footer: NAP identico a quello del GBP, che è la
+  // condizione perché Google li riconosca come la stessa attività.
   address: {
-    // Indirizzo reale (Nicolò): via + contrada + comune.
-    street: 'Viale Conte Ruggero, Contrada Bellia',
-    // CAP confermato: 94015. Contrada Bellia ricade nel comune di Piazza Armerina
-    // (CAP 94015), non Aidone (94010) — coerente col brand, coi metadata e con
-    // `reservation.location.id: 'piazza-armerina'`. "Aidone" era il placeholder.
+    street: 'Viale Conte Ruggero (exSS 117 bis) - Contrada Bellia incrocio SS 288 per',
+    // ⚠️ 94015 è il CAP della scheda Google, non quello anagrafico di Aidone
+    // (94010). SCELTA CONSAPEVOLE: la coerenza col GBP ha la precedenza. Non
+    // "correggerlo".
     postalCode: '94015',
-    locality: 'Piazza Armerina',
+    locality: 'Aidone',
     region: 'EN',
     country: 'IT'
   },
-  // TODO: coordinate reali del ristorante (geo è opzionale: omesso finché ignote).
+  // Coordinate reali (confermate dal cliente): alimentano `geo` nel JSON-LD e il
+  // link "come arrivare" qui sotto. Col GBP sospeso è il campo che più aiuta
+  // Google a posizionare il ristorante sulla mappa.
+  geo: {latitude: 37.684492, longitude: 14.434945},
   map: {
-    // TODO: link "come arrivare" reale (Google Maps) e, se serve, embedUrl per l'iframe.
-    directionsUrl: 'https://maps.google.com/?q=Al+Fogher+Piazza+Armerina',
-    // Embed reale della mappa (Nicolò) — pin corretto su "Al Fogher".
+    // "Come arrivare" REALE: destinazione per coordinate + place_id, così Maps
+    // apre la scheda giusta e non una ricerca testuale.
+    directionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=37.684492,14.434945&destination_place_id=ChIJrVoSQ90eERMRx-ADf1aDC9o',
+    // Embed reale della mappa (Niccolò) — pin corretto su "Al Fogher".
     embedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29078.150699892765!2d14.38622466406779!3d37.40428993149228!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13111edd43125aad%3A0xda0b83567f03e0c7!2sAl%20Fogher!5e0!3m2!1sit!2sit!4v1784063622969!5m2!1sit!2sit'
   },
@@ -101,9 +121,9 @@ export const restaurantConfig: RestaurantConfig = {
       {id: 'angelo-e-moglie', src: '/images/storia/al-fogher-storia-angelo-e-moglie.webp'}
     ],
     sousChefImages: [
-      {id: 'nicolo-taglia', src: '/images/sous-chef/al-fogher-sous-chef-nicolo-taglia.webp'},
-      {id: 'nicolo-annusa', src: '/images/sous-chef/al-fogher-sous-chef-nicolo-annusa.webp'},
-      {id: 'nicolo-impiatta', src: '/images/sous-chef/al-fogher-sous-chef-nicolo-impiatta.webp'}
+      {id: 'niccolo-taglia', src: '/images/sous-chef/al-fogher-sous-chef-niccolo-taglia.webp'},
+      {id: 'niccolo-annusa', src: '/images/sous-chef/al-fogher-sous-chef-niccolo-annusa.webp'},
+      {id: 'niccolo-impiatta', src: '/images/sous-chef/al-fogher-sous-chef-niccolo-impiatta.webp'}
     ],
     familyImages: [
       {id: 'famiglia-treno', src: '/images/storia/al-fogher-storia-famiglia-treno.webp'},
@@ -114,13 +134,6 @@ export const restaurantConfig: RestaurantConfig = {
   // Menù per portate. `id` aggancia portate e piatti ai testi in
   // messages/*.json → Menu.courses / Menu.dishes. Prezzi in EURO (numeri: la
   // formattazione per lingua la fa l'app).
-  //
-  // ⚠️ MENÙ DI ESEMPIO — piatti e prezzi INVENTATI, plausibili ma non reali.
-  // Servono solo a costruire e mostrare la sezione. `isSample: true` fa
-  // fallire il build di produzione (guard) e accende il badge "MENÙ DI
-  // ESEMPIO" nella sezione. Quando arrivano i piatti veri da Nicolò:
-  // sostituire nomi/descrizioni/prezzi e abbassare il flag → badge e blocco
-  // spariscono da soli.
   menu: {
     // Menù REALE del ristorante (degustazione + carta): non più di esempio.
     isSample: false,
@@ -283,29 +296,23 @@ export const restaurantConfig: RestaurantConfig = {
   },
   // Cantina: numero etichette (dato). L'unità 'etichette' è nell'i18n (tradotta).
   cellar: {labelCount: 450},
-  // Recensioni: dato aggregato REALE dalla scheda Google (fornito da Nicolò).
-  // Voto e conteggio invecchiano: da riverificare prima del go-live.
-  // `id` aggancia ogni recensione al suo testo in messages/*.json → Reviews.items.
+  // Recensioni.
+  //
+  // NIENTE voto medio né conteggio: erano 4,5 su 349, oggi Google ne conta 348.
+  // È un dato che invecchia da solo e che nessuna guard può smascherare, quindi
+  // non lo pubblichiamo più — il numero aggiornato sta su Google, a un click da
+  // `googleUrl`. Per lo stesso motivo il JSON-LD non dichiara `aggregateRating`:
+  // Google richiede che i dati strutturati corrispondano a contenuto visibile.
+  //
+  // Recensioni reali dalla scheda Google. Qui chiave + autore (nome proprio) +
+  // voto REALE; i testi stanno in messages/*.json → Reviews.items, per `id`.
+  //
+  // `rating: 5` è il voto REALE lasciato da ognuno dei tre autori (tutti 5/5):
+  // ReviewGrid mostra le stelle piene (ottone del tema) quando il voto c'è.
   reviews: {
-    rating: 4.5,
-    count: 349,
-    // TODO: URL della scheda Google Business Profile (non ancora fornito).
-    // Il marcatore 'TODO' è intercettato dalla guard → il build di produzione
-    // fallisce finché non arriva il link reale.
-    googleUrl: 'TODO — URL scheda Google Business Profile',
-    // TODO: Recensioni provvisorie — da sostituire con la selezione finale
-    // concordata con Damiano.
-    // NB: questo è un commento, quindi la guard NON lo intercetta (legge i
-    // VALORI del config, non il sorgente). A bloccare il deploy oggi sono
-    // `isDraft: true` e il TODO in `googleUrl` qui sopra, che è un valore.
-    //
-    // Recensioni reali dalla scheda Google. Qui chiave + autore (nome proprio) +
-    // voto REALE; i testi stanno in messages/*.json → Reviews.items, per `id`.
-    //
-    // `rating: 5` è il voto REALE lasciato da ognuno dei tre autori (tutti 5/5):
-    // ReviewGrid mostra le stelle piene (ottone del tema) quando il voto c'è. È
-    // un dato distinto dalla media della scheda (rating/count qui sopra, 4,5),
-    // che resta come testo nell'header: i due possono coesistere.
+    // Link diretto alle recensioni della scheda Google (per place_id), non alla
+    // scheda intera: la CTA promette "leggi le recensioni" e ci porta davvero.
+    googleUrl: 'https://search.google.com/local/reviews?placeid=ChIJrVoSQ90eERMRx-ADf1aDC9o',
     items: [
       {id: 'christine-moretti', author: 'Christine Moretti', rating: 5},
       {id: 'rom', author: 'Rom', rating: 5},

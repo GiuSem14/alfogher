@@ -14,6 +14,14 @@
     "notFound": {
       "title": "Page not found",
       "description": "The page you are looking for does not exist or has been moved. Back to the Al Fogher home page."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "What the Al Fogher booking form collects, how it is handled over WhatsApp, how long it is kept and what rights you have."
+    },
+    "cookiePolicy": {
+      "title": "Cookie policy",
+      "description": "The cookies this site uses, one by one: two first-party technical ones and the Google map, loaded only with your consent."
     }
   },
   "Nav": {
@@ -368,6 +376,11 @@
       "notesPlaceholder": "Allergies, high chair, occasion…",
       "submit": "Send on WhatsApp",
       "required": "Please fill in name, date, service and number of guests.",
+      "consentBefore": "I have read the ",
+      "consentLink": "privacy policy",
+      "consentAfter": " and I consent to my data — including any allergy or intolerance information I write in the notes — being processed to handle this request.",
+      "consentRequired": "You need to accept the privacy policy before sending the request.",
+      "dataNote": "What you type is only used to compose the WhatsApp message that you send from your own phone: it never passes through a server of this site.",
       "close": "Close",
       "callPrompt": "Prefer to call?",
       "greeting": "Hello, I'd like to book a table at Al Fogher."
@@ -377,5 +390,241 @@
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has been moved.",
     "backHome": "Back to home"
+  },
+  "Legal": {
+    "privacy": "Privacy policy",
+    "cookiePolicy": "Cookie policy"
+  },
+  "Consent": {
+    "title": "This site uses very few cookies",
+    "body": "Technical cookies keep it working and need no consent. The Google map in the Contact section is loaded only if you agree: until you choose, no external server is contacted.",
+    "policyLink": "Read the cookie policy",
+    "accept": "Accept",
+    "reject": "Decline",
+    "preferences": "Cookie preferences",
+    "map": {
+      "blocked": "To show you the map we have to load it from Google’s servers, which may write cookies on your device. That needs your consent.",
+      "load": "Load the map"
+    },
+    "current": {
+      "title": "Your preferences",
+      "accepted": "You accepted third-party cookies: the Google map is loaded.",
+      "rejected": "You declined third-party cookies: the Google map is not loaded.",
+      "undecided": "You have not chosen yet. Until you do, nothing third-party is loaded.",
+      "manage": "Change preferences"
+    }
+  },
+  "Privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: 22 August 2026",
+    "intro": "This policy explains which personal data we collect through this website, why, how long we keep it and what rights you have. It is provided under Article 13 of Regulation (EU) 2016/679 (GDPR).",
+    "sections": [
+      {
+        "heading": "Who processes your data",
+        "paragraphs": [
+          "The data controller is:"
+        ],
+        "list": [
+          "RISTORANTE «AL FOGHER» DI TRENO ANGELO & C. S.a.s.",
+          "Contrada Bellia — incrocio SS 117 bis / SS 288 per Aidone, 94015 Aidone (EN), Italy",
+          "VAT number 00579830860",
+          "Email: alfogher.treno@gmail.com",
+          "Phone: +39 0935 684123"
+        ]
+      },
+      {
+        "heading": "What data we collect",
+        "paragraphs": [
+          "The site has no account area, requires no registration, and collects nothing automatically beyond what the cookie policy describes.",
+          "The only place where you enter data is the booking request form. Its fields are:"
+        ],
+        "list": [
+          "Name — required",
+          "Date — required",
+          "Sitting, lunch or dinner — required",
+          "Number of guests — required",
+          "Notes — optional, free text"
+        ]
+      },
+      {
+        "heading": "The Notes field and health information",
+        "paragraphs": [
+          "The Notes field is free text and suggests telling us about allergies, a high chair, or the occasion. A food allergy or intolerance is health data, which the GDPR protects specifically (Article 9).",
+          "We process it only because you chose to tell us, and only to serve you safely at the table: the legal basis is your explicit consent (Article 9(2)(a)), the one you give by ticking the box in the form. Writing it is your choice — you can leave it out and tell us in person when you arrive, or over the phone."
+        ]
+      },
+      {
+        "heading": "Why we process it, and on what legal basis",
+        "paragraphs": [
+          "Purpose: to act on your booking or information request, check availability and get back to you.",
+          "Legal basis: steps taken at your request prior to entering into a contract (Article 6(1)(b) GDPR). For any health information in the notes, the basis is your explicit consent, as explained above.",
+          "Providing the data is optional: nobody has to use the form. But without a name, date, sitting and number of guests we cannot book the table."
+        ]
+      },
+      {
+        "heading": "How the processing actually works — worth reading",
+        "paragraphs": [
+          "This is a static website: it has no application server and no database, and the data you type into the form does not reach us through it. There is no site archive for it to land in.",
+          "When you press “Send”, the form assembles what you wrote into a text message and opens WhatsApp on your device with that message ready. You are the one who sends it, from your own WhatsApp account. If you change your mind and do not send it, the data never reaches us: it stays in your browser and disappears when you close the page.",
+          "The message arrives at the restaurant’s WhatsApp number, +39 348 333 7561. Along with the text we also see your phone number and WhatsApp profile name: the form does not ask for them — WhatsApp shows them to us because the message comes from you.",
+          "If you prefer, you can simply call us: in that case no data passes through this site at all."
+        ]
+      },
+      {
+        "heading": "Who we share it with",
+        "list": [
+          "The restaurant — the owners and the people who handle bookings.",
+          "Meta Platforms Ireland Ltd., as the provider of WhatsApp: the message travels through its infrastructure and is processed under its own policy."
+        ],
+        "paragraphs": [
+          "Nobody else. We do not sell, rent or share your data with third parties for commercial purposes."
+        ],
+        "links": [
+          {
+            "label": "WhatsApp privacy policy",
+            "href": "https://www.whatsapp.com/legal/privacy-policy-eea"
+          }
+        ]
+      },
+      {
+        "heading": "How long we keep it",
+        "paragraphs": [
+          "Messages stay in the restaurant’s WhatsApp chat for one month from receipt, then they are deleted. We keep no other copies: as said above, the site stores nothing."
+        ]
+      },
+      {
+        "heading": "Transfers outside the European Union",
+        "paragraphs": [
+          "The restaurant does not transfer data outside the European Union. For data processed by WhatsApp, the conditions and safeguards described in Meta’s policy apply — we encourage you to read it."
+        ]
+      },
+      {
+        "heading": "Automated decision-making and profiling",
+        "paragraphs": [
+          "We do none. No decision concerning you is made by an automated system, and we do not profile you in any way."
+        ]
+      },
+      {
+        "heading": "Your rights",
+        "paragraphs": [
+          "You may exercise the rights under Articles 15-22 GDPR at any time:",
+          "To exercise them, write to alfogher.treno@gmail.com or call +39 0935 684123. We reply within one month.",
+          "If you believe the processing of your data breaches the GDPR, you may lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali)."
+        ],
+        "list": [
+          "Access — find out what data of yours we hold, and get a copy.",
+          "Rectification — have it corrected if it is wrong or incomplete.",
+          "Erasure — ask for it to be deleted.",
+          "Restriction — ask that it only be stored, not used.",
+          "Objection — object to the processing.",
+          "Portability — receive it in a machine-readable format.",
+          "Withdrawal of consent — where processing is based on consent, you can withdraw it at any time, without affecting what was done beforehand."
+        ],
+        "links": [
+          {
+            "label": "Garante per la protezione dei dati personali",
+            "href": "https://www.garanteprivacy.it"
+          }
+        ]
+      },
+      {
+        "heading": "Cookies",
+        "paragraphs": [
+          "The site uses very few cookies, and none of them profile you. The details — names, purposes and durations — are in the cookie policy, linked at the bottom of every page."
+        ]
+      },
+      {
+        "heading": "Changes to this policy",
+        "paragraphs": [
+          "If the way we process data changes, we will update this page along with the last-updated date shown at the top."
+        ]
+      }
+    ]
+  },
+  "CookiePolicy": {
+    "title": "Cookie policy",
+    "updated": "Last updated: 22 August 2026",
+    "intro": "This page lists the cookies the site actually uses, one by one, with their purpose and their real duration.",
+    "sections": [
+      {
+        "heading": "What cookies are",
+        "paragraphs": [
+          "Cookies are small text files a website stores in your browser to remember something between one page and the next — the language you chose, for instance. Some are set by the site you are visiting (first-party), others by external services embedded in its pages (third-party)."
+        ]
+      },
+      {
+        "heading": "Technical cookies — no consent required",
+        "paragraphs": [
+          "These keep the site working or remember a preference of yours. They do not profile you and, under Article 122 of the Italian Privacy Code, they need no consent. Both are first-party:"
+        ],
+        "list": [
+          "NEXT_LOCALE — stores the language you are reading the site in, so the next pages stay in it. It is a session cookie: it has no expiry set, and your browser deletes it when you close it.",
+          "al-fogher-consenso-cookie — stores the choice you make on the banner (accepted or declined), so we do not ask again on every page. Duration: 6 months."
+        ]
+      },
+      {
+        "heading": "Third-party cookies: the Google map — consent required",
+        "paragraphs": [
+          "The Contact section contains a map provided by Google Maps. Embedding it means loading resources from Google’s servers, which can then write its own cookies in your browser and collect data about your visit. That is why we ask you first.",
+          "Until you agree, the map is not loaded: in its place you get a panel with a button. And it is not the map hidden with a CSS trick — the element that would load it is simply not in the page, so no request goes to Google and no cookie is written.",
+          "If you accept, the map appears and Google may set its cookies. Which ones, and for how long, is decided by Google and not by us: it describes them on its own pages, linked below.",
+          "The “Get directions” link, on the other hand, is an ordinary link: it loads nothing until you click it."
+        ],
+        "links": [
+          {
+            "label": "Google privacy policy",
+            "href": "https://policies.google.com/privacy"
+          },
+          {
+            "label": "How Google uses cookies",
+            "href": "https://policies.google.com/technologies/cookies"
+          }
+        ]
+      },
+      {
+        "heading": "What this site does NOT do",
+        "paragraphs": [
+          "Worth saying plainly, because it is unusual:"
+        ],
+        "list": [
+          "No statistics or analytics tool, from any provider.",
+          "No profiling or advertising cookies.",
+          "No social buttons loading external resources: the links to our profiles are ordinary links.",
+          "No typefaces loaded from external servers: the fonts are hosted on this site.",
+          "No newsletter, no payment system, no form that sends data to a server."
+        ]
+      },
+      {
+        "heading": "How to change your mind",
+        "paragraphs": [
+          "You can change your choice whenever you like, using the panel below or “Cookie preferences” at the bottom of every page.",
+          "If you decline after having accepted, the map stops being loaded straight away. Cookies Google has already written stay in your browser until you delete them yourself: how to do that is explained below."
+        ]
+      },
+      {
+        "heading": "Managing cookies from your browser",
+        "paragraphs": [
+          "Every browser lets you view, block and delete cookies from its settings, usually under “Cookies” or “Privacy and security”. Careful: blocking all cookies can stop parts of the site from working properly, including the part that remembers your choice."
+        ],
+        "links": [
+          {
+            "label": "Google Chrome",
+            "href": "https://support.google.com/chrome/answer/95647"
+          },
+          {
+            "label": "Mozilla Firefox",
+            "href": "https://support.mozilla.org/kb/enhanced-tracking-protection-firefox-desktop"
+          },
+          {
+            "label": "Safari",
+            "href": "https://support.apple.com/guide/safari/sfri11471/mac"
+          },
+          {
+            "label": "Microsoft Edge",
+            "href": "https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09"
+          }
+        ]
+      }
+    ]
   }
 }

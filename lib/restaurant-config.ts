@@ -89,7 +89,14 @@ export const restaurantConfig: RestaurantConfig = {
     postalCode: '94015',
     locality: 'Aidone',
     region: 'EN',
-    country: 'IT'
+    country: 'IT',
+    // Come l'indirizzo va LETTO da una persona. `street` qui sopra ricopia la
+    // scheda Google alla lettera — compresa la coda "incrocio SS 288 per", che
+    // resta giusta per Google e incomprensibile per chi deve arrivarci. Questa
+    // riga è la stessa informazione, scritta per essere capita: va nel footer e
+    // in Contatti. Il JSON-LD e i dati fiscali continuano a leggere le proprie
+    // fonti e non cambiano.
+    displayLines: ['Contrada Bellia — incrocio SS 117 bis / SS 288 per Aidone, 94015 Aidone (EN)']
   },
   // Coordinate reali (confermate dal cliente): alimentano `geo` nel JSON-LD e il
   // link "come arrivare" qui sotto. Col GBP sospeso è il campo che più aiuta

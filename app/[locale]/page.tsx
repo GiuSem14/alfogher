@@ -24,6 +24,7 @@ import {
 } from '@repo/ui/client';
 import {Link} from '@/i18n/navigation';
 import {routing} from '@/i18n/routing';
+import {ConsentGatedMap} from '@/components/consent/ConsentGatedMap';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
@@ -123,7 +124,12 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
 
   // Dati Contatti derivati dal config (dati reali; i campi mancanti restano off).
   const {address} = restaurantConfig;
-  const contactAddressLines = [address.street, `${address.locality} (${address.region})`];
+  // Indirizzo a schermo: la forma leggibile del config, se c'è. `street` resta
+  // quella postale del GBP e continua ad alimentare solo il JSON-LD.
+  const contactAddressLines = address.displayLines ?? [
+    address.street,
+    `${address.locality} (${address.region})`
+  ];
   const contactHoursRows = formatWeekHours(restaurantConfig.hours, locale).map((row) => ({
     label: row.label,
     value: row.ranges.length > 0 ? row.ranges.join(', ') : undefined
@@ -139,6 +145,12 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
     : undefined;
   // Mappa: passata solo se l'embed è un URL reale (https). Il placeholder 'TODO'
   // → mappa non renderizzata (e la guard lo intercetta).
+  //
+  // NON va allo slot `mapEmbedUrl` di ContactSection, che monterebbe l'iframe
+  // subito: l'embed di Google carica risorse e scrive cookie di terze parti
+  // appena entra nel DOM, e senza consenso preventivo è una violazione. Passa
+  // invece per `ConsentGatedMap`, che rende un segnaposto finché l'utente non
+  // acconsente — vedi components/consent/.
   const {embedUrl} = restaurantConfig.map;
   const contactMapEmbedUrl = embedUrl?.startsWith('https://') ? embedUrl : undefined;
 
@@ -226,6 +238,9 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
           <ReservationFormModal
             location={reservationConfig.location}
             labels={t.raw('form') as ReservationFormLabels}
+            /* Informativa privacy, locale-aware: il form raccoglie dati
+               personali e il consenso dev'essere informato. */
+            privacyHref={`/${locale}/privacy`}
             triggerVariant="inverse"
             triggerSize="lg"
             /* Unica istanza in pagina: intercetta anche header e hero
@@ -310,8 +325,11 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         phoneLocation={reservationConfig.location}
         callLabel={tContatti('call', {phone: reservationConfig.location.phone.display})}
         email={contactEmail}
-        mapEmbedUrl={contactMapEmbedUrl}
-        mapTitle={tContatti('mapTitle')}
+        map={
+          contactMapEmbedUrl ? (
+            <ConsentGatedMap embedUrl={contactMapEmbedUrl} title={tContatti('mapTitle')} />
+          ) : undefined
+        }
       />
     </main>
   );

@@ -137,6 +137,7 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
     <ReservationFormModal
       location={reservationConfig.location}
       labels={{...(tReservation.raw('form') as ReservationFormLabels), trigger: t('reserveCta')}}
+      privacyHref={`/${locale}/privacy`}
       triggerVariant="solid"
       triggerSize="lg"
     />

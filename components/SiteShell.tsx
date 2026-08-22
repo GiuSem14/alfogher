@@ -5,6 +5,9 @@ import {NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {formatLockupLine, getNavSections, SiteFooter} from '@repo/ui';
 import {ThemeProvider} from '@/components/ThemeProvider';
+import {ConsentProvider} from '@/components/consent/ConsentProvider';
+import {CookieBanner} from '@/components/consent/CookieBanner';
+import {CookiePreferencesButton} from '@/components/consent/CookiePreferencesButton';
 import {Header} from '@/components/header/Header';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
@@ -66,6 +69,7 @@ export async function SiteShell({locale, children, afterContent}: SiteShellProps
   // vengono resi; email compare solo se valorizzata.
   const tFooter = await getTranslations({locale, namespace: 'Footer'});
   const tNav = await getTranslations({locale, namespace: 'Nav'});
+  const tLegal = await getTranslations({locale, namespace: 'Legal'});
   const {identity, address, social, email, legal} = restaurantConfig;
   // Anagrafica legale in una riga discreta (ragione sociale · P.IVA · sede
   // legale). Dati non localizzati; "P.IVA" è la dicitura ufficiale italiana.
@@ -83,6 +87,13 @@ export async function SiteShell({locale, children, afterContent}: SiteShellProps
   const footerSocial = social.instagram
     ? [{href: social.instagram, label: 'Instagram', external: true}]
     : [];
+  // Barra legale del footer: due link + il bottone che riapre le preferenze
+  // cookie. Href assoluti e locale-aware come il resto del footer (usa <a>
+  // puri, non il Link i18n).
+  const footerLegal = [
+    {href: `/${locale}/privacy`, label: tLegal('privacy')},
+    {href: `/${locale}/cookie-policy`, label: tLegal('cookiePolicy')}
+  ];
 
   return (
     <html
@@ -92,39 +103,52 @@ export async function SiteShell({locale, children, afterContent}: SiteShellProps
     >
       <body className="bg-background text-foreground font-body antialiased">
         <NextIntlClientProvider locale={locale}>
-          <ThemeProvider>
-            <Header />
-            {children}
-            <SiteFooter
-              brandName={
-                /* Logo CHIARO: il footer è su surface-dark. PNG 490×400 servito
-                   ottimizzato da next/image; alt = nome brand (qui non è un link). */
-                <Image
-                  src="/images/logo/al-fogher-logo-light.png"
-                  alt={identity.name}
-                  width={490}
-                  height={400}
-                  sizes="88px"
-                  className="block h-16 w-auto"
-                />
-              }
-              brandLine={formatLockupLine(identity)}
-              tagline={tFooter('tagline')}
-              contactTitle={tFooter('contactTitle')}
-              addressLines={[address.street, `${address.locality} (${address.region})`]}
-              phone={{
-                href: `tel:${reservationConfig.location.phone.e164}`,
-                label: reservationConfig.location.phone.display
-              }}
-              email={email ? {href: `mailto:${email}`, label: email} : undefined}
-              navTitle={tFooter('navTitle')}
-              nav={footerNav}
-              socialTitle={tFooter('socialTitle')}
-              social={footerSocial}
-              legalInfo={legalInfo}
-              copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
-            />
-          </ThemeProvider>
+          <ConsentProvider>
+            <ThemeProvider>
+              {/* Il banner è il PRIMO elemento del body di proposito: è `fixed`,
+                  quindi la posizione a schermo non dipende dall'ordine nel DOM,
+                  ma l'ordine di TABULAZIONE sì. Chi naviga da tastiera ci arriva
+                  al primo Tab, invece di doversi fare tutta la pagina. */}
+              <CookieBanner />
+              <Header />
+              {children}
+              <SiteFooter
+                brandName={
+                  /* Logo CHIARO: il footer è su surface-dark. PNG 490×400 servito
+                     ottimizzato da next/image; alt = nome brand (qui non è un link). */
+                  <Image
+                    src="/images/logo/al-fogher-logo-light.png"
+                    alt={identity.name}
+                    width={490}
+                    height={400}
+                    sizes="88px"
+                    className="block h-16 w-auto"
+                  />
+                }
+                brandLine={formatLockupLine(identity)}
+                tagline={tFooter('tagline')}
+                contactTitle={tFooter('contactTitle')}
+                /* Forma leggibile se il config la dichiara; altrimenti la
+                   composizione di sempre. Vedi address.displayLines. */
+                addressLines={
+                  address.displayLines ?? [address.street, `${address.locality} (${address.region})`]
+                }
+                phone={{
+                  href: `tel:${reservationConfig.location.phone.e164}`,
+                  label: reservationConfig.location.phone.display
+                }}
+                email={email ? {href: `mailto:${email}`, label: email} : undefined}
+                navTitle={tFooter('navTitle')}
+                nav={footerNav}
+                socialTitle={tFooter('socialTitle')}
+                social={footerSocial}
+                legal={footerLegal}
+                legalExtra={<CookiePreferencesButton />}
+                legalInfo={legalInfo}
+                copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
+              />
+            </ThemeProvider>
+          </ConsentProvider>
         </NextIntlClientProvider>
         {afterContent}
       </body>

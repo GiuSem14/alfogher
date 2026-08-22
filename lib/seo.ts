@@ -14,10 +14,17 @@ import {absoluteUrl, SITE_URL} from './site-url';
  * home. Qui il blocco è costruito una volta sola, per route e per lingua.
  */
 
-/** Route del sito, senza prefisso di lingua. `''` = home. */
+/** Route INDICIZZABILI del sito, senza prefisso di lingua. `''` = home. */
 export type RoutePath = '' | '/menu';
 
-/** Elenco delle route reali: la sitemap ci itera sopra. */
+/**
+ * Route legali. Tenute fuori da `RoutePath` di proposito: sono `noindex`,
+ * quindi non entrano nella sitemap e non hanno hreflang (Google ignora gli
+ * hreflang delle pagine che non indicizza). Vivono comunque in IT e in EN.
+ */
+export type LegalPath = '/privacy' | '/cookie-policy';
+
+/** Elenco delle route indicizzabili: la sitemap ci itera sopra. */
 export const ROUTES: readonly RoutePath[] = ['', '/menu'];
 
 /** Percorso di una route in una lingua — es. ('it', '/menu') → '/it/menu'. */
@@ -75,6 +82,39 @@ const ROBOTS: Metadata['robots'] = isProductionDeploy
       }
     }
   : {index: false, follow: false, nocache: true};
+
+/**
+ * `Metadata` di una pagina legale (privacy policy, cookie policy).
+ *
+ * Differenza sostanziale rispetto alle pagine normali: **`noindex` sempre,
+ * anche in produzione**. Un'informativa non deve competere nei risultati di
+ * ricerca col ristorante — e non c'è nessun motivo per cui qualcuno debba
+ * trovarla da Google invece che dal footer del sito. `follow: true` perché i
+ * link che contiene (footer, home) restano validi.
+ *
+ * Niente `alternates.languages`: gli hreflang servono a far scegliere a Google
+ * la versione linguistica giusta di una pagina che indicizza, e queste non le
+ * indicizza. Il canonical resta, per non moltiplicare l'URL sui parametri.
+ */
+export async function buildLegalMetadata({
+  locale,
+  path,
+  key
+}: {
+  locale: string;
+  path: LegalPath;
+  key: 'privacy' | 'cookiePolicy';
+}): Promise<Metadata> {
+  const t = await getTranslations({locale, namespace: 'Metadata'});
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: t(`${key}.title`),
+    description: t(`${key}.description`),
+    alternates: {canonical: `/${locale}${path}`},
+    robots: {index: false, follow: true}
+  };
+}
 
 /**
  * Blocco `Metadata` completo di una route: title, description, canonical,

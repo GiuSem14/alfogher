@@ -3,6 +3,7 @@ import {notFound} from 'next/navigation';
 import {hasLocale, useTranslations} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
 import {
+  buildDirectionsUrl,
   ContactSection,
   formatLockupLine,
   formatWeekHours,
@@ -31,10 +32,10 @@ import {reservationConfig} from '@/lib/reservation-config';
 
 // Link "come arrivare" generico (ricerca ?q= su Google Maps) = ancora placeholder:
 // la stessa euristica della guard. Finché è generico non mostriamo il bottone.
-// Oggi il config ha il link reale (destinazione per coordinate + place_id),
-// quindi il bottone si vede: il controllo resta come rete, non come attesa.
-function isRealDirectionsUrl(url: string): boolean {
-  return !/google\.[a-z.]+\/\?q=/i.test(url);
+// Oggi il link è DERIVATO dalle coordinate del config (buildDirectionsUrl),
+// quindi è sempre puntuale: il controllo resta come rete, non come attesa.
+function isRealDirectionsUrl(url: string | undefined): url is string {
+  return url != null && url !== '' && !/google\.[a-z.]+\/\?q=/i.test(url);
 }
 
 // Unisce le foto del config (src, per id) con gli alt i18n (mappa "images" del
@@ -135,8 +136,11 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
     value: row.ranges.length > 0 ? row.ranges.join(', ') : undefined
   }));
   // "Come arrivare" ed email: entrambi reali, entrambi mostrati.
-  const contactDirections = isRealDirectionsUrl(restaurantConfig.map.directionsUrl)
-    ? {href: restaurantConfig.map.directionsUrl, label: tContatti('directions')}
+  // Derivato da `geo` + `placeId`: una sola fonte per la posizione, così il
+  // link e il JSON-LD non possono più raccontare due posti diversi.
+  const directionsUrl = buildDirectionsUrl(restaurantConfig);
+  const contactDirections = isRealDirectionsUrl(directionsUrl)
+    ? {href: directionsUrl, label: tContatti('directions')}
     : undefined;
   // Label = l'indirizzo email stesso (mostrato in chiaro), non "Scrivici": così
   // il cliente vede a chi scrive. Resta un link mailto:.

@@ -98,15 +98,20 @@ export const restaurantConfig: RestaurantConfig = {
     // fonti e non cambiano.
     displayLines: ['Contrada Bellia — incrocio SS 117 bis / SS 288 per Aidone, 94015 Aidone (EN)']
   },
-  // Coordinate reali (confermate dal cliente): alimentano `geo` nel JSON-LD e il
-  // link "come arrivare" qui sotto. Col GBP sospeso è il campo che più aiuta
-  // Google a posizionare il ristorante sulla mappa.
-  geo: {latitude: 37.684492, longitude: 14.434945},
+  // Coordinate reali del casello. FONTE UNICA della posizione: da qui derivano
+  // sia `geo` nel JSON-LD sia il link "come arrivare" (buildDirectionsUrl).
+  //
+  // ⚠️ I valori precedenti — 37.684492, 14.434945 — erano sbagliati di
+  // ~31 km, e sono rimasti online: mandavano i clienti in aperta campagna e
+  // dichiaravano a Google una posizione che contraddiceva il Business Profile.
+  // Questi sono a ~3,1 km da Piazza Armerina e coincidono col centro
+  // dell'embed qui sotto. Se un giorno vanno cambiati, si cambiano QUI e basta.
+  geo: {latitude: 37.411117, longitude: 14.383366},
   map: {
-    // "Come arrivare" REALE: destinazione per coordinate + place_id, così Maps
-    // apre la scheda giusta e non una ricerca testuale.
-    directionsUrl:
-      'https://www.google.com/maps/dir/?api=1&destination=37.684492,14.434945&destination_place_id=ChIJrVoSQ90eERMRx-ADf1aDC9o',
+    // Niente `directionsUrl` scritto a mano: il link si deriva da `geo` +
+    // `placeId`. Era proprio la sua query string a contenere una seconda copia
+    // delle coordinate, corretta separatamente e quindi divergibile.
+    placeId: 'ChIJrVoSQ90eERMRx-ADf1aDC9o',
     // Embed reale della mappa (Niccolò) — pin corretto su "Al Fogher".
     embedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29078.150699892765!2d14.38622466406779!3d37.40428993149228!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13111edd43125aad%3A0xda0b83567f03e0c7!2sAl%20Fogher!5e0!3m2!1sit!2sit!4v1784063622969!5m2!1sit!2sit'

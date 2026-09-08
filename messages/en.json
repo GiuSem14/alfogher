@@ -324,6 +324,7 @@
     "eyebrow": "What they say about us",
     "title": "In our guests' words",
     "cta": "Read all reviews on Google",
+    "writeCta": "Leave a review",
     "cardRatingLabel": "Rating {rating} out of 5",
     "items": {
       "christine-moretti": {
@@ -367,15 +368,16 @@
       "disclaimer": "We'll get back to you on WhatsApp to confirm availability.",
       "name": "Name",
       "date": "Date",
-      "shift": "Service",
-      "shiftLunch": "Lunch",
-      "shiftDinner": "Dinner",
+      "time": "Time",
+      "timePlaceholder": "Choose a time",
+      "timeNeedsDate": "Pick the date first: opening times change from day to day.",
+      "closedDay": "We are closed that day. We open Tuesday to Saturday for lunch and dinner, and Sunday for lunch only.",
       "guests": "Guests",
       "notes": "Notes",
       "optional": "(optional)",
       "notesPlaceholder": "Allergies, high chair, occasion…",
       "submit": "Send on WhatsApp",
-      "required": "Please fill in name, date, service and number of guests.",
+      "required": "Please fill in name, date, time and number of guests.",
       "consentBefore": "I have read the ",
       "consentLink": "privacy policy",
       "consentAfter": " and I consent to my data — including any allergy or intolerance information I write in the notes — being processed to handle this request.",
@@ -441,7 +443,7 @@
         "list": [
           "Name — required",
           "Date — required",
-          "Sitting, lunch or dinner — required",
+          "Time — required",
           "Number of guests — required",
           "Notes — optional, free text"
         ]
@@ -458,7 +460,7 @@
         "paragraphs": [
           "Purpose: to act on your booking or information request, check availability and get back to you.",
           "Legal basis: steps taken at your request prior to entering into a contract (Article 6(1)(b) GDPR). For any health information in the notes, the basis is your explicit consent, as explained above.",
-          "Providing the data is optional: nobody has to use the form. But without a name, date, sitting and number of guests we cannot book the table."
+          "Providing the data is optional: nobody has to use the form. But without a name, date, time and number of guests we cannot book the table."
         ]
       },
       {

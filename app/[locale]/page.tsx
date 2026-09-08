@@ -27,6 +27,7 @@ import {Link} from '@/i18n/navigation';
 import {routing} from '@/i18n/routing';
 import {ConsentGatedMap} from '@/components/consent/ConsentGatedMap';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
+import {buildSlotsByWeekday} from '@/lib/booking-slots';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 
@@ -245,6 +246,10 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
             /* Informativa privacy, locale-aware: il form raccoglie dati
                personali e il consenso dev'essere informato. */
             privacyHref={`/${locale}/privacy`}
+            /* Orari prenotabili DERIVATI da config.hours: nessuna lista
+               scritta a mano che possa divergere dal JSON-LD e dai Contatti.
+               Vedi lib/booking-slots.ts. */
+            slotsByWeekday={buildSlotsByWeekday(restaurantConfig.hours)}
             triggerVariant="inverse"
             triggerSize="lg"
             /* Unica istanza in pagina: intercetta anche header e hero

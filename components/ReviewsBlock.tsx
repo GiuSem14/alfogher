@@ -33,10 +33,20 @@ export function ReviewsBlock({id = 'recensioni'}: {id?: string}) {
   // argomento ICU (t() lo tratterebbe come parametro mancante).
   const cardRatingLabel = t.raw('cardRatingLabel') as string;
 
-  // CTA "Leggi tutte le recensioni su Google": resa solo con un URL reale.
-  // Il gate vale SOLO per il bottone: le card non dipendono da questo link.
+  /*
+   * DUE CTA, verso due risorse diverse, ognuna con il proprio gate su un URL
+   * reale. I gate valgono SOLO per i bottoni: le card non dipendono da nessuno
+   * dei due link.
+   *
+   * PRIMARIA la lettura, secondaria la scrittura. Chi naviga il sito quasi
+   * sempre non ha ancora mangiato qui — sta decidendo, e gli serve leggere.
+   * Chi vuole recensire arriva da un altro canale e sa già cosa cerca.
+   */
   const cta = reviewsConfig.googleUrl.startsWith('https://')
     ? {href: reviewsConfig.googleUrl, label: t('cta')}
+    : undefined;
+  const writeCta = reviewsConfig.writeUrl?.startsWith('https://')
+    ? {href: reviewsConfig.writeUrl, label: t('writeCta')}
     : undefined;
 
   // NB: nessun `aggregateLabel`. Voto medio e conteggio (erano 4,5 su 349) sono
@@ -51,6 +61,7 @@ export function ReviewsBlock({id = 'recensioni'}: {id?: string}) {
       reviews={reviews}
       cardRatingLabel={cardRatingLabel}
       cta={cta}
+      writeCta={writeCta}
     />
   );
 }

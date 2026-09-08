@@ -324,6 +324,7 @@
     "eyebrow": "Dicono di noi",
     "title": "Le parole dei nostri ospiti",
     "cta": "Leggi tutte le recensioni su Google",
+    "writeCta": "Lascia una recensione",
     "cardRatingLabel": "Valutazione {rating} su 5",
     "items": {
       "christine-moretti": {
@@ -367,15 +368,16 @@
       "disclaimer": "Ti ricontatteremo su WhatsApp per confermare la disponibilità.",
       "name": "Nome",
       "date": "Data",
-      "shift": "Turno",
-      "shiftLunch": "Pranzo",
-      "shiftDinner": "Cena",
+      "time": "Ora",
+      "timePlaceholder": "Scegli un orario",
+      "timeNeedsDate": "Scegli prima la data: gli orari cambiano da un giorno all’altro.",
+      "closedDay": "Quel giorno siamo chiusi. Siamo aperti da martedì a sabato a pranzo e a cena, la domenica solo a pranzo.",
       "guests": "Persone",
       "notes": "Note",
       "optional": "(facoltativo)",
       "notesPlaceholder": "Allergie, seggiolone, occasione…",
       "submit": "Invia su WhatsApp",
-      "required": "Compila nome, data, turno e numero di persone.",
+      "required": "Compila nome, data, ora e numero di persone.",
       "consentBefore": "Ho letto l’",
       "consentLink": "informativa privacy",
       "consentAfter": " e acconsento al trattamento dei miei dati — comprese le eventuali informazioni su allergie o intolleranze che scrivo nelle note — per gestire questa richiesta.",
@@ -441,7 +443,7 @@
         "list": [
           "Nome — obbligatorio",
           "Data — obbligatorio",
-          "Turno, pranzo o cena — obbligatorio",
+          "Ora — obbligatorio",
           "Numero di persone — obbligatorio",
           "Note — facoltativo, testo libero"
         ]
@@ -458,7 +460,7 @@
         "paragraphs": [
           "Finalità: dare seguito alla tua richiesta di prenotazione o di informazioni, verificare la disponibilità e ricontattarti.",
           "Base giuridica: l’esecuzione di misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b del GDPR). Per le eventuali informazioni sulla salute nelle note vale invece il tuo consenso esplicito, come spiegato sopra.",
-          "Il conferimento è facoltativo: nessuno ti obbliga a usare il modulo. Ma senza nome, data, turno e numero di persone non possiamo prenotare il tavolo."
+          "Il conferimento è facoltativo: nessuno ti obbliga a usare il modulo. Ma senza nome, data, ora e numero di persone non possiamo prenotare il tavolo."
         ]
       },
       {

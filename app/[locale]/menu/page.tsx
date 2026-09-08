@@ -8,6 +8,7 @@ import {ReservationFormModal, type ReservationFormLabels} from '@repo/ui/client'
 import {routing} from '@/i18n/routing';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {TastingMenus, type TastingMenuVM} from '@/components/TastingMenus';
+import {buildSlotsByWeekday} from '@/lib/booking-slots';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {buildRouteMetadata} from '@/lib/seo';
@@ -138,6 +139,8 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
       location={reservationConfig.location}
       labels={{...(tReservation.raw('form') as ReservationFormLabels), trigger: t('reserveCta')}}
       privacyHref={`/${locale}/privacy`}
+      // Stessa fonte del form in home: gli orari vengono da config.hours.
+      slotsByWeekday={buildSlotsByWeekday(restaurantConfig.hours)}
       triggerVariant="solid"
       triggerSize="lg"
     />

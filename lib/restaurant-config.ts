@@ -325,6 +325,11 @@ export const restaurantConfig: RestaurantConfig = {
     // Link diretto alle recensioni della scheda Google (per place_id), non alla
     // scheda intera: la CTA promette "leggi le recensioni" e ci porta davvero.
     googleUrl: 'https://search.google.com/local/reviews?placeid=ChIJrVoSQ90eERMRx-ADf1aDC9o',
+    // Form di SCRITTURA di una recensione: risorsa diversa da `googleUrl`, non
+    // una variante. Quello porta a leggere l'elenco, questo apre direttamente
+    // la finestra "scrivi una recensione" sulla scheda. Le due CTA della
+    // sezione puntano una per ciascuno.
+    writeUrl: 'https://g.page/r/CcfgA39WgwvaEBM/review',
     items: [
       {id: 'christine-moretti', author: 'Christine Moretti', rating: 5},
       {id: 'rom', author: 'Rom', rating: 5},

@@ -324,7 +324,7 @@
     "eyebrow": "What they say about us",
     "title": "In our guests' words",
     "cta": "Read all reviews on Google",
-    "writeCta": "Leave a review",
+    "writeCta": "Been here before? Leave us a review on Google",
     "cardRatingLabel": "Rating {rating} out of 5",
     "items": {
       "christine-moretti": {
@@ -373,6 +373,7 @@
       "timeNeedsDate": "Pick the date first: opening times change from day to day.",
       "closedDay": "We are closed that day. We open Tuesday to Saturday for lunch and dinner, and Sunday for lunch only.",
       "guests": "Guests",
+      "phone": "Phone",
       "notes": "Notes",
       "optional": "(optional)",
       "notesPlaceholder": "Allergies, high chair, occasion…",
@@ -445,6 +446,7 @@
           "Date — required",
           "Time — required",
           "Number of guests — required",
+          "Phone — optional",
           "Notes — optional, free text"
         ]
       },
@@ -460,7 +462,7 @@
         "paragraphs": [
           "Purpose: to act on your booking or information request, check availability and get back to you.",
           "Legal basis: steps taken at your request prior to entering into a contract (Article 6(1)(b) GDPR). For any health information in the notes, the basis is your explicit consent, as explained above.",
-          "Providing the data is optional: nobody has to use the form. But without a name, date, time and number of guests we cannot book the table."
+          "Providing the data is optional: nobody has to use the form. But without a name, date, time and number of guests we cannot book the table. The phone number you can leave out: the message reaches us through WhatsApp anyway, so we already see your number — the field is only there if you would rather be called back on another one."
         ]
       },
       {
@@ -468,7 +470,7 @@
         "paragraphs": [
           "This is a static website: it has no application server and no database, and the data you type into the form does not reach us through it. There is no site archive for it to land in.",
           "When you press “Send”, the form assembles what you wrote into a text message and opens WhatsApp on your device with that message ready. You are the one who sends it, from your own WhatsApp account. If you change your mind and do not send it, the data never reaches us: it stays in your browser and disappears when you close the page.",
-          "The message arrives at the restaurant’s WhatsApp number, +39 348 333 7561. Along with the text we also see your phone number and WhatsApp profile name: the form does not ask for them — WhatsApp shows them to us because the message comes from you.",
+          "The message arrives at the restaurant’s WhatsApp number, +39 348 333 7561. Along with the text we also see your phone number and WhatsApp profile name: WhatsApp shows them to us because the message comes from you, even if you did not type them into the form.",
           "If you prefer, you can simply call us: in that case no data passes through this site at all."
         ]
       },

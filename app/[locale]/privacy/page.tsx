@@ -14,6 +14,22 @@ import {buildLegalMetadata} from '@/lib/seo';
  * testo del sito: qui c'è solo il montaggio. È una scelta che conta più del
  * solito su questa pagina — un'informativa va riletta e corretta da chi ha
  * responsabilità legale, e deve poterlo fare senza aprire un file .tsx.
+ *
+ * ⛔ QUANDO CAMBIANO I CAMPI DEL MODULO DI PRENOTAZIONE, QUESTO DOCUMENTO VA
+ * RILETTO PER INTERO.
+ *
+ * I campi non stanno solo nell'elenco puntato di `sections[1].list`: sono
+ * nominati anche in prosa, dentro frasi che parlano d'altro —
+ * `sections[3].paragraphs[2]` dice quali servono davvero, e
+ * `sections[4].paragraphs[2]` distingue ciò che arriva dal modulo da ciò che
+ * arriva da WhatsApp. Un grep sugli elenchi non le trova.
+ *
+ * È successo aggiungendo il Telefono: gli elenchi erano stati corretti subito,
+ * ma una frase continuava a dire che il numero "non lo chiede il modulo" —
+ * vera fino al giorno prima. In un'informativa una frase invecchiata così non
+ * è un refuso: è una dichiarazione sbagliata su un trattamento di dati.
+ *
+ * Vale per ENTRAMBE le lingue: it.json ed en.json vanno riletti tutti e due.
  */
 
 // Pre-genera /it/privacy e /en/privacy come statiche.

@@ -324,7 +324,7 @@
     "eyebrow": "Dicono di noi",
     "title": "Le parole dei nostri ospiti",
     "cta": "Leggi tutte le recensioni su Google",
-    "writeCta": "Lascia una recensione",
+    "writeCta": "Sei già stato da noi? Lascia una recensione su Google",
     "cardRatingLabel": "Valutazione {rating} su 5",
     "items": {
       "christine-moretti": {
@@ -373,6 +373,7 @@
       "timeNeedsDate": "Scegli prima la data: gli orari cambiano da un giorno all’altro.",
       "closedDay": "Quel giorno siamo chiusi. Siamo aperti da martedì a sabato a pranzo e a cena, la domenica solo a pranzo.",
       "guests": "Persone",
+      "phone": "Telefono",
       "notes": "Note",
       "optional": "(facoltativo)",
       "notesPlaceholder": "Allergie, seggiolone, occasione…",
@@ -445,6 +446,7 @@
           "Data — obbligatorio",
           "Ora — obbligatorio",
           "Numero di persone — obbligatorio",
+          "Telefono — facoltativo",
           "Note — facoltativo, testo libero"
         ]
       },
@@ -460,7 +462,7 @@
         "paragraphs": [
           "Finalità: dare seguito alla tua richiesta di prenotazione o di informazioni, verificare la disponibilità e ricontattarti.",
           "Base giuridica: l’esecuzione di misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b del GDPR). Per le eventuali informazioni sulla salute nelle note vale invece il tuo consenso esplicito, come spiegato sopra.",
-          "Il conferimento è facoltativo: nessuno ti obbliga a usare il modulo. Ma senza nome, data, ora e numero di persone non possiamo prenotare il tavolo."
+          "Il conferimento è facoltativo: nessuno ti obbliga a usare il modulo. Ma senza nome, data, ora e numero di persone non possiamo prenotare il tavolo. Il telefono invece puoi non scriverlo: il messaggio ci arriva comunque da WhatsApp, quindi il tuo numero lo vediamo lo stesso — il campo serve solo se preferisci essere richiamato su un altro recapito."
         ]
       },
       {
@@ -468,7 +470,7 @@
         "paragraphs": [
           "Questo sito è statico: non ha un server applicativo né un database, e i dati che scrivi nel modulo non ci arrivano attraverso di esso. Non esiste nessun archivio del sito in cui finiscano.",
           "Quando premi «Invia», il modulo mette insieme i dati che hai scritto in un messaggio di testo e apre WhatsApp sul tuo dispositivo con quel messaggio già pronto. A inviarlo sei tu, dal tuo account WhatsApp. Se cambi idea e non lo invii, quei dati non ci raggiungono: restano nel tuo browser e spariscono quando chiudi la pagina.",
-          "Il messaggio arriva al numero WhatsApp del ristorante, +39 348 333 7561. Insieme al testo riceviamo anche il tuo numero di telefono e il nome del tuo profilo WhatsApp: non li chiede il modulo, ce li mostra WhatsApp perché il messaggio arriva da te.",
+          "Il messaggio arriva al numero WhatsApp del ristorante, +39 348 333 7561. Insieme al testo riceviamo anche il tuo numero di telefono e il nome del tuo profilo WhatsApp: ce li mostra WhatsApp perché il messaggio arriva da te, anche se nel modulo non li hai scritti.",
           "Se preferisci puoi semplicemente chiamarci: in quel caso da questo sito non passa nessun dato."
         ]
       },

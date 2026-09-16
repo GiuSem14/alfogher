@@ -381,9 +381,9 @@
       "required": "Compila nome, data, ora e numero di persone.",
       "consentBefore": "Ho letto l’",
       "consentLink": "informativa privacy",
-      "consentAfter": " e acconsento al trattamento dei miei dati — comprese le eventuali informazioni su allergie o intolleranze che scrivo nelle note — per gestire questa richiesta.",
+      "consentAfter": " e do il mio consenso esplicito al trattamento dei dati per gestire questa richiesta, comprese le eventuali informazioni su allergie o intolleranze che scrivo nelle note — che sono dati sulla salute (art. 9 GDPR).",
       "consentRequired": "Per inviare la richiesta devi prima accettare l’informativa privacy.",
-      "dataNote": "I dati inseriti servono solo a comporre il messaggio WhatsApp che invii tu dal tuo telefono: non passano da nessun server di questo sito.",
+      "dataNote": "Quello che scrivi non passa da nessun server di questo sito: serve a comporre il messaggio WhatsApp, che invii tu dal tuo telefono. Viaggia però dentro l’indirizzo che apriamo, quindi Meta può vederlo già quando il collegamento si apre — prima che tu prema invio. Il dettaglio è nell’informativa.",
       "close": "Chiudi",
       "callPrompt": "Preferisci chiamare?",
       "greeting": "Ciao, vorrei prenotare un tavolo da Al Fogher."
@@ -419,7 +419,7 @@
   },
   "Privacy": {
     "title": "Informativa sulla privacy",
-    "updated": "Ultimo aggiornamento: 22 agosto 2026",
+    "updated": "Ultimo aggiornamento: 16 settembre 2026",
     "intro": "Questa informativa spiega quali dati personali raccogliamo attraverso questo sito, perché lo facciamo, per quanto li teniamo e quali diritti hai. È resa ai sensi dell’art. 13 del Regolamento (UE) 2016/679 (GDPR).",
     "sections": [
       {
@@ -438,7 +438,7 @@
       {
         "heading": "Quali dati raccogliamo",
         "paragraphs": [
-          "Il sito non ha un’area riservata, non richiede registrazione e non raccoglie dati in automatico oltre a quanto descritto nella cookie policy.",
+          "Il sito non ha un’area riservata, non richiede registrazione e non raccoglie dati in automatico oltre a quanto descritto nella cookie policy e nella sezione «I dati che il server registra da sé», qui sotto.",
           "L’unico punto in cui inserisci dati è il modulo di richiesta prenotazione. I campi sono:"
         ],
         "list": [
@@ -470,15 +470,25 @@
         "paragraphs": [
           "Questo sito è statico: non ha un server applicativo né un database, e i dati che scrivi nel modulo non ci arrivano attraverso di esso. Non esiste nessun archivio del sito in cui finiscano.",
           "Quando premi «Invia», il modulo mette insieme i dati che hai scritto in un messaggio di testo e apre WhatsApp sul tuo dispositivo con quel messaggio già pronto. A inviarlo sei tu, dal tuo account WhatsApp. Se cambi idea e non lo invii, quei dati non ci raggiungono: restano nel tuo browser e spariscono quando chiudi la pagina.",
+          "C’è però una precisazione che va fatta, perché di solito non si legge e qui conta. I dati viaggiano dentro l’indirizzo internet che il modulo apre (wa.me), scritti nell’indirizzo stesso. A seconda del dispositivo quell’indirizzo viene gestito direttamente dall’applicazione WhatsApp oppure passa prima dai server di Meta: nel secondo caso Meta vede quei dati nel momento in cui il collegamento si apre, cioè prima ancora che tu prema invio.",
           "Il messaggio arriva al numero WhatsApp del ristorante, +39 348 333 7561. Insieme al testo riceviamo anche il tuo numero di telefono e il nome del tuo profilo WhatsApp: ce li mostra WhatsApp perché il messaggio arriva da te, anche se nel modulo non li hai scritti.",
           "Se preferisci puoi semplicemente chiamarci: in quel caso da questo sito non passa nessun dato."
+        ]
+      },
+      {
+        "heading": "I dati che il server registra da sé",
+        "paragraphs": [
+          "Come ogni sito, quando apri una pagina il server che te la consegna annota la richiesta: indirizzo IP, data e ora, pagina richiesta, tipo di browser. Sono dati tecnici, servono a consegnare le pagine e ad accorgersi di guasti o di attacchi, e non li usiamo per capire chi sei.",
+          "Il sito è ospitato da Vercel Inc. (Stati Uniti), che agisce come responsabile del trattamento per nostro conto e conserva quei registri secondo le proprie condizioni. La base giuridica è il nostro legittimo interesse a tenere il sito in piedi e al sicuro (art. 6, par. 1, lett. f).",
+          "Questi dati non li incrociamo con quelli del modulo, e da un indirizzo IP non abbiamo modo di risalire a una prenotazione."
         ]
       },
       {
         "heading": "A chi comunichiamo i dati",
         "list": [
           "Al ristorante — i titolari e le persone che gestiscono le prenotazioni.",
-          "A Meta Platforms Ireland Ltd., in quanto fornitore di WhatsApp: il messaggio passa dalla sua infrastruttura ed è trattato secondo la sua informativa."
+          "A Meta Platforms Ireland Ltd., in quanto fornitore di WhatsApp: il messaggio passa dalla sua infrastruttura ed è trattato secondo la sua informativa.",
+          "A Vercel Inc., che ospita il sito: tratta i dati tecnici di navigazione descritti qui sopra, non quelli del modulo."
         ],
         "paragraphs": [
           "Nessun altro. Non vendiamo, non cediamo e non comunichiamo i tuoi dati a terzi per finalità commerciali."
@@ -487,6 +497,10 @@
           {
             "label": "Informativa privacy di WhatsApp",
             "href": "https://www.whatsapp.com/legal/privacy-policy-eea"
+          },
+          {
+            "label": "Informativa privacy di Vercel",
+            "href": "https://vercel.com/legal/privacy-policy"
           }
         ]
       },
@@ -499,7 +513,8 @@
       {
         "heading": "Trasferimenti fuori dall’Unione Europea",
         "paragraphs": [
-          "Il ristorante non trasferisce dati fuori dall’Unione Europea. Per i dati trattati da WhatsApp valgono le condizioni e le garanzie descritte nell’informativa di Meta, che ti invitiamo a leggere."
+          "Il ristorante non trasferisce i tuoi dati fuori dall’Unione Europea.",
+          "Lo fanno però i due fornitori qui sopra, entrambi con società madre negli Stati Uniti. Meta e Vercel dichiarano di trasferire i dati sulla base delle clausole contrattuali tipo approvate dalla Commissione europea (art. 46, par. 2, lett. c) e, per i trasferimenti verso gli Stati Uniti, del Data Privacy Framework UE-USA. Le garanzie applicate le descrivono nelle proprie informative, che trovi linkate nella sezione «A chi comunichiamo i dati»."
         ]
       },
       {

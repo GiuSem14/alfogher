@@ -381,9 +381,9 @@
       "required": "Please fill in name, date, time and number of guests.",
       "consentBefore": "I have read the ",
       "consentLink": "privacy policy",
-      "consentAfter": " and I consent to my data — including any allergy or intolerance information I write in the notes — being processed to handle this request.",
+      "consentAfter": " and I give my explicit consent to my data being processed to handle this request, including any allergy or intolerance information I write in the notes — which is data concerning health (Article 9 GDPR).",
       "consentRequired": "You need to accept the privacy policy before sending the request.",
-      "dataNote": "What you type is only used to compose the WhatsApp message that you send from your own phone: it never passes through a server of this site.",
+      "dataNote": "What you write does not pass through any server of this site: it is used to compose the WhatsApp message, which you send yourself from your phone. It does travel inside the address we open, though, so Meta may see it as soon as the link opens — before you press send. The detail is in the privacy notice.",
       "close": "Close",
       "callPrompt": "Prefer to call?",
       "greeting": "Hello, I'd like to book a table at Al Fogher."
@@ -419,7 +419,7 @@
   },
   "Privacy": {
     "title": "Privacy policy",
-    "updated": "Last updated: 22 August 2026",
+    "updated": "Last updated: 16 September 2026",
     "intro": "This policy explains which personal data we collect through this website, why, how long we keep it and what rights you have. It is provided under Article 13 of Regulation (EU) 2016/679 (GDPR).",
     "sections": [
       {
@@ -438,7 +438,7 @@
       {
         "heading": "What data we collect",
         "paragraphs": [
-          "The site has no account area, requires no registration, and collects nothing automatically beyond what the cookie policy describes.",
+          "The site has no account area, requires no registration, and collects nothing automatically beyond what the cookie policy describes and what the section “The data the server records by itself” below describes.",
           "The only place where you enter data is the booking request form. Its fields are:"
         ],
         "list": [
@@ -470,15 +470,25 @@
         "paragraphs": [
           "This is a static website: it has no application server and no database, and the data you type into the form does not reach us through it. There is no site archive for it to land in.",
           "When you press “Send”, the form assembles what you wrote into a text message and opens WhatsApp on your device with that message ready. You are the one who sends it, from your own WhatsApp account. If you change your mind and do not send it, the data never reaches us: it stays in your browser and disappears when you close the page.",
+          "There is one point worth spelling out, because it is rarely mentioned and it matters here. The data travels inside the web address the form opens (wa.me), written into the address itself. Depending on your device, that address is either handled directly by the WhatsApp app or goes through Meta’s servers first: in the second case Meta sees that data the moment the link opens — that is, before you press send.",
           "The message arrives at the restaurant’s WhatsApp number, +39 348 333 7561. Along with the text we also see your phone number and WhatsApp profile name: WhatsApp shows them to us because the message comes from you, even if you did not type them into the form.",
           "If you prefer, you can simply call us: in that case no data passes through this site at all."
+        ]
+      },
+      {
+        "heading": "The data the server records by itself",
+        "paragraphs": [
+          "As with any website, when you open a page the server delivering it records the request: IP address, date and time, page requested, browser type. This is technical data; it exists so that pages can be delivered and so that faults or attacks can be noticed, and we do not use it to work out who you are.",
+          "The site is hosted by Vercel Inc. (United States), which acts as a processor on our behalf and keeps those logs under its own terms. The legal basis is our legitimate interests in keeping the site running and secure (Article 6(1)(f)).",
+          "We do not cross-reference this data with the form data, and there is no way for us to get from an IP address to a booking."
         ]
       },
       {
         "heading": "Who we share it with",
         "list": [
           "The restaurant — the owners and the people who handle bookings.",
-          "Meta Platforms Ireland Ltd., as the provider of WhatsApp: the message travels through its infrastructure and is processed under its own policy."
+          "Meta Platforms Ireland Ltd., as the provider of WhatsApp: the message travels through its infrastructure and is processed under its own policy.",
+          "Vercel Inc., which hosts the site: it processes the technical browsing data described above, not the form data."
         ],
         "paragraphs": [
           "Nobody else. We do not sell, rent or share your data with third parties for commercial purposes."
@@ -487,6 +497,10 @@
           {
             "label": "WhatsApp privacy policy",
             "href": "https://www.whatsapp.com/legal/privacy-policy-eea"
+          },
+          {
+            "label": "Vercel privacy policy",
+            "href": "https://vercel.com/legal/privacy-policy"
           }
         ]
       },
@@ -499,7 +513,8 @@
       {
         "heading": "Transfers outside the European Union",
         "paragraphs": [
-          "The restaurant does not transfer data outside the European Union. For data processed by WhatsApp, the conditions and safeguards described in Meta’s policy apply — we encourage you to read it."
+          "The restaurant does not transfer your data outside the European Union.",
+          "The two providers above do, as both have a United States parent company. Meta and Vercel state that they transfer data on the basis of the standard contractual clauses approved by the European Commission (Article 46(2)(c)) and, for transfers to the United States, of the EU-US Data Privacy Framework. The safeguards they apply are described in their own notices, linked in the “Who we share it with” section."
         ]
       },
       {

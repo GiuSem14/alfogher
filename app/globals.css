@@ -10,10 +10,9 @@
 @source '../../../packages/ui/src';
 
 /*
- * Mapping dei design token sui valori esposti dal ThemeProvider.
+ * Mapping dei design token sulle variabili `--af-*` dichiarate qui sotto.
  * `@theme inline` fa sì che le utility (es. bg-background, text-primary,
- * font-display) puntino DIRETTAMENTE alle CSS variables `--af-*`: quando il
- * ThemeProvider le aggiorna, l'intera UI cambia tema senza ricompilazione.
+ * font-display) puntino DIRETTAMENTE a quelle variabili.
  */
 @theme inline {
   --color-background: var(--af-background);
@@ -33,12 +32,20 @@
 }
 
 /*
- * Valori di fallback del tema di default ("focolare").
- * Sono presenti già in fase di SSR/prima pittura per evitare il flash di colori
- * non stilizzati prima che il ThemeProvider venga idratato lato client.
- * Devono restare allineati ai token di `focolare` in lib/theme-tokens.ts.
- * I font usano un fallback nel caso le variabili di next/font non siano ancora
- * disponibili (es. primissima pittura o offline).
+ * IL TEMA DI AL FOGHER — "Il Focolare": panna, bordeaux, ottone.
+ *
+ * È l'UNICA fonte dei token. Fino a settembre 2026 qui c'era solo un fallback,
+ * e i valori veri li scriveva un ThemeProvider sull'<html> dopo l'idratazione,
+ * scegliendo fra tre temi (Focolare, Casello, Ritorno) e ricordando l'ultimo in
+ * localStorage. Il tema è stato scelto, lo switcher era smontato da tempo, ma il
+ * provider continuava a ripristinare la scelta salvata: chi aveva provato gli
+ * altri temi riapriva il sito in bianco e nero. Il sistema è stato rimosso; gli
+ * altri due temi stanno nella storia git (lib/theme-tokens.ts, prima del commit
+ * che ha scritto questo commento).
+ *
+ * I font hanno una catena di fallback per la primissima pittura, prima che le
+ * variabili di next/font esistano. Il contratto dei token è verificato da
+ * scripts/check-theme-tokens.mjs, dentro `pnpm lint`.
  */
 :root {
   --af-background: #f5f0e8;

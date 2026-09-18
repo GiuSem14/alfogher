@@ -4,7 +4,6 @@ import {Cormorant_Garamond, Inter, Lora} from 'next/font/google';
 import {NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {formatLockupLine, getNavSections, SiteFooter} from '@repo/ui';
-import {ThemeProvider} from '@/components/ThemeProvider';
 import {ConsentProvider} from '@/components/consent/ConsentProvider';
 import {CookieBanner} from '@/components/consent/CookieBanner';
 import {CookiePreferencesButton} from '@/components/consent/CookiePreferencesButton';
@@ -22,12 +21,12 @@ import '../app/globals.css';
  *    matchate non attraversano quel layout) e senza questo guscio uscirebbe
  *    senza header, senza footer e senza tema, come succedeva prima.
  *
- * È un componente SERVER: i pezzi client (Header, ThemeProvider) restano tali,
- * qui vengono solo montati.
+ * È un componente SERVER: i pezzi client (Header, banner dei cookie) restano
+ * tali, qui vengono solo montati.
  */
 
 // Font caricati e self-hosted da Next: esposti come CSS variables e agganciati
-// ai token tipografici dei temi (vedi lib/theme-tokens.ts).
+// ai token tipografici del tema (vedi `:root` in app/globals.css).
 // - Cormorant Garamond → display (titoli serif italico del tema Focolare)
 // - Lora → body (testo corrente)
 // - Inter → ui (navigazione, bottoni, etichette)
@@ -104,50 +103,48 @@ export async function SiteShell({locale, children, afterContent}: SiteShellProps
       <body className="bg-background text-foreground font-body antialiased">
         <NextIntlClientProvider locale={locale}>
           <ConsentProvider>
-            <ThemeProvider>
-              {/* Il banner è il PRIMO elemento del body di proposito: è `fixed`,
-                  quindi la posizione a schermo non dipende dall'ordine nel DOM,
-                  ma l'ordine di TABULAZIONE sì. Chi naviga da tastiera ci arriva
-                  al primo Tab, invece di doversi fare tutta la pagina. */}
-              <CookieBanner />
-              <Header />
-              {children}
-              <SiteFooter
-                brandName={
-                  /* Logo CHIARO: il footer è su surface-dark. PNG 490×400 servito
-                     ottimizzato da next/image; alt = nome brand (qui non è un link). */
-                  <Image
-                    src="/images/logo/al-fogher-logo-light.png"
-                    alt={identity.name}
-                    width={490}
-                    height={400}
-                    sizes="88px"
-                    className="block h-16 w-auto"
-                  />
-                }
-                brandLine={formatLockupLine(identity)}
-                tagline={tFooter('tagline')}
-                contactTitle={tFooter('contactTitle')}
-                /* Forma leggibile se il config la dichiara; altrimenti la
-                   composizione di sempre. Vedi address.displayLines. */
-                addressLines={
-                  address.displayLines ?? [address.street, `${address.locality} (${address.region})`]
-                }
-                phone={{
-                  href: `tel:${reservationConfig.location.phone.e164}`,
-                  label: reservationConfig.location.phone.display
-                }}
-                email={email ? {href: `mailto:${email}`, label: email} : undefined}
-                navTitle={tFooter('navTitle')}
-                nav={footerNav}
-                socialTitle={tFooter('socialTitle')}
-                social={footerSocial}
-                legal={footerLegal}
-                legalExtra={<CookiePreferencesButton />}
-                legalInfo={legalInfo}
-                copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
-              />
-            </ThemeProvider>
+            {/* Il banner è il PRIMO elemento del body di proposito: è `fixed`,
+                quindi la posizione a schermo non dipende dall'ordine nel DOM,
+                ma l'ordine di TABULAZIONE sì. Chi naviga da tastiera ci arriva
+                al primo Tab, invece di doversi fare tutta la pagina. */}
+            <CookieBanner />
+            <Header />
+            {children}
+            <SiteFooter
+              brandName={
+                /* Logo CHIARO: il footer è su surface-dark. PNG 490×400 servito
+                   ottimizzato da next/image; alt = nome brand (qui non è un link). */
+                <Image
+                  src="/images/logo/al-fogher-logo-light.png"
+                  alt={identity.name}
+                  width={490}
+                  height={400}
+                  sizes="88px"
+                  className="block h-16 w-auto"
+                />
+              }
+              brandLine={formatLockupLine(identity)}
+              tagline={tFooter('tagline')}
+              contactTitle={tFooter('contactTitle')}
+              /* Forma leggibile se il config la dichiara; altrimenti la
+                 composizione di sempre. Vedi address.displayLines. */
+              addressLines={
+                address.displayLines ?? [address.street, `${address.locality} (${address.region})`]
+              }
+              phone={{
+                href: `tel:${reservationConfig.location.phone.e164}`,
+                label: reservationConfig.location.phone.display
+              }}
+              email={email ? {href: `mailto:${email}`, label: email} : undefined}
+              navTitle={tFooter('navTitle')}
+              nav={footerNav}
+              socialTitle={tFooter('socialTitle')}
+              social={footerSocial}
+              legal={footerLegal}
+              legalExtra={<CookiePreferencesButton />}
+              legalInfo={legalInfo}
+              copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
+            />
           </ConsentProvider>
         </NextIntlClientProvider>
         {afterContent}

@@ -11,7 +11,7 @@ import type {RestaurantConfig} from '@repo/ui';
  * Tutti i campi qui sotto sono CONFERMATI dal cliente (agosto 2026): indirizzo,
  * CAP, coordinate, orari, mappa, email, telefono e WhatsApp. `isDraft` è quindi
  * false e il build di produzione non è più bloccato dalla guard — vedi
- * docs/audit-pre-produzione.md.
+ * docs/archivio/audit-pre-produzione-2026-08-21.md (storico).
  */
 export const restaurantConfig: RestaurantConfig = {
   // Dati reali e verificati col cliente → la guard di @repo/ui/guard lascia

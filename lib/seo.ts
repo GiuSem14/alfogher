@@ -95,6 +95,12 @@ const ROBOTS: Metadata['robots'] = isProductionDeploy
  * Niente `alternates.languages`: gli hreflang servono a far scegliere a Google
  * la versione linguistica giusta di una pagina che indicizza, e queste non le
  * indicizza. Il canonical resta, per non moltiplicare l'URL sui parametri.
+ *
+ * `openGraph` e `twitter` SÌ, anche se la pagina è noindex: senza, la pagina li
+ * ereditava interi dal layout, e un link a /en/privacy condiviso in chat
+ * mostrava `og:url` https://alfogher.it/en e il titolo della home. Siccome
+ * l'oggetto di pagina sostituisce quello del layout (vedi la testata del
+ * file), qui vanno ridichiarati anche `siteName`, `locale`, `type` e `images`.
  */
 export async function buildLegalMetadata({
   locale,
@@ -106,12 +112,38 @@ export async function buildLegalMetadata({
   key: 'privacy' | 'cookiePolicy';
 }): Promise<Metadata> {
   const t = await getTranslations({locale, namespace: 'Metadata'});
+  const title = t(`${key}.title`);
+  const description = t(`${key}.description`);
+  const canonical = `/${locale}${path}`;
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: t(`${key}.title`),
-    description: t(`${key}.description`),
-    alternates: {canonical: `/${locale}${path}`},
+    title,
+    description,
+    alternates: {canonical},
+    openGraph: {
+      type: 'website',
+      siteName: t('siteName'),
+      locale: locale === 'it' ? 'it_IT' : 'en_GB',
+      url: absoluteUrl(canonical),
+      title,
+      description,
+      images: [
+        {
+          url: OG_IMAGE_PATH,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+          type: 'image/png',
+          alt: t('imageAlt')
+        }
+      ]
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [OG_IMAGE_PATH]
+    },
     robots: {index: false, follow: true}
   };
 }

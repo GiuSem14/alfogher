@@ -37,8 +37,10 @@ export function Header() {
     restaurantConfig.sections.find((section) => section.id === id)?.href ?? '#';
 
   // La CTA "Prenota" è un'ancora della HOME: da una pagina interna deve
-  // riportare alla home (un '#prenota' su /menu non esiste). Locale esplicito.
-  const reserveHref = isHome ? hrefOf('reserve') : `/${locale}/${hrefOf('reserve')}`;
+  // riportare alla home (un '#prenota' su /menu non esiste). Locale esplicito,
+  // e niente slash prima dell'ancora: '/it/' non è il canonical, '/it#prenota'
+  // è la home stessa — la stessa forma delle ancore della nav (/it#storia).
+  const reserveHref = isHome ? hrefOf('reserve') : `/${locale}${hrefOf('reserve')}`;
 
   const instagramLink = (
     <a

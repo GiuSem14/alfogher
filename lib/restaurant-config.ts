@@ -1,4 +1,21 @@
-import type {RestaurantConfig} from '@repo/ui';
+import type {RestaurantAddress, RestaurantConfig} from '@repo/ui';
+
+// Indirizzo POSTALE, ricopiato dalla scheda Google Business Profile e
+// confermato dal cliente. È la fonte del `PostalAddress` del JSON-LD: NAP
+// identico a quello del GBP, che è la condizione perché Google riconosca sito
+// e scheda come la stessa attività. Separato dal config perché `displayLines`
+// (in `restaurantConfig.address`) si deriva da questi campi.
+const postalAddress = {
+  // Allineato alla scheda Google il 24 settembre 2026.
+  street: 'Viale Conte Ruggero (ex SS 117 bis), Contrada Bellia, incrocio SS 288',
+  // ⚠️ 94015 è il CAP della scheda Google, non quello anagrafico di Aidone
+  // (94010). SCELTA CONSAPEVOLE: la coerenza col GBP ha la precedenza. Non
+  // "correggerlo".
+  postalCode: '94015',
+  locality: 'Aidone',
+  region: 'EN',
+  country: 'IT'
+} satisfies Omit<RestaurantAddress, 'displayLines'>;
 
 /*
  * Contratto dati per-ristorante di Al Fogher (dati, non testi: le stringhe
@@ -77,29 +94,21 @@ export const restaurantConfig: RestaurantConfig = {
     ],
     sunday: [{service: 'lunch', opens: '12:00', closes: '14:30'}]
   },
-  // Indirizzo POSTALE, ricopiato dalla scheda Google Business Profile e
-  // confermato dal cliente. È la fonte del `PostalAddress` del JSON-LD, del
-  // blocco "Dove siamo" e del footer: NAP identico a quello del GBP, che è la
-  // condizione perché Google li riconosca come la stessa attività.
   address: {
-    street: 'Viale Conte Ruggero (exSS 117 bis) - Contrada Bellia incrocio SS 288 per',
-    // ⚠️ 94015 è il CAP della scheda Google, non quello anagrafico di Aidone
-    // (94010). SCELTA CONSAPEVOLE: la coerenza col GBP ha la precedenza. Non
-    // "correggerlo".
-    postalCode: '94015',
-    locality: 'Aidone',
-    region: 'EN',
-    country: 'IT',
-    // Come l'indirizzo va LETTO da una persona. `street` qui sopra ricopia la
-    // scheda Google alla lettera — compresa la coda "incrocio SS 288 per", che
-    // resta giusta per Google e incomprensibile per chi deve arrivarci. Questa
-    // riga è la stessa informazione, scritta per essere capita: va nel footer e
-    // in Contatti. Il JSON-LD e i dati fiscali continuano a leggere le proprie
-    // fonti e non cambiano.
-    displayLines: ['Contrada Bellia — incrocio SS 117 bis / SS 288 per Aidone, 94015 Aidone (EN)']
+    ...postalAddress,
+    // Come l'indirizzo va MOSTRATO: derivato dai campi postali qui sopra, senza
+    // una seconda copia scritta a mano. Va nel footer, in Contatti e nel testo
+    // di destinazione del link "come arrivare" (buildDirectionsUrl). Il JSON-LD
+    // legge i campi postali; i dati fiscali restano su `legal`.
+    displayLines: [
+      postalAddress.street,
+      `${postalAddress.postalCode} ${postalAddress.locality} (${postalAddress.region})`
+    ]
   },
-  // Coordinate reali del casello. FONTE UNICA della posizione: da qui derivano
-  // sia `geo` nel JSON-LD sia il link "come arrivare" (buildDirectionsUrl).
+  // Coordinate reali del casello: alimentano `geo` nel JSON-LD. Il link "come
+  // arrivare" (buildDirectionsUrl) NON le usa finché c'è `map.placeId`: la
+  // destinazione è il place_id, con `displayLines` come testo di riserva. Le
+  // coordinate entrerebbero nel link solo senza place_id.
   //
   // ⚠️ I valori precedenti — 37.684492, 14.434945 — erano sbagliati di
   // ~31 km, e sono rimasti online: mandavano i clienti in aperta campagna e
@@ -108,8 +117,8 @@ export const restaurantConfig: RestaurantConfig = {
   // dell'embed qui sotto. Se un giorno vanno cambiati, si cambiano QUI e basta.
   geo: {latitude: 37.411117, longitude: 14.383366},
   map: {
-    // Niente `directionsUrl` scritto a mano: il link si deriva da `geo` +
-    // `placeId`. Era proprio la sua query string a contenere una seconda copia
+    // Niente `directionsUrl` scritto a mano: il link si deriva da `placeId`
+    // (e da `geo` solo se `placeId` manca). Era proprio la sua query string a contenere una seconda copia
     // delle coordinate, corretta separatamente e quindi divergibile.
     placeId: 'ChIJrVoSQ90eERMRx-ADf1aDC9o',
     // Embed reale della mappa (Niccolò) — pin corretto su "Al Fogher".

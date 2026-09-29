@@ -16,11 +16,21 @@ import type {DayOfWeek, WeeklyHours} from '@repo/ui';
  *
  * ── PERCHÉ QUI E NON IN @repo/ui ───────────────────────────────────────────
  *
- * Oggi l'unico consumatore è Al Fogher: 3No ha un form suo, con un
- * `<input type="time">` libero, e non passa da qui. Finché il consumatore è
- * uno, il codice sta nell'app — stessa regola già applicata a
- * `lib/opening-hours.ts` di 3No. Se un domani anche 3No vorrà gli slot
- * derivati, questo file e quello si uniscono in `packages/ui`.
+ * Perché il codice di un'app sta nell'app — stessa regola già applicata a
+ * `lib/opening-hours.ts` di 3No.
+ *
+ * ⚠️ DAL 29/09/2026 ANCHE 3No HA GLI SLOT DERIVATI, in
+ * `apps/3no/lib/booking-slots.ts`: una COPIA di questo file, non un import.
+ * (Qui c'era scritto che 3No aveva «un form suo, con un `<input type="time">`
+ * libero», e che il giorno in cui li avesse voluti anche lui i due file si
+ * sarebbero uniti in `packages/ui`. La prima frase non è più vera; la seconda
+ * non è stata fatta, e di proposito: `packages/ui` serve due siti in
+ * produzione e quella modifica non doveva toccarlo.)
+ *
+ * Le due copie NON sono identiche, ed è il punto: le costanti qui sotto — passo
+ * e margine di ultima prenotazione — sono di Al Fogher, e il giorno in cui 3No
+ * conferma i suoi numeri non devono cambiare anche questi. Se un domani
+ * l'unificazione si fa, le costanti restano comunque per app.
  *
  * Il form condiviso (`ReservationFormModal`) non sa niente di tutto questo:
  * riceve il risultato già pronto, cioè sette array di stringhe. È anche
@@ -32,7 +42,7 @@ import type {DayOfWeek, WeeklyHours} from '@repo/ui';
 /**
  * Passo fra un orario e il successivo, in minuti.
  *
- * ⚠️ VALORE DA CONFERMARE CON NICCOLÒ. 30 minuti dà 4 slot a pranzo e 7 a cena:
+ * ⚠️ VALORE DA CONFERMARE CON DAMIANO. 30 minuti dà 4 slot a pranzo e 7 a cena:
  * su un telefono stanno in una schermata sola. A 15 minuti diventano 22, che
  * si scorrono. E questa non è una prenotazione garantita ma una richiesta che
  * viene confermata su WhatsApp: la differenza fra le 19:30 e le 19:45 si
@@ -43,7 +53,7 @@ const SLOT_STEP_MINUTES = 30;
 /**
  * Quanto prima della CHIUSURA cade l'ultimo orario prenotabile, in minuti.
  *
- * ⚠️ VALORE PROVVISORIO, DA CONFERMARE CON NICCOLÒ: non gliel'abbiamo ancora
+ * ⚠️ VALORE PROVVISORIO, DA CONFERMARE CON DAMIANO: non gliel'abbiamo ancora
  * chiesto. 60 minuti è una convenzione, non un dato del ristorante. Con gli
  * orari di oggi produce: pranzo 12:00→13:30, cena 19:00→22:00.
  *
@@ -104,9 +114,10 @@ function slotsForDay(services: readonly {opens: string; closes: string}[]): read
     /*
      * Turno che SCAVALCA LA MEZZANOTTE (`closes` <= `opens`, es. 17:30–01:00):
      * la chiusura sta nel giorno dopo, quindi va sommato un giro di orologio.
-     * Al Fogher oggi non ne ha, ma 3No sì — e senza questo ramo la sua fascia
-     * darebbe zero slot, cioè "chiuso" su un giorno di apertura. Meglio
-     * gestirlo qui che lasciare la trappola armata per chi arriva dopo.
+     * Al Fogher oggi non ne ha; 3No sì, e nella sua copia di questo file quel
+     * ramo è l'unico caso che esiste. Qui resta armato per chi arriva dopo:
+     * senza, una fascia oltre la mezzanotte darebbe zero slot, cioè "chiuso"
+     * su un giorno di apertura.
      */
     if (closes <= opens) closes += MINUTES_IN_DAY;
 

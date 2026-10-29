@@ -4,6 +4,7 @@ import {Cormorant_Garamond, Inter, Lora} from 'next/font/google';
 import {NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {formatLockupLine, getNavSections, SiteFooter} from '@repo/ui';
+import {SiteAnalytics} from '@repo/ui/client';
 import {ConsentProvider} from '@/components/consent/ConsentProvider';
 import {CookieBanner} from '@/components/consent/CookieBanner';
 import {CookiePreferencesButton} from '@/components/consent/CookiePreferencesButton';
@@ -148,6 +149,9 @@ export async function SiteShell({locale, children, afterContent}: SiteShellProps
           </ConsentProvider>
         </NextIntlClientProvider>
         {afterContent}
+        {/* Statistiche (visite + click su chiama/prenota/WhatsApp). Senza
+            cookie: non dipende dal consenso. Vedi packages/ui/src/analytics. */}
+        <SiteAnalytics />
       </body>
     </html>
   );

@@ -642,5 +642,9 @@
         ]
       }
     ]
+  },
+  "Closure": {
+    "bar": "Siamo chiusi dal {from} al {until}. Riapriamo {reopen}.",
+    "form": "Dal {from} al {until} siamo chiusi. Riapriamo {reopen}: scegli una data da quel giorno in poi."
   }
 }

@@ -62,7 +62,7 @@ export default async function GlobalNotFound() {
     <SiteShell locale={IT}>
       {/* pt-20 = altezza dell'header fisso: senza hero sotto cui scorrere, il
           contenuto partirebbe coperto (stesso accorgimento di /menu). */}
-      <main className="pt-20">
+      <main className="af-closure-pad pt-20">
         <Section spacing="lg">
           <Container width="sm" className="flex flex-col items-start gap-12">
             <div className="flex flex-col items-start gap-5">

@@ -11,6 +11,12 @@ import {CookiePreferencesButton} from '@/components/consent/CookiePreferencesBut
 import {Header} from '@/components/header/Header';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
+import {
+  isClosureAnnounced,
+  temporaryClosure,
+  todayInRestaurantTimeZone
+} from '@/lib/temporary-closure';
+import {ClosureBar} from './ClosureBar';
 import '../app/globals.css';
 
 /*
@@ -95,10 +101,19 @@ export async function SiteShell({locale, children, afterContent}: SiteShellProps
     {href: `/${locale}/cookie-policy`, label: tLegal('cookiePolicy')}
   ];
 
+  // Chiusura temporanea: decisa al BUILD (le pagine sono statiche). Se al
+  // build è ancora da annunciare, l'<html> esce con data-closure="on" e la
+  // barra entra nell'HTML; la scadenza dopo il build la gestisce il browser.
+  // Vedi lib/temporary-closure.ts e components/ClosureBar.tsx.
+  const closure = isClosureAnnounced(temporaryClosure, todayInRestaurantTimeZone())
+    ? temporaryClosure
+    : null;
+
   return (
     <html
       lang={locale}
       suppressHydrationWarning
+      data-closure={closure ? 'on' : undefined}
       className={`${cormorant.variable} ${lora.variable} ${inter.variable}`}
     >
       <body className="bg-background text-foreground font-body antialiased">
@@ -109,6 +124,9 @@ export async function SiteShell({locale, children, afterContent}: SiteShellProps
                 ma l'ordine di TABULAZIONE sì. Chi naviga da tastiera ci arriva
                 al primo Tab, invece di doversi fare tutta la pagina. */}
             <CookieBanner />
+            {/* Prima dell'header anche nel DOM: chi usa un lettore di schermo
+                sente la chiusura prima della navigazione. */}
+            {closure ? <ClosureBar locale={locale} closure={closure} /> : null}
             <Header />
             {children}
             <SiteFooter

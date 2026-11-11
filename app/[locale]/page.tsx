@@ -29,6 +29,7 @@ import {ConsentGatedMap} from '@/components/consent/ConsentGatedMap';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {buildSlotsByWeekday} from '@/lib/booking-slots';
 import {restaurantConfig} from '@/lib/restaurant-config';
+import {closureMessageValues, temporaryClosure} from '@/lib/temporary-closure';
 import {reservationConfig} from '@/lib/reservation-config';
 
 // Link "come arrivare" generico (ricerca ?q= su Google Maps) = ancora placeholder:
@@ -61,6 +62,7 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
   }
   setRequestLocale(locale);
   const t = useTranslations('Reservation');
+  const tClosure = useTranslations('Closure');
   const tHero = useTranslations('Hero');
   const tStory = useTranslations('Story');
   const tSousChef = useTranslations('SousChef');
@@ -242,7 +244,17 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
         action={
           <ReservationFormModal
             location={reservationConfig.location}
-            labels={t.raw('form') as ReservationFormLabels}
+            labels={{
+              ...(t.raw('form') as ReservationFormLabels),
+              /* Avviso per le date della chiusura temporanea, con le date
+                 dentro. Vedi lib/temporary-closure.ts. */
+              closedPeriod: temporaryClosure
+                ? tClosure(
+                    'form',
+                    closureMessageValues(temporaryClosure, restaurantConfig.hours, locale)
+                  )
+                : undefined
+            }}
             /* Informativa privacy, locale-aware: il form raccoglie dati
                personali e il consenso dev'essere informato. */
             privacyHref={`/${locale}/privacy`}
@@ -250,6 +262,8 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
                scritta a mano che possa divergere dal JSON-LD e dai Contatti.
                Vedi lib/booking-slots.ts. */
             slotsByWeekday={buildSlotsByWeekday(restaurantConfig.hours)}
+            /* Le date della chiusura temporanea non hanno orari prenotabili. */
+            closedPeriod={temporaryClosure ?? undefined}
             triggerVariant="inverse"
             triggerSize="lg"
             /* Unica istanza in pagina: intercetta anche header e hero

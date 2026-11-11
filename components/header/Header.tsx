@@ -68,6 +68,10 @@ export function Header() {
 
   return (
     <SharedHeader
+      /* Classe-gancio per la barra della chiusura temporanea: in globals.css
+         sposta l'header sotto la barra SOLO con html[data-closure='on'].
+         Senza chiusura non fa niente. Vedi components/ClosureBar.tsx. */
+      className="af-closure-shift"
       transparent={isHome}
       link={Link}
       logo={<Logo />}

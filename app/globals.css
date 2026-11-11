@@ -84,3 +84,41 @@ header[data-solid='true'] .af-logo-light {
 header[data-solid='false'] .af-logo-dark {
   display: none;
 }
+
+/*
+ * ─── CHIUSURA TEMPORANEA ─────────────────────────────────────────────────────
+ * Tutto dipende da `data-closure="on"` sull'<html> (SiteShell lo scrive al
+ * build, lo script di ClosureBar lo toglie quando la chiusura è passata).
+ * Altezza FISSA della barra, perché header e ancore devono sapere di quanto
+ * scendere: due righe su mobile, una da 640px. Se allunghi il testo della
+ * barra, controlla che ci stia ancora — su 320px di larghezza.
+ *
+ * Fuori da ogni @layer di proposito: così vince sul `top-0` dell'header, che
+ * è una utility di Tailwind (nel layer utilities).
+ */
+:root {
+  --af-closure-bar-h: 3rem;
+}
+@media (min-width: 640px) {
+  :root {
+    --af-closure-bar-h: 2.25rem;
+  }
+}
+.af-closure-bar {
+  display: none;
+  height: var(--af-closure-bar-h);
+}
+html[data-closure='on'] .af-closure-bar {
+  display: flex;
+}
+html[data-closure='on'] .af-closure-shift {
+  top: var(--af-closure-bar-h);
+}
+html[data-closure='on'] {
+  scroll-padding-top: var(--af-closure-bar-h);
+}
+/* Pagine senza hero (/menu, privacy, cookie, 404): il loro `pt-20` è l'altezza
+   dell'header; con la barra il contenuto deve scendere anche di quella. */
+html[data-closure='on'] .af-closure-pad {
+  padding-top: calc(5rem + var(--af-closure-bar-h));
+}

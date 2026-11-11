@@ -10,6 +10,7 @@ import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {TastingMenus, type TastingMenuVM} from '@/components/TastingMenus';
 import {buildSlotsByWeekday} from '@/lib/booking-slots';
 import {restaurantConfig} from '@/lib/restaurant-config';
+import {closureMessageValues, temporaryClosure} from '@/lib/temporary-closure';
 import {reservationConfig} from '@/lib/reservation-config';
 import {buildRouteMetadata} from '@/lib/seo';
 
@@ -56,6 +57,7 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
   setRequestLocale(locale);
   const t = useTranslations('Menu');
   const tReservation = useTranslations('Reservation');
+  const tClosure = useTranslations('Closure');
   const format = useFormatter();
 
   // Join config + i18n: il config porta struttura, prezzi e foto; l'i18n nomi,
@@ -137,10 +139,18 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
   const reserveCta = (
     <ReservationFormModal
       location={reservationConfig.location}
-      labels={{...(tReservation.raw('form') as ReservationFormLabels), trigger: t('reserveCta')}}
+      labels={{
+        ...(tReservation.raw('form') as ReservationFormLabels),
+        trigger: t('reserveCta'),
+        // Stesso avviso della home per le date della chiusura temporanea.
+        closedPeriod: temporaryClosure
+          ? tClosure('form', closureMessageValues(temporaryClosure, restaurantConfig.hours, locale))
+          : undefined
+      }}
       privacyHref={`/${locale}/privacy`}
       // Stessa fonte del form in home: gli orari vengono da config.hours.
       slotsByWeekday={buildSlotsByWeekday(restaurantConfig.hours)}
+      closedPeriod={temporaryClosure ?? undefined}
       triggerVariant="solid"
       triggerSize="lg"
     />
@@ -149,7 +159,7 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
   return (
     // pt-20 = altezza dell'header fisso: senza hero sotto cui scorrere, il
     // contenuto partirebbe coperto.
-    <main className="pt-20">
+    <main className="af-closure-pad pt-20">
       <MenuList
         id="menu"
         // Il titolo del menù È il titolo di questa pagina: h1, non h2. Senza,

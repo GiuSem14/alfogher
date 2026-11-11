@@ -642,5 +642,9 @@
         ]
       }
     ]
+  },
+  "Closure": {
+    "bar": "We are closed from {from} to {until}. We reopen on {reopen}.",
+    "form": "We are closed from {from} to {until}. We reopen on {reopen}: please choose a date from then on."
   }
 }

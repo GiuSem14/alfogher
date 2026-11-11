@@ -48,7 +48,7 @@ const linkClass =
 export function LegalPage({title, updated, intro, sections, afterSections}: LegalPageProps) {
   return (
     // pt-20 = altezza dell'header fisso (stesso accorgimento di /menu e della 404).
-    <main className="pt-20">
+    <main className="af-closure-pad pt-20">
       <Section spacing="lg">
         {/* width="sm": misura di lettura stretta. Un'informativa lunga su righe
             larghe non la legge nessuno, ed è un testo che deve essere leggibile

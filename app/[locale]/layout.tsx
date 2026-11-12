@@ -8,6 +8,7 @@ import {SiteShell} from '@/components/SiteShell';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {buildRouteMetadata, OG_IMAGE_PATH} from '@/lib/seo';
 import {absoluteUrl} from '@/lib/site-url';
+import {temporaryClosure} from '@/lib/temporary-closure';
 
 // Pre-genera le pagine statiche per ogni locale supportato.
 export function generateStaticParams() {
@@ -112,6 +113,28 @@ export default async function LocaleLayout({
     menuUrl: absoluteUrl(`/${locale}/menu`)
   });
 
+  // Chiusura temporanea anche nei dati strutturati, dalla stessa fonte della
+  // barra in cima (lib/temporary-closure.ts). opens = closes = 00:00 con
+  // validFrom/validThrough è la forma che Google documenta per "chiuso in
+  // quelle date". Le pagine sono statiche: dopo `until` il blocco resta finché
+  // non si toglie la chiusura dal config, ma le date lo rendono già scaduto.
+  // NON sostituisce gli orari speciali sul profilo Google, che vanno messi lì.
+  const jsonLdWithClosure =
+    temporaryClosure == null
+      ? jsonLd
+      : {
+          ...jsonLd,
+          specialOpeningHoursSpecification: [
+            {
+              '@type': 'OpeningHoursSpecification',
+              opens: '00:00',
+              closes: '00:00',
+              validFrom: temporaryClosure.from,
+              validThrough: temporaryClosure.until
+            }
+          ]
+        };
+
   return (
     <SiteShell
       locale={locale}
@@ -120,7 +143,7 @@ export default async function LocaleLayout({
           type="application/ld+json"
           // JSON.stringify di un oggetto costruito da noi: nessun input utente,
           // nessuna interpolazione di stringhe.
-          dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}}
+          dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLdWithClosure)}}
         />
       }
     >

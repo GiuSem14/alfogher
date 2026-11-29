@@ -2,8 +2,8 @@
 
 import Image from 'next/image';
 import {useLocale, useTranslations} from 'next-intl';
-import {type RestaurantSectionId} from '@repo/ui';
-import {Header as SharedHeader} from '@repo/ui/client';
+import {type RestaurantSectionId} from '@/ui';
+import {Header as SharedHeader} from '@/ui/client';
 import {Link, usePathname} from '@/i18n/navigation';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';

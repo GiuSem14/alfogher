@@ -1,5 +1,5 @@
 import {useTranslations} from 'next-intl';
-import {type Review, ReviewsSection} from '@repo/ui';
+import {type Review, ReviewsSection} from '@/ui';
 import {restaurantConfig} from '@/lib/restaurant-config';
 
 /**

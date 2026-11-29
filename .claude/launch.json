@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "autoPort": true,
+  "configurations": [
+    {
+      "name": "al-fogher",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "next", "dev", "--turbopack", "--port", "3100"],
+      "port": 3100,
+      "autoPort": true
+    },
+    {
+      "name": "al-fogher-prod",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "next", "start", "--port", "3102"],
+      "port": 3102,
+      "autoPort": true
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import type {DayOfWeek, WeeklyHours} from '@repo/ui';
+import type {DayOfWeek, WeeklyHours} from '@/ui';
 
 /*
  * CHIUSURA TEMPORANEA del ristorante (ferie, pausa stagionale, lavori).

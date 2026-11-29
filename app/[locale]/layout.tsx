@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {hasLocale} from 'next-intl';
 import {getTranslations} from 'next-intl/server';
-import {buildRestaurantJsonLd} from '@repo/ui';
+import {buildRestaurantJsonLd} from '@/ui';
 import {routing} from '@/i18n/routing';
 import {SiteShell} from '@/components/SiteShell';
 import {restaurantConfig} from '@/lib/restaurant-config';

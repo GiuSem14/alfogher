@@ -15,14 +15,14 @@ import {
   type RestaurantSectionId,
   SplitSection,
   StatementBlock
-} from '@repo/ui';
-import type {CarouselImageRef, SplitSectionImage} from '@repo/ui';
+} from '@/ui';
+import type {CarouselImageRef, SplitSectionImage} from '@/ui';
 import {
   AnimateOnScroll,
   ImageCarousel,
   ReservationFormModal,
   type ReservationFormLabels
-} from '@repo/ui/client';
+} from '@/ui/client';
 import {Link} from '@/i18n/navigation';
 import {routing} from '@/i18n/routing';
 import {ConsentGatedMap} from '@/components/consent/ConsentGatedMap';

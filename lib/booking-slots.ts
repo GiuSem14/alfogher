@@ -1,4 +1,4 @@
-import type {DayOfWeek, WeeklyHours} from '@repo/ui';
+import type {DayOfWeek, WeeklyHours} from '@/ui';
 
 /**
  * Orari prenotabili, DERIVATI da `restaurantConfig.hours`.

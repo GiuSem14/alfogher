@@ -1,4 +1,4 @@
-import type {RestaurantAddress, RestaurantConfig} from '@repo/ui';
+import type {RestaurantAddress, RestaurantConfig} from '@/ui';
 
 // Indirizzo POSTALE, ricopiato dalla scheda Google Business Profile e
 // confermato dal cliente. È la fonte del `PostalAddress` del JSON-LD: NAP

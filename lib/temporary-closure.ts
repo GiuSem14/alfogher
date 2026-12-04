@@ -19,8 +19,8 @@ import type {DayOfWeek, WeeklyHours} from '@/ui';
  * finita); il browser, con uno script che gira prima del primo disegno, la
  * spegne se nel frattempo `until` è passato. Vedi ClosureBar.
  *
- * Chiusura 10–30 novembre 2026 comunicata da Damiano l'11 novembre 2026;
- * riapertura martedì 1 dicembre con gli orari di sempre.
+ * Ultima chiusura: 10 novembre – 3 dicembre 2026 (riapertura venerdì 4
+ * dicembre, confermata da Damiano il 2/12/2026). Finita: oggi `null`.
  */
 export interface TemporaryClosure {
   /** Primo giorno di chiusura, compreso. */
@@ -29,10 +29,20 @@ export interface TemporaryClosure {
   until: string;
 }
 
-export const temporaryClosure: TemporaryClosure | null = {
-  from: '2026-11-10',
-  until: '2026-11-30'
-};
+export const temporaryClosure: TemporaryClosure | null = null;
+
+/*
+ * GIORNI SINGOLI di chiusura (festività), 'yyyy-mm-dd' nel fuso del
+ * ristorante. Diversi dalla chiusura temporanea: NON accendono la barra in
+ * cima (annunciare per settimane un solo giorno di chiusura sarebbe troppo),
+ * tolgono gli orari prenotabili di quel giorno nel form (`closedDates` di
+ * ReservationFormModal, avviso `Reservation.form.closedDate`) ed entrano nei
+ * dati strutturati come orari speciali. Le date passate si possono togliere
+ * con calma: non fanno niente.
+ *
+ * 24 dicembre 2026: chiuso tutto il giorno (Damiano, 2/12/2026).
+ */
+export const closedDates: readonly string[] = ['2026-12-24'];
 
 /** Fuso del ristorante: "oggi" si conta qui, non nel fuso di chi visita. */
 export const CLOSURE_TIME_ZONE = 'Europe/Rome';

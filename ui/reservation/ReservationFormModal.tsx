@@ -76,6 +76,11 @@ export interface ReservationFormLabels {
    * manca vale `closedDay`. Arriva già con le date scritte dentro.
    */
   closedPeriod?: string;
+  /**
+   * Avviso quando il giorno scelto è in `closedDates` (giorno singolo di
+   * chiusura, es. una festività). Facoltativo: se manca vale `closedDay`.
+   */
+  closedDate?: string;
   /** Etichetta campo Persone. */
   guests: string;
   /**
@@ -153,6 +158,12 @@ export interface ReservationFormModalProps {
    * fra stringhe 'yyyy-mm-dd', quindi non dipende dal fuso di chi visita.
    */
   closedPeriod?: {from: string; until: string};
+  /**
+   * Giorni singoli di chiusura, 'yyyy-mm-dd' (festività). Come `closedPeriod`:
+   * niente orari prenotabili, e il form mostra `labels.closedDate`. Al Fogher
+   * li prende da `closedDates` in `lib/temporary-closure.ts`.
+   */
+  closedDates?: readonly string[];
   /** Variante visiva del bottone che apre il modale. Default: "solid". */
   triggerVariant?: TriggerVariant;
   /** Dimensione del bottone. Default: "md". */
@@ -236,6 +247,7 @@ export function ReservationFormModal({
   privacyHref,
   slotsByWeekday,
   closedPeriod,
+  closedDates,
   triggerVariant = 'solid',
   triggerSize = 'md',
   triggerClassName,
@@ -292,8 +304,10 @@ export function ReservationFormModal({
     closedPeriod != null &&
     date >= closedPeriod.from &&
     date <= closedPeriod.until;
+  // Giorno singolo di chiusura (festività): stesso ramo, lista vuota.
+  const onClosedDate = weekday != null && closedDates != null && closedDates.includes(date);
   const slots =
-    weekday == null || inClosedPeriod ? [] : (slotsByWeekday[weekday] ?? []);
+    weekday == null || inClosedPeriod || onClosedDate ? [] : (slotsByWeekday[weekday] ?? []);
   const closedDay = weekday != null && slots.length === 0;
   const timeUnavailable = slots.length === 0;
 
@@ -597,7 +611,9 @@ export function ReservationFormModal({
                     {closedDay
                       ? inClosedPeriod
                         ? (labels.closedPeriod ?? labels.closedDay)
-                        : labels.closedDay
+                        : onClosedDate
+                          ? (labels.closedDate ?? labels.closedDay)
+                          : labels.closedDay
                       : labels.timeNeedsDate}
                   </p>
                 ) : null}

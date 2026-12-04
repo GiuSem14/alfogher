@@ -54,10 +54,21 @@ sono stati separati: ognuno ha il suo repo e **non condividono più niente**.
   `ReservationFormModal`). La barra si spegne **da sola** dopo `until`: le pagine sono
   statiche, quindi lo decide uno script inline nel browser che toglie `data-closure="on"`
   dall'<html>; header, ancore e pagine senza hero scendono dell'altezza della barra solo con
-  quell'attributo (`app/globals.css`, blocco «CHIUSURA TEMPORANEA»). Prima chiusura: 10–30
-  novembre 2026.
+  quell'attributo (`app/globals.css`, blocco «CHIUSURA TEMPORANEA»). Prima chiusura: 10
+  novembre – 3 dicembre 2026; oggi `temporaryClosure` è `null`.
+- **Giorni singoli di chiusura** (festività): `closedDates` nello stesso file. Niente barra;
+  il form toglie gli orari di quel giorno (prop `closedDates`, avviso
+  `Reservation.form.closedDate`) e il JSON-LD li dichiara come orari speciali. Oggi: 24
+  dicembre 2026.
+- **Orari dal 4 dicembre 2026** (Damiano): lunedì e martedì chiuso, mercoledì e domenica
+  solo pranzo (12:00–14:30), da giovedì a sabato pranzo e cena (12:00–14:30, 19:00–23:00).
+  Nei turni chiusi si apre per gruppi da almeno 6 persone, su prenotazione telefonica: lo
+  dicono `Contatti.intro` e `Reservation.form.closedDay`, non `hours`, che resta l'orario
+  aperto a tutti (JSON-LD e scheda Google).
 - Gli orari prenotabili del modulo sono derivati da `hours` del config
   (`lib/booking-slots.ts`), non scritti a mano.
+- **Carta**: dicembre 2026 ("Menù Dic. 26" del cliente). Prezzi e id in
+  `restaurantConfig.menu`, nomi e descrizioni in `Menu.dishes` / `Menu.tasting`.
 
 ## Come si pubblica
 

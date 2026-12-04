@@ -157,73 +157,64 @@
       "panino": "The Gourmet Sandwich"
     },
     "dishes": {
-      "uovo-angestrale": {
-        "name": "The 'ange-strale' egg",
-        "description": "On crisp rice paper."
-      },
-      "quaglia": {
-        "name": "Stuffed quail",
-        "description": "On a cheesy potato cake, with drops of liquorice and prickly pear."
-      },
-      "insalata-carciofi-gamberi": {
-        "name": "Warm salad of artichokes and prawn tails",
-        "description": "With its own reduction."
-      },
       "tartar-vitello": {
-        "name": "Veal tartare and its variations",
-        "description": "With truffle ice cream."
+        "name": "Veal tartare",
+        "description": "With truffle shavings and truffle ice cream."
       },
-      "bottoni-nero-seppia": {
-        "name": "Squid-ink bottoni",
-        "description": "Filled with oily fish and seaweed, in a broth of datterino tomatoes, honey fungus, clams and prawns."
+      "polpette-tradizione": {
+        "name": "Traditional meatballs",
+        "description": "In a reduced tomato sauce."
       },
-      "croccante-riso-zafferano": {
-        "name": "Crisp saffron rice",
-        "description": "Tarragon artichokes, sweetbreads in butter and truffle."
+      "veli-vitello": {
+        "name": "Seared veal slices",
+        "description": "On a bed of artichokes, with Marsala blue cheese and toasted guanciale."
       },
-      "spaghetto-grano-siciliano": {
-        "name": "Bronze-drawn Sicilian wheat spaghetto",
-        "description": "EVO oil, garlic and chilli on a Piacentino DOP velouté with tuna bottarga."
+      "insalata-moscardino": {
+        "name": "Baby octopus and prawn salad, Catalan style",
+        "description": "With citrus fruit and saffron oil."
       },
-      "sfilateddi": {
-        "name": "Sfilateddi of leavened pasta",
-        "description": "With a rich, spiced ragù scented with wild fennel."
+      "macco-fave": {
+        "name": "Broad bean «macco»",
+        "description": "With reginette pasta and wild fennel."
+      },
+      "maccheroni": {
+        "name": "Maccheroni",
+        "description": "With a rich, spiced meat ragù."
+      },
+      "tagliatelle-triglie": {
+        "name": "Tagliatelle with red mullet ragù"
+      },
+      "minestra-crostacei": {
+        "name": "Shellfish soup",
+        "description": "With borlotti beans, broken angel hair pasta and crispy guanciale."
       },
       "lingotto-storione": {
-        "name": "Sturgeon lingot in a lardo coat",
-        "description": "Barbecue aromas, on lentils with snails and grey mullet caviar."
+        "name": "Toasted white sturgeon",
+        "description": "On autumn pumpkin cream with hazelnuts, grey mullet roe, crispy nettle and snails in herb butter."
       },
-      "baccala-tempura": {
-        "name": "Salt cod in tempura",
-        "description": "Caramelised onion, olives and a nettle leaf."
+      "supreme-orata": {
+        "name": "Sea bream supreme",
+        "description": "With tarragon artichokes, black truffle and Mornay sauce."
       },
-      "triglia": {
-        "name": "Toasted red mullet fillets with their coulis",
-        "description": "Set on chicory, olives and almonds."
+      "merluzzo": {
+        "name": "Cod A.Q.",
+        "description": "In citrus-infused seawater, on a rainbow of beetroot, with hollandaise sauce and trout roe."
       },
-      "vecchio-e-mare": {
-        "name": "«The Old Man and the Sea»",
-        "description": "Ember-scented mackerel on sautéed baby spinach, goat's cheese, sea urchin sauce and foie gras."
+      "tornedo-rossini": {
+        "name": "Tournedos Rossini",
+        "description": "On local mushrooms."
+      },
+      "faraona": {
+        "name": "Guinea fowl breast with orange",
+        "description": "With an orange, chicory and fennel salad."
       },
       "agnello": {
-        "name": "An interpretation of Lamb",
-        "description": "Ratatouille, sautéed potatoes and quince."
-      },
-      "canette-barberie": {
-        "name": "Barbary duck breast scented with juniper",
-        "description": "On a yellow squash cream with champagne vinegar, noisette and walnuts."
-      },
-      "tornedo-scottona": {
-        "name": "Heifer beef tournedos with mustard",
-        "description": "With a creole of peppers and fermented cabbage."
-      },
-      "copertina-spalla": {
-        "name": "Shoulder braised in Perricone",
-        "description": "Notes of cocoa, potato purée, beetroot and mustard pear."
+        "name": "Lamb",
+        "description": "Prepared two ways."
       },
       "panino-ricordandomi": {
         "name": "«Remembering the road»",
-        "description": "Beef tartare, a scaloppa of duck foie gras, tomato «capuliato», caramelised red onion, toasted pancetta and silver crumbs. To pair, we suggest a Marsala (€12)."
+        "description": "Beef tartare, a scaloppa of duck foie gras, tomato «capuliato», caramelised red onion, crispy pancetta and silver crumbs. To pair, we suggest a Marsala (€12)."
       }
     },
     "tasting": {
@@ -236,21 +227,21 @@
           "note": "Served for the whole table.",
           "dishes": [
             "The Herring — dedicated to my father",
-            "Gratinated abalone with champagne cream, notes of peat and veils of truffle",
-            "Bronze-drawn Sicilian wheat spaghetto, EVO oil, garlic and chilli on a Piacentino DOP velouté with tuna bottarga",
-            "Sliced tuna with toasted almonds and Sicilian salad",
+            "Crispy salt cod bites on frascatola, caramelised onion and olives",
+            "Leavened-pasta cavati with mascolino anchovies, saffron wild fennel, toasted breadcrumbs, pine nuts and raisins",
+            "Toasted white sturgeon on autumn pumpkin cream with hazelnuts, grey mullet roe, crispy nettle and snails in herb butter",
             "Pre-dessert",
-            "Little tart with pears, amaretti and almond crumble on a reduction of Abate pears with spirit"
+            "Scent of the woods"
           ]
         },
         "tradizione": {
           "title": "The Tradition Menu",
           "note": "Served for the whole table.",
           "dishes": [
-            "The 'ange-strale' egg on crisp rice paper",
-            "Veal schioppetto, garden vegetables and Marsala blue cheese",
-            "Sfilateddi of leavened pasta with a rich, spiced ragù scented with wild fennel",
-            "Shoulder braised in Perricone, notes of cocoa, purée with beetroot and mustard pear",
+            "Meatball in a reduced tomato sauce — a taste of home",
+            "Suckling pig tataki with hints of embers, pistachio crumbs, katsuobushi flakes and cooked grape must",
+            "Maccheroni with a rich, spiced meat ragù",
+            "Beef braised in Perricone with a hint of cocoa, with potatoes and onion cooked under the embers",
             "Pre-dessert",
             "Fogher's ricotta mousse"
           ]
@@ -262,17 +253,15 @@
             {
               "label": "Option 1",
               "dishes": [
-                "Welcome bite",
-                "Fennel cake on an onion and eucalyptus emulsion, toasted sesame, buffalo mousse and bottarga",
-                "Pork fillet with local mushrooms and Marsala plum",
+                "Traditional meatball",
+                "Maccheroni with a rich, spiced meat ragù",
                 "Fogher's ricotta mousse"
               ]
             },
             {
               "label": "Option 2",
               "dishes": [
-                "Welcome bite",
-                "Autumn squash gnocchetti with fish ragù",
+                "Broad bean «macco» with reginette pasta and wild fennel",
                 "Chickpea and courgette cutlet with rosemary on local lentils",
                 "Fogher's ricotta mousse"
               ]
@@ -338,7 +327,7 @@
   "Contatti": {
     "eyebrow": "Contact",
     "title": "Come and find us",
-    "intro": "A former railway house between Piazza Armerina and Aidone. For a table, it's best to call.",
+    "intro": "A former railway house between Piazza Armerina and Aidone. For a table, it's best to call. For groups of 6 or more we also open when we are closed, by reservation.",
     "addressTitle": "Where we are",
     "directions": "Get directions",
     "hoursTitle": "Opening hours",
@@ -368,7 +357,8 @@
       "time": "Time",
       "timePlaceholder": "Choose a time",
       "timeNeedsDate": "Pick the date first: opening times change from day to day.",
-      "closedDay": "We are closed that day. We open Tuesday to Saturday for lunch and dinner, and Sunday for lunch only.",
+      "closedDay": "We are closed that day. We open on Wednesday and Sunday for lunch, and Thursday to Saturday for lunch and dinner. For groups of 6 or more we also open at other times: give us a call.",
+      "closedDate": "We are closed that day: please choose another date.",
       "guests": "Guests",
       "phone": "Phone",
       "notes": "Notes",

@@ -10,7 +10,7 @@ import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {TastingMenus, type TastingMenuVM} from '@/components/TastingMenus';
 import {buildSlotsByWeekday} from '@/lib/booking-slots';
 import {restaurantConfig} from '@/lib/restaurant-config';
-import {closureMessageValues, temporaryClosure} from '@/lib/temporary-closure';
+import {closedDates, closureMessageValues, temporaryClosure} from '@/lib/temporary-closure';
 import {reservationConfig} from '@/lib/reservation-config';
 import {buildRouteMetadata} from '@/lib/seo';
 
@@ -151,6 +151,7 @@ export default function MenuPage({params}: {params: Promise<{locale: string}>}) 
       // Stessa fonte del form in home: gli orari vengono da config.hours.
       slotsByWeekday={buildSlotsByWeekday(restaurantConfig.hours)}
       closedPeriod={temporaryClosure ?? undefined}
+      closedDates={closedDates}
       triggerVariant="solid"
       triggerSize="lg"
     />

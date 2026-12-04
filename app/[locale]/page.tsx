@@ -29,7 +29,7 @@ import {ConsentGatedMap} from '@/components/consent/ConsentGatedMap';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {buildSlotsByWeekday} from '@/lib/booking-slots';
 import {restaurantConfig} from '@/lib/restaurant-config';
-import {closureMessageValues, temporaryClosure} from '@/lib/temporary-closure';
+import {closedDates, closureMessageValues, temporaryClosure} from '@/lib/temporary-closure';
 import {reservationConfig} from '@/lib/reservation-config';
 
 // Link "come arrivare" generico (ricerca ?q= su Google Maps) = ancora placeholder:
@@ -264,6 +264,7 @@ export default function HomePage({params}: {params: Promise<{locale: string}>}) 
             slotsByWeekday={buildSlotsByWeekday(restaurantConfig.hours)}
             /* Le date della chiusura temporanea non hanno orari prenotabili. */
             closedPeriod={temporaryClosure ?? undefined}
+            closedDates={closedDates}
             triggerVariant="inverse"
             triggerSize="lg"
             /* Unica istanza in pagina: intercetta anche header e hero

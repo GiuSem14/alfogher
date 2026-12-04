@@ -70,16 +70,14 @@ export const restaurantConfig: RestaurantConfig = {
       'https://www.tripadvisor.it/Restaurant_Review-g580232-d1914817-Reviews-Al_Fogher-Piazza_Armerina_Province_of_Enna_Sicily.html'
   },
   hours: {
-    // Orari reali (Niccolò). Giorno assente = chiuso → lunedì chiuso.
-    // Mar–Sab: pranzo + cena. Domenica: solo pranzo.
-    tuesday: [
-      {service: 'lunch', opens: '12:00', closes: '14:30'},
-      {service: 'dinner', opens: '19:00', closes: '23:00'}
-    ],
-    wednesday: [
-      {service: 'lunch', opens: '12:00', closes: '14:30'},
-      {service: 'dinner', opens: '19:00', closes: '23:00'}
-    ],
+    // Orari dalla riapertura del 4 dicembre 2026 (Damiano, 2/12/2026). Giorno
+    // assente = chiuso → lunedì e martedì chiusi. Mercoledì e domenica solo
+    // pranzo; giovedì–sabato pranzo e cena. Orari delle fasce invariati.
+    // Nei turni chiusi si apre per gruppi da almeno 6 persone, su prenotazione
+    // telefonica: lo dicono i testi (Contatti.intro, Reservation.form.closedDay),
+    // non questi orari, che restano quelli aperti a tutti (JSON-LD e scheda
+    // Google).
+    wednesday: [{service: 'lunch', opens: '12:00', closes: '14:30'}],
     thursday: [
       {service: 'lunch', opens: '12:00', closes: '14:30'},
       {service: 'dinner', opens: '19:00', closes: '23:00'}
@@ -193,8 +191,11 @@ export const restaurantConfig: RestaurantConfig = {
     ],
     // Menù degustazione (proposte dello chef), sopra la carta. Solo id + prezzo:
     // titoli, portate, note e varianti vivono nell'i18n → Menu.tasting.menus.<id>.
+    // Carta di dicembre 2026 ("Menù Dic. 26", italiano e inglese, dal cliente;
+    // confermata da Damiano). Dove le due lingue avevano prezzi diversi vale
+    // la risposta di Damiano del 4/12/2026: moscardino 22 €, merluzzo 28 €.
     tastingMenus: [
-      {id: 'non-solo-mediterraneo', price: 75},
+      {id: 'non-solo-mediterraneo', price: 85},
       {id: 'tradizione', price: 65},
       {id: 'lunch', price: 40}
     ],
@@ -205,37 +206,35 @@ export const restaurantConfig: RestaurantConfig = {
       {
         id: 'entrata',
         dishes: [
-          {id: 'uovo-angestrale', price: 18},
-          {id: 'quaglia', price: 22},
-          {id: 'insalata-carciofi-gamberi', price: 20},
-          {id: 'tartar-vitello', price: 20}
+          {id: 'tartar-vitello', price: 20},
+          {id: 'polpette-tradizione', price: 18},
+          {id: 'veli-vitello', price: 20},
+          {id: 'insalata-moscardino', price: 22}
         ]
       },
       {
         id: 'primi',
         dishes: [
-          {id: 'bottoni-nero-seppia', price: 20},
-          {id: 'croccante-riso-zafferano', price: 22},
-          {id: 'spaghetto-grano-siciliano', price: 22},
-          {id: 'sfilateddi', price: 20}
+          {id: 'macco-fave', price: 20},
+          {id: 'maccheroni', price: 20},
+          {id: 'tagliatelle-triglie', price: 22},
+          {id: 'minestra-crostacei', price: 25}
         ]
       },
       {
         id: 'secondi-pesce',
         dishes: [
           {id: 'lingotto-storione', price: 30},
-          {id: 'baccala-tempura', price: 25},
-          {id: 'triglia', price: 25},
-          {id: 'vecchio-e-mare', price: 25}
+          {id: 'supreme-orata', price: 25},
+          {id: 'merluzzo', price: 28}
         ]
       },
       {
         id: 'secondi-carne',
         dishes: [
-          {id: 'agnello', price: 25},
-          {id: 'canette-barberie', price: 28},
-          {id: 'tornedo-scottona', price: 28},
-          {id: 'copertina-spalla', price: 25}
+          {id: 'tornedo-rossini', price: 35},
+          {id: 'faraona', price: 25},
+          {id: 'agnello', price: 25}
         ]
       },
       {

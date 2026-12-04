@@ -157,73 +157,64 @@
       "panino": "Il Panino Gourmet"
     },
     "dishes": {
-      "uovo-angestrale": {
-        "name": "L'uovo ange-strale",
-        "description": "Su carta di riso croccante."
-      },
-      "quaglia": {
-        "name": "Quaglia ripiena",
-        "description": "Su tortino di patate al formaggio, gocce di liquirizia e fichi d'India."
-      },
-      "insalata-carciofi-gamberi": {
-        "name": "Insalata tiepida di carciofi e code di gamberi",
-        "description": "Con il suo ridotto."
-      },
       "tartar-vitello": {
-        "name": "Tartar di vitello e le sue varianti",
-        "description": "Con gelato al tartufo."
+        "name": "La tartar di vitello",
+        "description": "Con scaglie di tartufo e il suo gelato."
       },
-      "bottoni-nero-seppia": {
-        "name": "Bottoni al nero di seppia",
-        "description": "Ripieni di pesce azzurro e alghe, in guazzetto di datterini, chiodini, arselle e gamberi."
+      "polpette-tradizione": {
+        "name": "Polpette della tradizione",
+        "description": "Nel sugo ristretto."
       },
-      "croccante-riso-zafferano": {
-        "name": "Croccante di riso allo zafferano",
-        "description": "Carciofi al dragoncello, animelle al burro e tartufo."
+      "veli-vitello": {
+        "name": "Veli di vitello scottati",
+        "description": "Su letto di carciofi, erborinato al marsala e guanciale tostato."
       },
-      "spaghetto-grano-siciliano": {
-        "name": "Spaghetto di grano siciliano trafilato al bronzo",
-        "description": "Olio EVO, aglio e peperoncino su vellutata di piacentino DOP e bottarga di tonno."
+      "insalata-moscardino": {
+        "name": "Insalata di moscardino e code di gambero alla catalana",
+        "description": "Con agrumi e olio allo zafferano."
       },
-      "sfilateddi": {
-        "name": "Sfilateddi di pasta lievitata",
-        "description": "Con ragout ricco speziato al profumo di finocchietto."
+      "macco-fave": {
+        "name": "Macco di fave",
+        "description": "Con reginette e finocchietto."
+      },
+      "maccheroni": {
+        "name": "Maccheroni",
+        "description": "Con ragout ricco speziato."
+      },
+      "tagliatelle-triglie": {
+        "name": "Tagliatelle con ragù di triglie"
+      },
+      "minestra-crostacei": {
+        "name": "Minestra di crostacei",
+        "description": "Con borlotti, cappelli d'angelo spezzettati e guanciale croccante."
       },
       "lingotto-storione": {
-        "name": "Lingotto di storione in cappotto di lardo",
-        "description": "Profumo di barbecue, su lenticchie con lumache e caviale di muggine."
+        "name": "Lingotto di storione bianco tostato",
+        "description": "Su crema di zucca d'autunno con noisette, caviale di muggine, ortica croccante e lumache al burro d'erbe."
       },
-      "baccala-tempura": {
-        "name": "Baccalà in tempura",
-        "description": "Cipolla caramellata, olive e foglia d'ortica."
+      "supreme-orata": {
+        "name": "Supreme d'orata",
+        "description": "Con carciofi al dragoncello, tartufo nero e salsa Mornay."
       },
-      "triglia": {
-        "name": "Filetti di triglia tostati con il suo culis",
-        "description": "Adagiati su cicoria, olive e mandorle."
+      "merluzzo": {
+        "name": "Merluzzo A.Q.",
+        "description": "In acqua di mare agrumata, su arcobaleno di barbabietole, salsa olandese e uova di trota."
       },
-      "vecchio-e-mare": {
-        "name": "«Il vecchio e il mare»",
-        "description": "Sgombro al profumo di brace su spinacino saltato, caprino, salsa ai ricci di mare e foie gras."
+      "tornedo-rossini": {
+        "name": "Tornedò Rossini",
+        "description": "Su funghi del territorio."
+      },
+      "faraona": {
+        "name": "Petto di faraona all'arancia",
+        "description": "Con insalata siciliana."
       },
       "agnello": {
-        "name": "Interpretazione d'Agnello",
-        "description": "Ratatouille, patate saltate e mela cotogna."
-      },
-      "canette-barberie": {
-        "name": "Petto di canette de Barberie al profumo di ginepro",
-        "description": "Su crema di zucca gialla all'aceto di champagne, noisette e noci."
-      },
-      "tornedo-scottona": {
-        "name": "Tornedò di scottona alla senape",
-        "description": "Con creola di pepi e verza fermentata."
-      },
-      "copertina-spalla": {
-        "name": "Copertina di spalla brasata al perricone",
-        "description": "Sentori di cacao, purea di patate, barbabietola e pera alla senape."
+        "name": "L'agnello",
+        "description": "In due varianti."
       },
       "panino-ricordandomi": {
         "name": "«Ricordandomi la strada»",
-        "description": "Battuta di manzo, scaloppa di foie gras d'anatra, «capuliato» di pomodoro, cipolla rossa caramellata, pancetta tostata e briciole d'argento. In abbinamento suggeriamo un Marsala (€12)."
+        "description": "Battuta di manzo, scaloppa di foie gras d'anatra, «capuliato» di pomodoro, cipolla rossa caramellata, pancetta croccante e briciole d'argento. In abbinamento suggeriamo un Marsala (€12)."
       }
     },
     "tasting": {
@@ -236,21 +227,21 @@
           "note": "Servito per l'insieme della tavola.",
           "dishes": [
             "L'Aringa — dedicata a mio padre",
-            "Abalone al gratin con crema allo champagne, sentori di torba e veli di tartufo",
-            "Spaghetto di grano siciliano trafilato al bronzo, olio EVO, aglio e peperoncino su vellutata di piacentino DOP e bottarga di tonno",
-            "Tagliata di tonno con mandorle tostate e insalata siciliana",
+            "Bocconi croccanti di baccalà su frascatola, cipolla caramellata e olive",
+            "Cavati di pasta lievitata con mascolino, finocchietto allo zafferano, mollica «atturrata», pinoli e uvetta",
+            "Lingotto di storione bianco tostato su crema di zucca d'autunno con noisette, caviale di muggine, ortica croccante e lumache al burro d'erbe",
             "Pre-dessert",
-            "Crostatina con pere, amaretti e crumble alle mandorle su ridotto di pere abate al distillato"
+            "Profumo di Bosco"
           ]
         },
         "tradizione": {
           "title": "Menù della Tradizione",
           "note": "Servito per l'insieme della tavola.",
           "dishes": [
-            "L'uovo ange-strale su carta di riso croccante",
-            "Schioppetto di vitello, verdure dell'orto ed erborinato al marsala",
-            "Sfilateddi di pasta lievitata con ragout ricco speziato al profumo di finocchietto",
-            "Copertina di spalla brasata al perricone, sentori di cacao, purea con barbabietola e pera alla senape",
+            "Polpetta nel sugo ristretto — ricordo di casa",
+            "Tataki di maialino, sentori di brace, con briciole di pistacchio, veli di katsuobushi e mosto cotto",
+            "Maccheroni con ragout ricco speziato",
+            "Cappello del prete al perricone e profumo di cacao, con rustico di patate e cipolla cotte sotto la cenere",
             "Pre-dessert",
             "Mousse di ricotta del Fogher"
           ]
@@ -262,17 +253,15 @@
             {
               "label": "Variante 1",
               "dishes": [
-                "Benvenuto",
-                "Tortino di finocchio su emulsione di cipolla all'eucalipto, sesamo tostato, mousse di bufala e bottarga",
-                "Filetto di maialino con funghi del territorio e prugna al marsala",
+                "Polpetta della tradizione",
+                "Maccheroni con ragout ricco speziato",
                 "Mousse di ricotta del Fogher"
               ]
             },
             {
               "label": "Variante 2",
               "dishes": [
-                "Benvenuto",
-                "Gnocchetti di zucca d'autunno con ragout di pesce",
+                "Macco di fave con reginette e finocchietto",
                 "Cotoletta di ceci e zucchine al rosmarino su lenticchie del territorio",
                 "Mousse di ricotta del Fogher"
               ]
@@ -338,7 +327,7 @@
   "Contatti": {
     "eyebrow": "Contatti",
     "title": "Vieni a trovarci",
-    "intro": "Un ex casello ferroviario tra Piazza Armerina e Aidone. Per un tavolo, meglio chiamare.",
+    "intro": "Un ex casello ferroviario tra Piazza Armerina e Aidone. Per un tavolo, meglio chiamare. Per gruppi da almeno 6 persone apriamo anche quando siamo chiusi, su prenotazione.",
     "addressTitle": "Dove siamo",
     "directions": "Come arrivare",
     "hoursTitle": "Orari",
@@ -368,7 +357,8 @@
       "time": "Ora",
       "timePlaceholder": "Scegli un orario",
       "timeNeedsDate": "Scegli prima la data: gli orari cambiano da un giorno all’altro.",
-      "closedDay": "Quel giorno siamo chiusi. Siamo aperti da martedì a sabato a pranzo e a cena, la domenica solo a pranzo.",
+      "closedDay": "Quel giorno siamo chiusi. Siamo aperti il mercoledì e la domenica a pranzo, da giovedì a sabato a pranzo e a cena. Per gruppi da almeno 6 persone apriamo anche negli altri turni: chiamaci.",
+      "closedDate": "Quel giorno siamo chiusi: scegli un'altra data.",
       "guests": "Persone",
       "phone": "Telefono",
       "notes": "Note",

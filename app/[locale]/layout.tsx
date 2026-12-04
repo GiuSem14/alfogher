@@ -8,7 +8,7 @@ import {SiteShell} from '@/components/SiteShell';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {buildRouteMetadata, OG_IMAGE_PATH} from '@/lib/seo';
 import {absoluteUrl} from '@/lib/site-url';
-import {temporaryClosure} from '@/lib/temporary-closure';
+import {closedDates, temporaryClosure} from '@/lib/temporary-closure';
 
 // Pre-genera le pagine statiche per ogni locale supportato.
 export function generateStaticParams() {
@@ -119,21 +119,23 @@ export default async function LocaleLayout({
   // quelle date". Le pagine sono statiche: dopo `until` il blocco resta finché
   // non si toglie la chiusura dal config, ma le date lo rendono già scaduto.
   // NON sostituisce gli orari speciali sul profilo Google, che vanno messi lì.
+  // Stessa forma per i giorni singoli di chiusura (`closedDates`, festività).
+  const closedSpecs = [
+    ...(temporaryClosure == null
+      ? []
+      : [{from: temporaryClosure.from, until: temporaryClosure.until}]),
+    ...closedDates.map((date) => ({from: date, until: date}))
+  ].map(({from, until}) => ({
+    '@type': 'OpeningHoursSpecification',
+    opens: '00:00',
+    closes: '00:00',
+    validFrom: from,
+    validThrough: until
+  }));
   const jsonLdWithClosure =
-    temporaryClosure == null
+    closedSpecs.length === 0
       ? jsonLd
-      : {
-          ...jsonLd,
-          specialOpeningHoursSpecification: [
-            {
-              '@type': 'OpeningHoursSpecification',
-              opens: '00:00',
-              closes: '00:00',
-              validFrom: temporaryClosure.from,
-              validThrough: temporaryClosure.until
-            }
-          ]
-        };
+      : {...jsonLd, specialOpeningHoursSpecification: closedSpecs};
 
   return (
     <SiteShell

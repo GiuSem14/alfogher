@@ -783,10 +783,10 @@ export function ReservationFormModal({
             </button>
 
             {/* Dove finiscono i dati: detto sotto il bottone, in chiaro.
-                NON è `text-muted`: a 12px quel token misura 3,73:1 sul pannello,
-                sotto il minimo AA, e questo testo dice che Meta può vedere i dati
-                all’apertura del collegamento — va letto. Con `text-foreground/70`
-                misura 8,03:1. Il fork di 3No usa lo stesso token. */}
+                NON è `text-muted`: oggi quel token è a norma (5,01:1, era 3,73:1
+                fino al 16/12/2026), ma questo testo dice che Meta può vedere i
+                dati all’apertura del collegamento — va letto. Con
+                `text-foreground/70` misura 8,03:1. Il fork di 3No usa lo stesso token. */}
             <p
               id={dataNoteId}
               className="font-body text-foreground/70 mt-4 text-center text-xs leading-relaxed"

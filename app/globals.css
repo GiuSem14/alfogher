@@ -28,6 +28,8 @@
   --color-primary: var(--af-primary);
   --color-primary-foreground: var(--af-primary-foreground);
   --color-secondary: var(--af-secondary);
+  --color-secondary-light: var(--af-secondary-light);
+  --color-secondary-deep: var(--af-secondary-deep);
   --color-secondary-foreground: var(--af-secondary-foreground);
   --color-accent: var(--af-accent);
   --color-muted: var(--af-muted);
@@ -61,9 +63,17 @@
   --af-primary: #6b1f2a;
   --af-primary-foreground: #f5f0e8;
   --af-secondary: #a68a4f;
+  /* Le due varianti dell'ottone quando è TESTO piccolo: quello pieno su bordeaux
+     misura 3,43:1 e sul tondo delle iniziali 2,42:1. Schiarito 5,27:1 sul
+     bordeaux, scurito 4,77:1 sul tondo. Filetti e stelle restano `secondary`. */
+  --af-secondary-light: #c9ae70;
+  --af-secondary-deep: #715b2f;
   --af-secondary-foreground: #2c1f18;
   --af-accent: #b8593a;
-  --af-muted: #8a7866;
+  /* Testi secondari (descrizioni dei piatti, note, «Chiuso»). Misurato: 5,01:1
+     sul fondo, 4,79:1 sulle schede dei degustazione. Era #8a7866: 3,73 e 3,57,
+     sotto i 4,5:1 di WCAG AA. */
+  --af-muted: #75644f;
   --af-border: #d4c5b0;
   --af-surface-dark: #1a1410;
 

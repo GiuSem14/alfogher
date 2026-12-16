@@ -60,7 +60,7 @@ export function ReservationCallout({
             slegati tra loro. Su schermi stretti va a capo (flex-wrap). */}
         <div className="flex flex-wrap items-center justify-center gap-x-20 gap-y-5">
           <div className="text-left">
-            <p className="text-secondary font-ui text-xs font-semibold uppercase tracking-[0.3em]">
+            <p className="text-secondary-light font-ui text-xs font-semibold uppercase tracking-[0.3em]">
               {eyebrow}
             </p>
             {/* visualSize "md": il titolo resta contenuto, così la fascia

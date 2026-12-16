@@ -107,6 +107,10 @@ silenzio.
 - **`isProductionDeploy`** in `lib/preview.ts`. Decide robots.txt, il meta robots e i
   redirect canonici. Un errore mette il sito in `noindex` e Google lo toglie dall'indice.
   Dopo ogni modifica, controlla robots.txt sul dominio vero.
+- **`/_next/` in `app/robots.ts`**: non va bloccato. Lì stanno CSS, JS e foto: bloccati (fino
+  al 16 dicembre 2026), Google riceveva la pagina senza grafica e senza immagini.
+- **Le intestazioni di sicurezza** in `next.config.ts`. Un riquadro (`iframe`) di un servizio
+  nuovo resta bianco finché il suo dominio non entra in `frame-src`.
 - **Il nome del cookie di consenso**: `al-fogher-consenso-cookie`. Cambiarlo azzera la
   scelta di tutti i visitatori; e se il banner e il gate di Google Maps leggessero nomi
   diversi, la mappa non si caricherebbe più.

@@ -198,7 +198,7 @@ export function SiteFooter({
         {/* Anagrafica legale (ragione sociale · P.IVA · sede legale): obbligo di
             legge, resa piccola e attenuata in fondo a tutto. */}
         {legalInfo != null ? (
-          <p className="font-body text-background/40 mt-6 text-[11px] leading-relaxed">
+          <p className="font-body text-background/60 mt-6 text-[11px] leading-relaxed">
             {legalInfo}
           </p>
         ) : null}

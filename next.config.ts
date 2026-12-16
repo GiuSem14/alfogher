@@ -51,10 +51,47 @@ if (process.env.VERCEL_ENV === 'production') {
   }
 }
 
+/*
+ * INTESTAZIONI DI SICUREZZA, su ogni risposta. Non cambiano niente di visibile:
+ * dicono al browser cosa NON permettere. HSTS (solo https) lo mette già Vercel.
+ *
+ * La Content-Security-Policy è di proposito la parte che non può rompere
+ * niente: nessun altro sito può mettere il nostro in un riquadro
+ * (`frame-ancestors`), gli unici riquadri ammessi sono quelli di Google Maps
+ * (`frame-src`), niente plugin (`object-src`), niente `<base>` iniettato
+ * (`base-uri`), i moduli inviano solo a noi (`form-action`).
+ * ⚠️ NON c'è `script-src`: Next scrive script inline nelle pagine statiche, e
+ * per limitarli servirebbe un nonce per richiesta, cioè rinunciare alle pagine
+ * statiche. Se un domani si aggiunge un riquadro di un altro servizio (video,
+ * prenotazioni), va aggiunto in `frame-src` o resterà bianco.
+ * `vercel.live` è la barra dei commenti di Vercel, che compare solo nelle
+ * anteprime.
+ */
+const isPreview = process.env.VERCEL_ENV === 'preview';
+const securityHeaders = [
+  {
+    key: 'Content-Security-Policy',
+    value: [
+      "frame-ancestors 'self'",
+      `frame-src 'self' https://www.google.com https://maps.google.com${isPreview ? ' https://vercel.live' : ''}`,
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'"
+    ].join('; ')
+  },
+  // Lo stesso divieto di `frame-ancestors`, per i browser vecchi.
+  {key: 'X-Frame-Options', value: 'SAMEORIGIN'},
+  // Il browser non indovina il tipo di un file: usa quello dichiarato.
+  {key: 'X-Content-Type-Options', value: 'nosniff'},
+  // Agli altri siti arriva solo il dominio di provenienza, non la pagina.
+  {key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin'},
+  // Il sito non usa fotocamera, microfono né posizione.
+  {key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()'}
+];
+
 const nextConfig: NextConfig = {
-  // Il pacchetto @repo/ui è distribuito come bundle: nessuna transpilazione extra
-  // necessaria. Le opzioni specifiche del sito verranno aggiunte qui in seguito.
-  reactStrictMode: true
+  reactStrictMode: true,
+  headers: async () => [{source: '/:path*', headers: securityHeaders}]
 };
 
 export default withNextIntl(nextConfig);

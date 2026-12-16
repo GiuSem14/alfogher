@@ -71,7 +71,7 @@ export function ReviewGrid({reviews, ratingLabel, className}: ReviewGridProps) {
             </blockquote>
             <figcaption className="mt-auto flex items-center gap-3 pt-7">
               <span
-                className="bg-secondary/15 text-secondary font-ui ring-secondary/30 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-semibold ring-1"
+                className="bg-secondary/15 text-secondary-deep font-ui ring-secondary/30 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-semibold ring-1"
                 aria-hidden="true"
               >
                 {getInitials(review.author)}

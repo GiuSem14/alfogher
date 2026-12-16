@@ -85,6 +85,9 @@ export function Header() {
         // Logo scuro (fondo crema del menu). Contiene già "al Fogher · dal 1992".
         <Image
           src="/images/logo/al-fogher-logo-dark.png"
+          // Senza `sizes` il browser scaricava la versione da 1080px per un
+          // logo alto 56.
+          sizes="72px"
           alt={identity.name}
           width={490}
           height={400}
